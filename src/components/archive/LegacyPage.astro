@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchiveProse from './ArchiveProse.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  label?: string;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  label = 'Historical project',
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  section="work"
+  eyebrow={`§ 02 Work — ${label}`}
+  canonical={canonical}
+>
+  <article class="legacy-project rail-row">
+    <aside class="rail-label">
+      <a href="/work/#archive">
+        <span aria-hidden="true">← </span>Work archive
+      </a>
+    </aside>
+    <div class="rail-main legacy-content">
+      <h1 class="display-index">{title}</h1>
+      <p class="legacy-note">{description}</p>
+      <ArchiveProse>
+        <slot />
+      </ArchiveProse>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legacy-project {
+    padding-block: var(--rm-section-y);
+  }
+  .legacy-content {
+    max-inline-size: 820px;
+  }
+  .rail-label a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5ch;
+    min-block-size: var(--rm-touch);
+  }
+  h1 {
+    margin: 0 0 16px;
+  }
+  .legacy-note {
+    margin: 0 0 40px;
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+  }
+  .legacy-content :global(hr) {
+    display: none;
+  }
+  .legacy-content :global(figure) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .legacy-content :global(figure > img) {
+    flex: 1 1 250px;
+    min-inline-size: 0;
+    object-fit: contain;
+    object-position: center top;
+  }
+  .legacy-content :global(figcaption) {
+    flex: 1 0 100%;
+  }
+  .legacy-content :global(figure:not(:has(> img + img)) > img) {
+    flex: 0 1 auto;
+  }
+  .legacy-content :global(.archive-listing) {
+    display: block;
+  }
+  .legacy-content :global(.archive-listing figcaption) {
+    margin: 0;
+  }
+  .legacy-content :global(.resume-body article) {
+    margin-block: 36px;
+    padding-block-start: 12px;
+    border-block-start: var(--rm-divider);
+  }
+  .legacy-content :global(.resume-body article header p) {
+    margin: 0 0 12px;
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+  }
+</style>

@@ -1,0 +1,574 @@
+---
+import FigurePlate from '../components/editorial/FigurePlate.astro';
+import FeaturedWork from '../components/work/FeaturedWork.astro';
+import WorkRows from '../components/work/WorkRows.astro';
+import { capabilities } from '../data/capabilities';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const areas = [
+  [
+    'AI Engineering',
+    'Intelligent systems, model evaluations, infrastructure, agents, and the practical application of artificial intelligence.',
+  ],
+  [
+    'Design Systems',
+    'Interface architecture, component systems, and coherent product experiences for humans and machines.',
+  ],
+  [
+    'Product Development',
+    'Exploring emerging ideas through design, experimentation, and working software.',
+  ],
+  [
+    'Human–Computer Interaction',
+    'How technology can support learning, creativity, curiosity, and everyday human experience.',
+  ],
+] as const;
+
+const workLayers = [
+  { name: 'People', note: 'Learning, work, curiosity' },
+  { name: 'Interface', note: 'Fluent and Fabric at Microsoft', mark: '①' },
+  { name: 'Product', note: 'Spellbooks spans every layer', mark: '②' },
+  { name: 'Intelligence', note: 'Models, evaluations, agents' },
+  { name: 'Infrastructure', note: 'Enterprise AI at 84.51°', mark: '③' },
+] as const;
+
+const personId = new URL('#ryan', site.url).href;
+const homeMetadata = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@id': personId,
+      '@type': 'Person',
+      name: site.name,
+      url: site.url,
+      sameAs: [site.links.github, site.links.linkedin],
+    },
+    {
+      '@type': 'WebSite',
+      name: site.name,
+      url: site.url,
+      publisher: { '@id': personId },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={site.name}
+  section="home"
+  eyebrow={site.location}
+  subline="Index of work, notes on practice, and an open door for select collaborations"
+  structuredData={homeMetadata}
+>
+  <section class="rail-row intro" aria-labelledby="intro">
+    <p class="rail-label">§ 00 — Introduction</p>
+    <div class="rail-main">
+      <h1 id="intro" class="display">
+        A practice in useful technology.
+      </h1>
+      <div class="intro-text">
+        <p class="lede">
+          I'm a designer and engineer working at the intersection of software,
+          systems, and artificial intelligence. My practice explores how
+          emerging technology can become more useful, understandable, and
+          meaningful in everyday life.
+        </p>
+        <p>
+          I work on enterprise AI at 84.51°, previously worked on design systems
+          at Microsoft, and build independently through Spellbooks, a small
+          studio for experimental tools and learning software.
+        </p>
+      </div>
+    </div>
+    <aside class="margin-note facts" aria-label="Professional background">
+      <dl>
+        <dt>Currently</dt>
+        <dd>Enterprise AI, 84.51°</dd>
+        <dt>Previously</dt>
+        <dd>Design systems &amp; UX engineering, Microsoft</dd>
+        <dt>Independently</dt>
+        <dd>Spellbooks · The Grimoire</dd>
+      </dl>
+    </aside>
+  </section>
+
+  <section class="rail-row home-section" aria-labelledby="areas">
+    <h2 id="areas" class="rail-label">
+      § 01 — Areas of practice
+    </h2>
+    <div class="rail-main practice-content">
+      <div class="areas">
+        {areas.map(([area, description], index) => (
+          <div>
+            <span aria-hidden="true">1.{index + 1}</span>
+            <h3>{area}</h3>
+            <p>{description}</p>
+          </div>
+        ))}
+      </div>
+      <FigurePlate
+        number={1}
+        title="Where the work sits"
+        qualifier="Conceptual"
+        caption="A career that began at the interface and moved toward the infrastructure beneath it. Spellbooks is where every layer meets."
+      >
+        <ol class="layer-stack" role="list">
+          {workLayers.map((layer) => (
+            <li>
+              <span class="layer-node">{layer.name}</span>
+              <span class="layer-note">
+                {'mark' in layer && (
+                  <span aria-hidden="true">{layer.mark} </span>
+                )}
+                {layer.note}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </FigurePlate>
+    </div>
+  </section>
+
+  <section class="rail-row home-section" aria-labelledby="selected-work">
+    <h2 id="selected-work" class="rail-label">
+      § 02 — Selected work
+    </h2>
+    <div class="rail-main">
+      <p class="lede work-intro">
+        Each entry records the problem, the investigation, what I contributed,
+        and what was left behind: a system, a tool, or a working product.
+      </p>
+      <FeaturedWork home />
+      <WorkRows home />
+    </div>
+  </section>
+
+  <section class="rail-row home-section" aria-labelledby="independent">
+    <h2 id="independent" class="rail-label">
+      § 03 — Independent work
+    </h2>
+    <figure class="rail-main">
+      <div class="ecosystem">
+        <div class="ecosystem-entry">
+          <span>The practitioner</span>
+          <h3>Ryan Merrill</h3>
+          <p>Expertise, selected work, collaboration. You are here.</p>
+        </div>
+        <div class="connection">
+          builds through <span aria-hidden="true">→</span>
+        </div>
+        <div class="ecosystem-entry studio">
+          <span>The studio</span>
+          <h3>Spellbooks</h3>
+          <p>
+            An independent studio exploring technology through products, tools,
+            and experiments.
+          </p>
+          <a class="meta-link" href={site.links.lab}>
+            Spellbooks Lab <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="connection">
+          documents in <span aria-hidden="true">→</span>
+        </div>
+        <div class="ecosystem-entry">
+          <span>The journal</span>
+          <h3>
+            <em>The Grimoire</em>
+          </h3>
+          <p>
+            Experiments, technical decisions, and observations on building
+            software in the age of AI.
+          </p>
+          <a class="meta-link" href={site.links.grimoire}>
+            Read The Grimoire <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <figcaption>
+        <span>Fig. 2 —</span> Three surfaces, one body of work. New writing
+        lives in The Grimoire. <a href="/writing/">Earlier articles</a> remain
+        at their original addresses.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="rail-row home-section" aria-labelledby="collaborate">
+    <h2 id="collaborate" class="rail-label">
+      § 04 — Collaborate
+    </h2>
+    <div class="rail-main contact">
+      <div>
+        <p class="invitation">
+          I occasionally collaborate on research, evaluations, design systems,
+          and engineering engagements related to emerging technology and useful
+          software.
+        </p>
+        <p>
+          If you're working on something interesting, I'd welcome a
+          conversation.
+        </p>
+        <div class="contact-links">
+          <a class="contact-button" href={`mailto:${site.email}`}>
+            Write to {site.email}
+          </a>
+          <a class="meta-link" href="/collaborate/">
+            How I work with teams <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <ol class="fields" role="list">
+        {capabilities.map(({ id, number, title }) => (
+          <li>
+            <a href={`/collaborate/#${id}`}>
+              <span aria-hidden="true">{number}</span>
+              {title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    padding-block: 96px 88px;
+  }
+  .intro h1 {
+    max-inline-size: 11ch;
+    margin-block-end: 48px;
+  }
+  .intro-text {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+  }
+  .intro-text p {
+    flex: 1 1 320px;
+    margin: 0;
+  }
+  .intro-text .lede,
+  .work-intro {
+    font-size: 23px;
+  }
+  .intro-text p:not(.lede) {
+    color: var(--rm-graphite);
+  }
+  .facts {
+    line-height: 1.7;
+  }
+  .facts dl {
+    margin: 0;
+  }
+  .facts dt {
+    color: var(--rm-ink);
+  }
+  .facts dd {
+    margin: 0 0 12px;
+  }
+  .facts dd:last-child {
+    margin-block-end: 0;
+  }
+  .home-section {
+    padding-block: 80px;
+  }
+  .home-section:last-child {
+    padding-block-end: 96px;
+  }
+  .practice-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 56px;
+  }
+  .practice-content > :global(.figure-plate) {
+    flex: 1 1 400px;
+  }
+  .areas {
+    flex: 1 1 340px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 40px 32px;
+  }
+  .areas span {
+    color: var(--rm-accent);
+    font: var(--rm-meta);
+  }
+  .areas h3 {
+    margin: 6px 0 8px;
+    font: 400 25px/1.2 var(--rm-serif);
+  }
+  .areas p {
+    margin: 0;
+    color: var(--rm-graphite);
+    font-size: 15px;
+  }
+  .layer-stack {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 28px 24px 24px;
+    list-style: none;
+  }
+  .layer-stack li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 46%) minmax(0, 1fr) minmax(0, 38%);
+    gap: 12px;
+    align-items: center;
+  }
+  .layer-node {
+    position: relative;
+    grid-column: 1;
+    padding: 9px 12px;
+    border: var(--rm-line);
+    font: 400 18px/1.65 var(--rm-serif);
+  }
+  .layer-stack li:not(:last-child) .layer-node::after {
+    position: absolute;
+    inset: 100% auto auto 50%;
+    inline-size: 1px;
+    block-size: 16px;
+    background: var(--rm-ink);
+    content: '';
+  }
+  .layer-stack li::before {
+    grid-area: 1 / 2;
+    block-size: 1px;
+    background: var(--rm-connector);
+    content: '';
+  }
+  .layer-stack li:nth-child(3) .layer-node {
+    border-color: var(--rm-accent);
+    box-shadow: inset 0 0 0 0.5px var(--rm-accent);
+  }
+  .layer-stack li:last-child .layer-node {
+    background: var(--rm-ink);
+    color: var(--rm-inverse);
+  }
+  .layer-note {
+    grid-column: 3;
+    color: var(--rm-gray);
+    font: 400 11px/1.45 var(--rm-mono);
+  }
+  .layer-note span,
+  figcaption span {
+    color: var(--rm-accent);
+  }
+  .work-intro {
+    max-inline-size: 34em;
+    margin: 0 0 40px;
+  }
+  .contact-links a,
+  .ecosystem a {
+    gap: 4px;
+  }
+  .ecosystem {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr) 112px minmax(
+        0,
+        1fr
+      );
+  }
+  .ecosystem-entry {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0 12px;
+    border-block-start: var(--rm-line);
+    border-block-end: var(--rm-divider);
+  }
+  .ecosystem-entry.studio {
+    border-block-start: 2px solid var(--rm-accent);
+  }
+  .ecosystem-entry > span,
+  .connection {
+    color: var(--rm-gray);
+    font: 400 11px/1.5 var(--rm-mono);
+  }
+  .ecosystem-entry h3 {
+    margin: 8px 0;
+    font: 400 32px/1.05 var(--rm-serif);
+  }
+  .ecosystem-entry p {
+    margin: 0;
+    color: var(--rm-graphite);
+    font-size: 14px;
+  }
+  .ecosystem-entry a {
+    margin-block-start: auto;
+  }
+  .connection {
+    align-self: center;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .connection span {
+    display: block;
+    margin-block-start: 5px;
+    border-block-start: var(--rm-line);
+  }
+  figcaption {
+    margin-block-start: 14px;
+    color: var(--rm-gray);
+    font: var(--rm-caption);
+  }
+  figcaption span {
+    font-family: var(--rm-mono);
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 56px;
+  }
+  .contact > div {
+    flex: 1 1 320px;
+  }
+  .contact p {
+    margin: 0 0 28px;
+  }
+  .invitation {
+    font: 400 30px/1.3 var(--rm-serif);
+  }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 20px;
+  }
+  .fields {
+    flex: 1 1 300px;
+    align-self: start;
+    margin: 0;
+    padding: 0;
+    border-block-start: var(--rm-line);
+    list-style: none;
+  }
+  .fields a {
+    display: flex;
+    gap: 20px;
+    align-items: baseline;
+    min-block-size: var(--rm-touch);
+    padding: 12px 0;
+    border-block-end: var(--rm-divider);
+    text-decoration: none;
+  }
+  .fields span {
+    color: var(--rm-accent);
+    font: var(--rm-meta);
+  }
+  @media (max-width: 980px) {
+    .intro .facts {
+      flex-basis: 100%;
+    }
+  }
+  @media (max-width: 650px) {
+    .ecosystem {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ecosystem-entry {
+      padding-block: 14px 8px;
+    }
+    .ecosystem-entry h3 {
+      font-size: 26px;
+    }
+    .connection {
+      justify-self: start;
+      padding: 8px 0;
+    }
+    .connection span {
+      display: inline-block;
+      margin-inline-start: 7px;
+      rotate: 90deg;
+      border: 0;
+    }
+  }
+  @media (max-width: 600px) {
+    .intro {
+      padding-block: 48px 40px;
+      gap: 24px;
+    }
+    .intro .rail-label {
+      display: none;
+    }
+    .intro h1 {
+      max-inline-size: none;
+      margin-block-end: 28px;
+      font-size: clamp(44px, 13.34vw, 52px);
+    }
+    .intro-text {
+      gap: 16px;
+      font-size: 15px;
+    }
+    .intro-text .lede {
+      font-size: 20px;
+    }
+    .facts {
+      padding: 0;
+      border: 0;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .facts dl {
+      display: grid;
+      grid-template-columns: minmax(88px, 104px) minmax(0, 1fr);
+      border-block-start: var(--rm-line);
+    }
+    .facts dt,
+    .facts dd {
+      margin: 0;
+      padding: 8px 0;
+      border-block-end: var(--rm-divider);
+    }
+    .home-section,
+    .home-section:last-child {
+      padding-block: var(--rm-section-y);
+    }
+    .practice-content {
+      gap: 24px;
+    }
+    .areas {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .areas > div {
+      padding: 14px 0;
+      border-block-start: var(--rm-divider);
+    }
+    .areas h3 {
+      margin: 2px 0 4px;
+      font-size: 22px;
+    }
+    .areas p {
+      font-size: 14px;
+    }
+    .layer-stack {
+      gap: 6px;
+      padding: 14px 12px 4px;
+    }
+    .layer-stack li {
+      grid-template-columns: minmax(0, 124px) minmax(0, 1fr);
+      gap: 10px;
+    }
+    .layer-node {
+      padding: 6px 9px;
+      font-size: 15px;
+    }
+    .layer-stack li::before,
+    .layer-stack li .layer-node::after {
+      display: none;
+    }
+    .layer-note {
+      grid-column: 2;
+      font-size: 10px;
+    }
+    .work-intro {
+      margin-block-end: 24px;
+      font-size: 19px;
+    }
+    .invitation {
+      font-size: 25px;
+    }
+  }
+</style>

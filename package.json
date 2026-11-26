@@ -1,0 +1,41 @@
+{
+  "name": "ryanmerrill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": "22.23.5"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "preview:cloudflare": "wrangler dev",
+    "check": "astro check",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "playwright test --project=chromium --project=firefox --project=webkit --project=accessibility --project=migration",
+    "test:visual": "playwright test --project=visual",
+    "test:migration": "playwright test --project=migration",
+    "deploy": "pnpm build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^22.20.7",
+    "eslint": "10.15.0",
+    "eslint-plugin-astro": "3.2.1",
+    "lighthouse": "13.6.0",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "8.74.0",
+    "wrangler": "4.168.0"
+  }
+}

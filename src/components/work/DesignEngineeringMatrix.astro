@@ -1,0 +1,123 @@
+---
+import FigurePlate from '../editorial/FigurePlate.astro';
+
+const headings = ['Developer experience', 'Infrastructure', 'Governance'];
+const matrix = [
+  [
+    '',
+    'Shapes APIs, defaults, and failure modes',
+    'Makes compliance the easy path',
+  ],
+  [
+    'Sets what is fast, possible, and visible',
+    '',
+    'Makes policy enforceable and auditable',
+  ],
+  [
+    'Defines the guardrails people meet',
+    'Decides what must be logged and limited',
+    '',
+  ],
+];
+---
+
+<FigurePlate
+  number="1.4"
+  title="Where design and engineering meet"
+  qualifier="Conceptual"
+  caption="Developer experience, infrastructure, and governance each shape the other two."
+>
+  <div class="matrix">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Informs →</th>
+          {headings.map((heading) => (
+            <th scope="col">{heading}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {matrix.map((row, index) => (
+          <tr>
+            <th scope="row">{headings[index]}</th>
+            {row.map((cell) => (
+              <td>{cell || '—'}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <dl>
+      {matrix.map((row, index) => (
+        <div>
+          <dt>{headings[index]}</dt>
+          {row.map(
+            (cell, i) =>
+              cell && (
+                <dd>
+                  <strong>{headings[i]}:</strong> {cell}
+                </dd>
+              ),
+          )}
+        </div>
+      ))}
+    </dl>
+  </div>
+</FigurePlate>
+
+<style>
+  .matrix {
+    padding: 16px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font: 400 11px/1.4 var(--rm-mono);
+  }
+
+  th,
+  td {
+    border: var(--rm-divider);
+    padding: 8px 5px;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  th {
+    color: var(--rm-accent);
+    font-weight: 400;
+    background: var(--rm-specimen);
+  }
+
+  dl {
+    display: none;
+  }
+
+  @media (max-width: 680px) {
+    table {
+      display: none;
+    }
+
+    dl {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      font: var(--rm-meta);
+    }
+
+    dt {
+      background: var(--rm-specimen);
+      border: var(--rm-divider);
+      color: var(--rm-accent);
+      padding: 6px 8px;
+    }
+
+    dd {
+      margin: 0;
+      padding: 6px 8px;
+      border-block-end: var(--rm-divider);
+    }
+  }
+</style>

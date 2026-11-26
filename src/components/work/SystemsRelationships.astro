@@ -1,0 +1,24 @@
+---
+import FigurePlate from '../editorial/FigurePlate.astro';
+import RelationshipMap from './RelationshipMap.astro';
+
+interface Props {
+  compact?: boolean;
+  reused?: boolean;
+}
+
+const { compact = false, reused = false } = Astro.props;
+---
+
+{compact ? (
+  <RelationshipMap compact />
+) : (
+  <FigurePlate
+    number="1.2"
+    title="Systems relationships"
+    qualifier={reused ? 'From W–01 · Conceptual' : 'Conceptual illustration'}
+    caption="Developers and applications reach AI capabilities through a shared access layer, where usability and governance can be designed together."
+  >
+    <RelationshipMap />
+  </FigurePlate>
+)}

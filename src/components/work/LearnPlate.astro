@@ -1,0 +1,155 @@
+---
+import { Image } from 'astro:assets';
+import FigurePlate from '../editorial/FigurePlate.astro';
+import { specimens } from '../../data/work';
+
+interface Props {
+  featured?: boolean;
+}
+
+const { featured = false } = Astro.props;
+const { image, alt } = specimens['spellbooks-learn'];
+---
+
+<FigurePlate
+  number="3.1"
+  title={
+    featured ? 'Spellbooks Learn, assignment creation' : 'The incantation box'
+  }
+  qualifier={featured ? 'W–03' : 'Plate 3'}
+  caption={
+    featured
+      ? 'The Spellbooks Learn activity composer. Interface detail from a demo session.'
+      : 'The Spellbooks Learn activity composer, captured with demo data.'
+  }
+>
+  <div class:list={['capture', featured && 'featured']}>
+    <div class="image-wrap">
+      <Image
+        src={image}
+        alt={alt}
+        widths={[320, 480, 780]}
+        sizes="(max-width: 600px) 80vw, 680px"
+        priority={!featured}
+      />
+      <span class="callout prompt" aria-hidden="true">
+        1
+      </span>
+      <span class="callout options" aria-hidden="true">
+        2
+      </span>
+    </div>
+  </div>
+  {!featured && (
+    <ol class="callout-notes">
+      <li>
+        <strong>The prompt.</strong> A parent describes the activity in their
+        own words.
+      </li>
+      <li>
+        <strong>The controls.</strong> The suggested level, length, and reading
+        goal can be refined before generating the activity.
+      </li>
+    </ol>
+  )}
+</FigurePlate>
+
+<style>
+  .capture {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: clamp(12px, 3vw, 36px);
+    margin: 16px;
+    background: var(--rm-specimen);
+  }
+
+  .capture::before,
+  .capture::after {
+    content: '';
+    position: absolute;
+    inline-size: 12px;
+    block-size: 12px;
+    pointer-events: none;
+  }
+
+  .capture::before {
+    inset: 8px auto auto 8px;
+    border-block-start: var(--rm-line);
+    border-inline-start: var(--rm-line);
+  }
+
+  .capture::after {
+    inset: auto 8px 8px auto;
+    border-block-end: var(--rm-line);
+    border-inline-end: var(--rm-line);
+  }
+
+  .image-wrap {
+    position: relative;
+    max-inline-size: min(100%, 700px);
+  }
+
+  .featured .image-wrap {
+    max-inline-size: min(100%, 365px);
+  }
+
+  .image-wrap img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  .callout {
+    position: absolute;
+    display: inline-grid;
+    align-items: center;
+    justify-items: center;
+    inline-size: 27px;
+    block-size: 27px;
+    font: var(--rm-meta);
+    border-radius: 50%;
+    transform: translate(35%, -50%);
+  }
+
+  .prompt {
+    top: 33%;
+    right: 5%;
+    background: var(--rm-accent);
+    color: var(--rm-panel);
+  }
+
+  .options {
+    top: 78%;
+    right: 5%;
+    border: var(--rm-emphasis);
+    color: var(--rm-accent);
+    background: var(--rm-panel);
+  }
+
+  .callout-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 36px;
+    margin: 0;
+    padding: 0 24px 14px 45px;
+    font: var(--rm-body-small);
+    color: var(--rm-graphite);
+  }
+
+  .callout-notes li {
+    flex: 1 1 220px;
+    padding-inline-start: 4px;
+  }
+
+  .callout-notes li::marker {
+    font-family: var(--rm-mono);
+    color: var(--rm-accent);
+  }
+
+  @media (max-width: 600px) {
+    .capture {
+      margin: 10px;
+    }
+  }
+</style>

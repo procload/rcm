@@ -1,0 +1,176 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const layers = [
+  ['Access & identity', 'Who is asking'],
+  ['Routing & fallback', 'Where the request goes'],
+  ['Policy & quotas', 'What is allowed'],
+  ['Observability & evaluation', 'What happened and how well it worked'],
+];
+---
+
+<div class:list={['systems-map', compact && 'compact']}>
+  <div class="peers">
+    <div>
+      Developers <small>who build with AI</small>
+    </div>
+    <div>
+      Applications <small>that people use</small>
+    </div>
+  </div>
+  <div class="connector" aria-hidden="true">
+    request ↓ · ↑ response
+  </div>
+  <div class="access">
+    <p>A shared access layer</p>
+    <dl>
+      {layers.map(([term, description]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{description}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <div class="connector" aria-hidden="true">
+    routes to ↓
+  </div>
+  <div class="capabilities">
+    AI capabilities <small>many models, many providers</small>
+  </div>
+  <p class="governance">
+    Governance <small>policy · access · audit across every connection</small>
+  </p>
+</div>
+
+<style>
+  .systems-map {
+    width: min(100%, 820px);
+    margin-inline: auto;
+    padding: clamp(14px, 3vw, 34px);
+    font: var(--rm-meta);
+    text-align: center;
+  }
+
+  .peers {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .peers > div {
+    flex: 0 1 190px;
+    padding: 9px 12px;
+    border: var(--rm-line);
+  }
+
+  small {
+    display: block;
+    font-size: inherit;
+    color: var(--rm-gray);
+  }
+
+  .access {
+    border: var(--rm-emphasis);
+    text-align: start;
+  }
+
+  .access p {
+    margin: 0;
+    border-block-end: var(--rm-divider);
+    padding: 8px 12px;
+    color: var(--rm-accent);
+  }
+
+  .access dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .access dl > div {
+    padding: 10px 12px;
+    border-inline-end: var(--rm-divider);
+  }
+
+  .access dl > div:nth-child(-n + 2) {
+    border-block-end: var(--rm-divider);
+  }
+
+  .access dd {
+    color: var(--rm-gray);
+    font-size: 11px;
+    margin: 0;
+  }
+
+  .connector {
+    padding: 5px 0;
+    color: var(--rm-accent);
+  }
+
+  .capabilities {
+    width: fit-content;
+    min-width: min(100%, 270px);
+    margin-inline: auto;
+    padding: 9px 12px;
+    background: var(--rm-ink);
+    color: var(--rm-inverse);
+  }
+
+  .capabilities small {
+    color: var(--rm-inverse-muted);
+  }
+
+  .governance {
+    margin: 18px 0 0;
+    border: var(--rm-divider);
+    padding: 8px 12px;
+  }
+
+  .governance small {
+    display: inline;
+  }
+
+  .compact {
+    padding: 8px 15px;
+    font-size: 10px;
+  }
+
+  .compact .peers > div,
+  .compact .access p,
+  .compact .access dl > div,
+  .compact .capabilities,
+  .compact .governance {
+    padding: 3px 8px;
+  }
+
+  .compact .connector {
+    padding: 2px 0;
+  }
+
+  .compact .governance {
+    margin-top: 5px;
+  }
+
+  .compact .access dd,
+  .compact small {
+    display: none;
+  }
+
+  @media (max-width: 520px) {
+    .systems-map {
+      width: 100%;
+    }
+
+    .peers > div {
+      flex-basis: 50%;
+    }
+
+    .governance small {
+      display: block;
+    }
+  }
+</style>

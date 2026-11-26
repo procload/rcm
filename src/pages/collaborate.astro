@@ -1,0 +1,656 @@
+---
+import EvidenceOfPractice from '../components/practice/EvidenceOfPractice.astro';
+import FieldsOfCollaboration from '../components/practice/FieldsOfCollaboration.astro';
+import EngagementModels from '../components/practice/EngagementModels.astro';
+import {
+  capabilities,
+  disciplines,
+  type Discipline,
+} from '../data/capabilities';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const disciplineDetails = {
+  D: 'Enterprise component systems and interface architecture, including Fluent and Fabric at Microsoft.',
+  A: 'Infrastructure, evaluations, and intelligent systems. My current work is in enterprise AI at 84.51°.',
+  P: 'Designing and shipping products end to end through Spellbooks.',
+};
+
+const approach = [
+  { number: 'i.', action: 'Investigate', detail: 'the problem as it is' },
+  { number: 'ii.', action: 'Direct', detail: 'a course worth taking' },
+  { number: 'iii.', action: 'Build', detail: 'it in working software' },
+];
+---
+
+<BaseLayout
+  title="Collaborate"
+  description="Work with Ryan Merrill on AI-native design systems, evaluations, architecture, engineering practice, and product exploration."
+  section="collaborate"
+  eyebrow="§ 04 Collaborate — A statement of practice"
+  subline="Select engagements"
+>
+  <section class="rail-row invitation" aria-labelledby="collaborate-title">
+    <p class="rail-label">§ 4.0 — Invitation</p>
+    <div class="rail-main">
+      <h1 class="display-index" id="collaborate-title">
+        Good work begins with an interesting problem.
+      </h1>
+      <div class="invitation-copy">
+        <p class="lede">
+          I occasionally collaborate with organizations, researchers, and
+          independent teams working where design, engineering, and artificial
+          intelligence meet.
+        </p>
+        <p>
+          My interests are in making complex systems intelligible, investigating
+          emerging technologies, and translating promising ideas into useful
+          things. Engagements are small, clearly scoped, and sit alongside my
+          primary professional work.
+        </p>
+      </div>
+    </div>
+    <aside class="margin-note availability">
+      <dl>
+        <dt>Availability</dt>
+        <dd>Select engagements</dd>
+        <dt>Location</dt>
+        <dd>{site.location} · remote</dd>
+      </dl>
+      <a href="#contact">
+        Begin with a short note <span aria-hidden="true">→</span>
+      </a>
+    </aside>
+  </section>
+
+  <section
+    class="rail-row collaborate-section"
+    id="positioning"
+    aria-labelledby="discipline-title"
+  >
+    <h2 class="rail-label" id="discipline-title">
+      § 4.1 — Three disciplines
+    </h2>
+    <div class="rail-main positioning">
+      <p class="section-lede">
+        Most problems in emerging technology need more than one discipline at
+        once. I bring technical depth and design judgment to the same table.
+      </p>
+      <dl class="disciplines">
+        {(Object.keys(disciplines) as Discipline[]).map((letter) => (
+          <div>
+            <dt>
+              <span aria-hidden="true">{letter}</span>
+              {disciplines[letter]}
+            </dt>
+            <dd>{disciplineDetails[letter]}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="field-plot">
+        <FieldsOfCollaboration />
+      </div>
+      <ol class="approach" role="list">
+        {approach.map(({ number, action, detail }) => (
+          <li>
+            <span aria-hidden="true">{number}</span> {action}{' '}
+            <small>{detail}</small>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section
+    class="rail-row collaborate-section"
+    id="fields"
+    aria-labelledby="fields-title"
+  >
+    <h2 class="rail-label" id="fields-title">
+      § 4.2 — Fields of collaboration
+    </h2>
+    <div class="rail-main fields">
+      {capabilities.map((capability) => (
+        <article class="field" id={capability.id} tabindex="-1">
+          <p class="field-index">{capability.number}</p>
+          <div class="field-copy">
+            <h3>{capability.title}</h3>
+            <p>{capability.description}</p>
+          </div>
+          <div class="engagement-list">
+            <p aria-hidden="true">Typical engagements</p>
+            <ul role="list" aria-label="Typical engagements">
+              {capability.engagements.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <p class="classification">
+            Draws on{' '}
+            <span aria-hidden="true">{capability.disciplines.join(' × ')}</span>
+            <span class="sr-only">
+              {capability.disciplines
+                .map((letter) => disciplines[letter])
+                .join(', ')}
+            </span>
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section
+    class="rail-row collaborate-section"
+    id="models"
+    aria-labelledby="models-title"
+  >
+    <h2 class="rail-label" id="models-title">
+      § 4.3 — Ways of working
+    </h2>
+    <div class="rail-main">
+      <p class="section-lede">
+        Every engagement begins with a question and ends with something you can
+        use. We agree on a scope before work starts.
+      </p>
+      <EngagementModels />
+    </div>
+  </section>
+
+  <section
+    class="rail-row collaborate-section"
+    id="evidence"
+    aria-labelledby="evidence-title"
+  >
+    <h2 class="rail-label" id="evidence-title">
+      § 4.4 — Evidence of practice
+    </h2>
+    <div class="rail-main">
+      <p class="section-lede evidence-lede">
+        A few projects and published experiments behind these fields.
+      </p>
+      <EvidenceOfPractice />
+    </div>
+  </section>
+
+  <section
+    class="rail-row correspondence"
+    id="contact"
+    aria-labelledby="contact-label"
+  >
+    <h2 class="rail-label" id="contact-label">
+      § 4.5 — Correspondence
+    </h2>
+    <div class="rail-main contact">
+      <div class="contact-copy">
+        <h3>What are you working on?</h3>
+        <p class="lede">
+          I’m available for select, clearly scoped engagements. If you’re
+          investigating an interesting problem and think my experience could be
+          useful, I’d welcome a conversation.
+        </p>
+        <p>
+          Based in {site.location}. Available for remote collaboration and
+          select local engagements.
+        </p>
+        <a class="contact-action" href={`mailto:${site.email}`}>
+          Write to {site.email}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <aside class="margin-note">
+        <p>A useful first note says</p>
+        <ol type="a">
+          <li>what you’re investigating</li>
+          <li>where it stands today</li>
+          <li>what a good outcome looks like</li>
+        </ol>
+        <p>A few sentences are plenty.</p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .collaborate-section {
+    padding-block: 80px;
+  }
+
+  .invitation {
+    padding-block: 96px 88px;
+  }
+
+  .invitation h1 {
+    max-width: 13ch;
+    margin: 0 0 48px;
+  }
+
+  .invitation-copy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+  }
+
+  .invitation-copy p {
+    flex: 1 1 295px;
+    margin: 0;
+  }
+
+  .invitation-copy .lede {
+    font-size: 23px;
+  }
+
+  .invitation-copy p:last-child,
+  .contact-copy > p:not(.lede) {
+    color: var(--rm-graphite);
+  }
+
+  .availability {
+    flex: 1 1 200px;
+  }
+
+  .availability dl {
+    margin: 0;
+  }
+
+  .availability dt {
+    color: var(--rm-ink);
+  }
+
+  .availability dd {
+    margin: 0 0 12px;
+  }
+
+  .availability a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    color: var(--rm-accent);
+  }
+
+  .section-lede {
+    max-width: 32em;
+    margin: 0 0 40px;
+    font: 400 27px/1.35 var(--rm-serif);
+  }
+
+  .positioning {
+    display: grid;
+    grid-template-columns: minmax(0, 0.67fr) minmax(0, 1fr);
+    grid-template-areas: 'intro diagram' 'disciplines diagram' 'approach diagram';
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: 28px 56px;
+  }
+
+  .positioning .section-lede {
+    grid-area: intro;
+    margin: 0;
+  }
+
+  .disciplines {
+    grid-area: disciplines;
+    margin: 0;
+    border-top: var(--rm-line);
+  }
+
+  .disciplines div {
+    position: relative;
+    padding: 14px 0 14px 46px;
+    border-bottom: var(--rm-divider);
+  }
+
+  .disciplines dt {
+    font: 400 20px/1.3 var(--rm-serif);
+  }
+
+  .disciplines dt span {
+    position: absolute;
+    inset: 15px auto auto 0;
+    color: var(--rm-accent);
+    font: var(--rm-meta);
+  }
+
+  .disciplines dd {
+    margin: 4px 0 0;
+    color: var(--rm-gray);
+    font: var(--rm-body-small);
+    font-size: 14px;
+  }
+
+  .field-plot {
+    grid-area: diagram;
+    min-width: 0;
+  }
+
+  .approach {
+    grid-area: approach;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    padding: 0;
+    border: var(--rm-line);
+    font: var(--rm-meta);
+    list-style: none;
+  }
+
+  .approach li {
+    padding: 12px 14px;
+  }
+
+  .approach li + li {
+    border-inline-start: var(--rm-divider);
+  }
+
+  .approach span {
+    color: var(--rm-accent);
+  }
+
+  .approach small {
+    display: block;
+    color: var(--rm-gray);
+    font-size: 11px;
+  }
+
+  .fields {
+    border-top: var(--rm-line);
+  }
+
+  .field {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-areas: 'index title examples' 'index title class';
+    align-items: start;
+    gap: 12px 40px;
+    padding: 36px 0;
+    border-bottom: var(--rm-divider);
+    scroll-margin-top: 20px;
+  }
+
+  .field-index {
+    grid-area: index;
+    margin: 0;
+    color: var(--rm-accent);
+    font: 300 56px/0.9 var(--rm-serif);
+  }
+
+  .field-copy {
+    grid-area: title;
+  }
+
+  .field-copy h3 {
+    margin: 0 0 10px;
+    font: 400 32px/1.1 var(--rm-serif);
+  }
+
+  .field-copy p {
+    max-width: 32em;
+    margin: 0;
+    color: var(--rm-graphite);
+  }
+
+  .engagement-list {
+    grid-area: examples;
+    font: var(--rm-meta);
+  }
+
+  .engagement-list p,
+  .classification {
+    margin: 0;
+    color: var(--rm-gray);
+    font: 400 11px/1.55 var(--rm-mono);
+  }
+
+  .engagement-list ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .engagement-list li {
+    padding: 5px 0;
+    border-top: var(--rm-row);
+  }
+
+  .classification {
+    grid-area: class;
+  }
+
+  .classification span[aria-hidden] {
+    color: var(--rm-accent);
+  }
+
+  .evidence-lede {
+    font-size: 23px;
+  }
+
+  .correspondence {
+    padding-block: 96px 104px;
+    border-bottom: 0;
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 40px 56px;
+  }
+
+  .contact-copy {
+    flex: 3 1 400px;
+    min-width: 0;
+  }
+
+  .contact-copy h3 {
+    margin: 0 0 28px;
+    font: 300 clamp(44px, 5vw, 72px)/1 var(--rm-serif);
+    letter-spacing: -0.02em;
+  }
+
+  .contact-copy p {
+    max-width: 32em;
+    margin: 0 0 20px;
+  }
+
+  .contact-action {
+    display: inline-flex;
+    min-width: min(100%, 16rem);
+    max-width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 24px;
+    background: var(--rm-ink);
+    color: var(--rm-paper);
+    font: 400 15px/1.4 var(--rm-mono);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .contact-action:hover {
+    background: var(--rm-accent);
+    color: var(--rm-paper);
+  }
+
+  .contact .margin-note {
+    flex: 1 1 240px;
+  }
+
+  .contact .margin-note p {
+    margin: 0;
+  }
+
+  .contact .margin-note p:first-child {
+    color: var(--rm-ink);
+  }
+
+  .contact .margin-note ol {
+    margin-block: 6px 12px;
+    padding-inline-start: 20px;
+  }
+
+  .contact .margin-note li::marker {
+    color: var(--rm-accent);
+  }
+
+  @media (max-width: 1100px) {
+    .positioning {
+      grid-template-areas: 'intro' 'disciplines' 'diagram' 'approach';
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+    }
+
+    .availability {
+      align-self: start;
+    }
+  }
+
+  @media (max-width: 850px) {
+    .field {
+      grid-template-columns: 64px minmax(0, 1fr);
+      grid-template-areas: 'index title' 'index examples' 'index class';
+      column-gap: 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .collaborate-section,
+    .correspondence,
+    .invitation {
+      padding-block: 44px;
+    }
+
+    .invitation h1 {
+      max-width: none;
+      margin-bottom: 28px;
+      font-size: clamp(38px, 11.3vw, 44px);
+      line-height: 1;
+    }
+
+    .invitation-copy {
+      gap: 16px;
+    }
+
+    .invitation-copy .lede {
+      font-size: 20px;
+    }
+
+    .availability {
+      flex-basis: 100%;
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+
+    .availability dl {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      border-top: var(--rm-line);
+      font-size: 11px;
+    }
+
+    .availability dt,
+    .availability dd {
+      margin: 0;
+      padding-block: 8px;
+      border-bottom: var(--rm-divider);
+    }
+
+    .availability a {
+      min-height: 44px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .positioning {
+      gap: 20px;
+    }
+
+    .section-lede {
+      margin-bottom: 24px;
+      font-size: 22px;
+    }
+
+    .disciplines div {
+      padding-block: 12px;
+      padding-inline-start: 36px;
+    }
+
+    .disciplines dt {
+      font-size: 18px;
+    }
+
+    .disciplines dd {
+      font-size: 13px;
+    }
+
+    .approach {
+      grid-template-columns: 1fr;
+    }
+
+    .approach li {
+      padding: 8px 12px;
+    }
+
+    .approach li + li {
+      border-top: var(--rm-divider);
+      border-inline-start: 0;
+    }
+
+    .approach small {
+      display: inline;
+    }
+
+    .approach small::before {
+      content: ' — ';
+    }
+
+    .field {
+      grid-template-columns: 48px minmax(0, 1fr);
+      grid-template-areas: 'index class' 'title title' 'examples examples';
+      align-items: center;
+      padding-block: 24px;
+    }
+
+    .field-index {
+      font-size: 32px;
+    }
+
+    .field-copy h3 {
+      font-size: 26px;
+    }
+
+    .field-copy p,
+    .invitation-copy p:last-child {
+      font-size: 15px;
+    }
+
+    .engagement-list p {
+      display: none;
+    }
+
+    .engagement-list ul {
+      margin-top: 4px;
+      font-size: 11px;
+    }
+
+    .classification {
+      justify-self: end;
+    }
+
+    .contact {
+      gap: 24px 56px;
+    }
+
+    .contact-copy h3 {
+      margin-bottom: 18px;
+      font-size: 44px;
+    }
+
+    .contact-action {
+      display: flex;
+      padding-inline: 14px;
+      font-size: 13px;
+    }
+  }
+</style>

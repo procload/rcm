@@ -1,0 +1,410 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FeaturedWork from '../../components/work/FeaturedWork.astro';
+import WorkRows from '../../components/work/WorkRows.astro';
+import { archivedProjects, disciplines, getProjects } from '../../data/work';
+import type { Discipline } from '../../data/work';
+
+const projects = await getProjects();
+const filters = [
+  { key: '', label: 'All work', count: projects.length },
+  ...(Object.keys(disciplines) as Discipline[]).map((key) => ({
+    key,
+    label: disciplines[key],
+    count: projects.filter(({ data }) => data.disciplines.includes(key)).length,
+  })),
+];
+---
+
+<BaseLayout
+  title="Selected work"
+  description="Professional projects, independent products, and experiments across design, engineering, and emerging technology."
+  section="work"
+>
+  <Fragment slot="subbar">
+    <span class="catalog-subbar">
+      § 02 Selected work <span>— Index of projects</span>
+    </span>
+    <span class="catalog-subbar-count">
+      {projects.length} entries · {archivedProjects.length} archived
+    </span>
+  </Fragment>
+  <section class="rail-row catalog-intro">
+    <p class="rail-label">§ 2.0 — Index</p>
+    <div class="rail-main catalog-intro-inner">
+      <h1 class="display-index">Selected work</h1>
+      <p>
+        Professional projects, independent products, and experiments across
+        design, engineering, and emerging technology.
+      </p>
+    </div>
+  </section>
+
+  <div id="work-catalog">
+    <div
+      class="filter"
+      role="group"
+      aria-label="Filter by discipline"
+      data-filters
+      hidden
+    >
+      <span class="filter-label" aria-hidden="true">
+        Classify
+      </span>
+      {filters.map(({ key, label, count }) => (
+        <button
+          type="button"
+          aria-pressed={!key ? 'true' : 'false'}
+          data-filter={key}
+        >
+          <span class="filter-mark" aria-hidden="true">
+            {key || '∗'}
+          </span>
+          <span class="filter-title">{label}</span>
+          <span class="filter-count" aria-label={`${count} entries`}>
+            {count}
+          </span>
+        </button>
+      ))}
+    </div>
+    <p class="filter-status" data-filter-status role="status" hidden></p>
+
+    <FeaturedWork />
+    <WorkRows projects={projects} />
+  </div>
+
+  <section
+    class="rail-row archive"
+    id="archive"
+    aria-labelledby="archive-heading"
+  >
+    <h2 class="rail-label" id="archive-heading">
+      § 2.9 — Archive
+    </h2>
+    <div class="rail-main">
+      <p>Earlier projects at their original addresses.</p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" class="optional">
+              No.
+            </th>
+            <th scope="col">Project</th>
+            <th scope="col">Context</th>
+            <th scope="col" class="optional">
+              Work
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {archivedProjects.map((project) => (
+            <tr>
+              <td class="code optional">{project.code}</td>
+              <td>
+                <a href={project.path}>{project.title}</a>
+              </td>
+              <td>{project.context}</td>
+              <td class="optional">{project.summary}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const catalog = document.querySelector<HTMLElement>('#work-catalog');
+  const filterBar = catalog?.querySelector<HTMLElement>('[data-filters]');
+  const featured = catalog?.querySelector<HTMLElement>(
+    '[data-project-featured]',
+  );
+  const status = catalog?.querySelector<HTMLElement>('[data-filter-status]');
+  const buttons = Array.from(
+    filterBar?.querySelectorAll<HTMLButtonElement>('[data-filter]') ?? [],
+  );
+  const groups = Array.from(
+    catalog?.querySelectorAll<HTMLElement>('[data-project-group]') ?? [],
+  );
+  const rows = Array.from(
+    catalog?.querySelectorAll<HTMLElement>('[data-project-classes]') ?? [],
+  );
+
+  function applyFilter(key: string, updateUrl = false) {
+    if (!catalog || !status) return;
+
+    for (const button of buttons) {
+      button.setAttribute(
+        'aria-pressed',
+        String(button.dataset.filter === key),
+      );
+    }
+    for (const row of rows) {
+      row.hidden =
+        Boolean(key) && !row.dataset.projectClasses?.split(' ').includes(key);
+    }
+    for (const group of groups) {
+      const shown = group.querySelectorAll(
+        '[data-project-classes]:not([hidden])',
+      ).length;
+      group.hidden = shown === 0;
+      for (const count of group.querySelectorAll('[data-group-count]'))
+        count.textContent = String(shown);
+      const entryWord = group.querySelector('[data-entry-word]');
+      if (entryWord) entryWord.textContent = shown === 1 ? 'entry' : 'entries';
+    }
+    if (featured) featured.hidden = Boolean(key);
+    catalog.dataset.activeClass = key;
+
+    const shown = rows.filter((row) => !row.hidden).length;
+    status.textContent = key
+      ? `Showing ${shown} of ${rows.length} entries.`
+      : `Showing all ${rows.length} entries.`;
+
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      if (key) url.searchParams.set('class', key);
+      else url.searchParams.delete('class');
+      window.history.replaceState(null, '', url);
+    }
+  }
+
+  if (filterBar && status) {
+    for (const button of buttons) {
+      button.addEventListener('click', () =>
+        applyFilter(button.dataset.filter ?? '', true),
+      );
+    }
+    const initialClass = new URLSearchParams(location.search).get('class');
+    applyFilter(
+      buttons.some((button) => button.dataset.filter === initialClass)
+        ? (initialClass ?? '')
+        : '',
+    );
+    filterBar.hidden = false;
+    status.hidden = false;
+  }
+</script>
+
+<style>
+  .catalog-intro {
+    padding-block: 88px 56px;
+  }
+
+  .catalog-intro-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 24px 56px;
+  }
+
+  .catalog-intro-inner h1 {
+    flex: 1 1 380px;
+    margin: 0;
+  }
+
+  .catalog-intro-inner p {
+    flex: 1 1 260px;
+    margin: 0;
+    font: 400 21px/1.45 var(--rm-serif);
+  }
+
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    border-block: var(--rm-line);
+    margin-block-end: 8px;
+  }
+
+  .filter-label {
+    display: flex;
+    align-items: center;
+    padding-inline-end: 20px;
+    font: var(--rm-meta);
+    color: var(--rm-gray);
+  }
+
+  .filter button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-block-size: 52px;
+    padding: 0 20px;
+    border: none;
+    border-inline-start: var(--rm-divider);
+    border-radius: 0;
+    background: transparent;
+    color: var(--rm-ink);
+    font: 400 15px/1.25 var(--rm-sans);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .filter button:focus-visible {
+    z-index: 1;
+  }
+
+  .filter button:hover {
+    color: var(--rm-accent);
+  }
+
+  .filter button[aria-pressed='true'] {
+    color: var(--rm-inverse);
+    background: var(--rm-ink);
+  }
+
+  .filter-mark {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 22px;
+    height: 22px;
+    border: 1px solid currentColor;
+    font: var(--rm-meta);
+  }
+
+  .filter-count,
+  .filter-status {
+    font: var(--rm-meta);
+  }
+
+  .filter-status {
+    color: var(--rm-gray);
+    margin: 0 0 8px;
+  }
+
+  .archive {
+    padding-block: 72px 96px;
+    row-gap: 8px;
+  }
+
+  .archive p {
+    margin: 0 0 18px;
+    color: var(--rm-gray);
+    font: var(--rm-body-small);
+  }
+
+  .archive table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 400 14px/1.5 var(--rm-sans);
+  }
+
+  .archive th,
+  .archive td {
+    padding: 8px 12px 8px 0;
+    text-align: left;
+  }
+
+  .archive th {
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+    border-bottom: var(--rm-line);
+  }
+
+  .archive td {
+    border-bottom: var(--rm-divider);
+  }
+
+  .archive a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--rm-touch);
+    font: 400 20px/1.2 var(--rm-serif);
+    text-decoration-color: var(--rm-rule);
+  }
+
+  .archive .code {
+    font: var(--rm-meta);
+    color: var(--rm-accent);
+  }
+
+  .filter[hidden],
+  .filter-status[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .filter button {
+      flex: 1 1 auto;
+      padding-inline: 12px;
+    }
+
+    .filter-label {
+      padding-inline-end: 12px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .catalog-intro {
+      padding-block: 36px 28px;
+      row-gap: 12px;
+    }
+
+    .catalog-subbar span,
+    .catalog-subbar-count,
+    .catalog-intro > .rail-label {
+      display: none;
+    }
+
+    .catalog-intro-inner {
+      row-gap: 16px;
+    }
+
+    .catalog-intro-inner p {
+      font-size: 18px;
+    }
+
+    .filter {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-block-end: none;
+      border-inline-start: var(--rm-divider);
+    }
+
+    .filter-label {
+      display: none;
+    }
+
+    .filter button {
+      gap: 6px;
+      padding: 6px 8px;
+      border-inline-start: none;
+      border-inline-end: var(--rm-divider);
+      border-block-end: var(--rm-divider);
+      font-size: 13px;
+    }
+
+    .filter-title {
+      flex: 1;
+    }
+
+    .filter-mark {
+      flex-basis: 20px;
+      height: 20px;
+    }
+
+    .filter-count,
+    .filter-status {
+      font-size: 11px;
+    }
+
+    .archive {
+      padding-block: 44px;
+    }
+
+    .archive th,
+    .archive td {
+      padding-block: 0;
+    }
+
+    .archive a {
+      font-size: 18px;
+    }
+
+    .archive .optional {
+      display: none;
+    }
+  }
+</style>

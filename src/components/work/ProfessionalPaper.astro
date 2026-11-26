@@ -1,0 +1,458 @@
+---
+import AbstractionLayers from './AbstractionLayers.astro';
+import DesignEngineeringMatrix from './DesignEngineeringMatrix.astro';
+import ProblemDecomposition from './ProblemDecomposition.astro';
+import SystemsRelationships from './SystemsRelationships.astro';
+import { site } from '../../data/site';
+
+const investigations = [
+  [
+    'Model access & abstraction',
+    'What to put behind a common interface and what to keep visible.',
+  ],
+  [
+    'Developer experience',
+    'Defaults, errors, and documentation as part of the product.',
+  ],
+  [
+    'Reliability & observability',
+    'Seeing what models do in use and where their behavior changes.',
+  ],
+  ['Access management & governance', 'Encoding policy in the tools teams use.'],
+  [
+    'Interface architecture',
+    'Consistent forms for requests, responses, and failures.',
+  ],
+  [
+    'Design & engineering coherence',
+    'A shared vocabulary across code, documentation, and teams.',
+  ],
+];
+
+const tradeoffs = [
+  [
+    'Abstraction ↔ control',
+    'A common interface helps most teams. A few need access to details such as model settings or provider-specific capabilities.',
+  ],
+  [
+    'Central policy ↔ team autonomy',
+    'Rules applied in one place are consistent. Teams still need to understand how those rules affect their work.',
+  ],
+  [
+    'Consistency ↔ speed of adoption',
+    'A shared interface takes time to agree on. Teams can adopt it incrementally as standards settle.',
+  ],
+];
+
+const findings = [
+  [
+    'Infrastructure is also a user experience.',
+    'Developers judge it by how easily they can get started, work within constraints, and recover from problems.',
+  ],
+  [
+    'Abstraction requires thoughtful boundaries.',
+    'Every layer that simplifies a task decides which underlying details remain visible to the person using it.',
+  ],
+  [
+    'Governance and usability belong in the same design.',
+    'Clear defaults and useful error messages help developers act on policy while they work.',
+  ],
+  [
+    'Coherence matters more as systems grow.',
+    'Consistent interfaces and language help people move between parts of a system as its capabilities expand.',
+  ],
+];
+
+const references = [
+  {
+    href: 'https://www.nist.gov/itl/ai-risk-management-framework',
+    title: 'NIST AI Risk Management Framework ↗',
+    relation: 'Public guidance on AI risk management.',
+  },
+  {
+    href: site.links.grimoire,
+    title: 'The Grimoire ↗',
+    relation: 'Independent engineering essays and build logs.',
+  },
+  {
+    href: '/work/spellbooks-learn/',
+    title: 'W–03 Spellbooks Learn',
+    relation:
+      'An independent example of interface design for AI-assisted learning.',
+  },
+  {
+    href: '/work/eldritch-ui/',
+    title: 'W–06 Eldritch UI',
+    relation: 'AI-native interface conventions.',
+  },
+  {
+    href: '/collaborate/#f03',
+    title: 'Field 03 · AI engineering & architecture',
+    relation: 'The collaboration brief.',
+  },
+];
+---
+
+<section class="rail-row problem" id="s1">
+  <h2 class="rail-label">
+    <span>1</span> — The problem
+  </h2>
+  <div class="rail-main prose-with-note">
+    <div>
+      <p>
+        As organizations adopt artificial intelligence across more products and
+        workflows, they face recurring challenges in model access, reliability,
+        developer experience, governance, and operations.
+        <sup>
+          <a href="#ref-1" aria-label="Reference 1">
+            [1]
+          </a>
+        </sup>
+      </p>
+      <p>
+        Connecting an application to a model is an early step. A platform also
+        has to give teams a place to build, understand failures, and make
+        responsible choices as usage grows.
+      </p>
+    </div>
+    <aside class="margin-note">
+      These challenges are common to large organizations. The figures use
+      general concepts.
+    </aside>
+  </div>
+</section>
+<ProblemDecomposition />
+
+<section class="rail-row investigation" id="s2">
+  <h2 class="rail-label">
+    <span>2</span> — Areas of investigation
+  </h2>
+  <ol class="rail-main investigations" role="list">
+    {investigations.map(([title, text], index) => (
+      <li>
+        <span class="reference" aria-hidden="true">
+          2.{index + 1}
+        </span>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+<SystemsRelationships />
+<div class="paired-figures">
+  <AbstractionLayers />
+  <DesignEngineeringMatrix />
+</div>
+
+<section class="rail-row approach" id="s3">
+  <h2 class="rail-label">
+    <span>3</span> — Approach &amp; contribution
+  </h2>
+  <div class="rail-main">
+    <div class="prose">
+      <p>
+        I approach this class of work as an interface problem. Developers need
+        to know which capabilities are available, what a request does, and how
+        to respond when it fails.
+      </p>
+      <p>
+        That means designing defaults, errors, naming, and documentation
+        alongside throughput and uptime.
+        <sup>
+          <a href="#ref-2" aria-label="Reference 2">
+            [2]
+          </a>
+        </sup>
+      </p>
+    </div>
+    <div class="contributions">
+      <div>
+        <h3>The organization’s work</h3>
+        <p>
+          The employer context for this paper is 84.51°. The scope here is the
+          general problem of supporting AI development across an organization.
+        </p>
+      </div>
+      <div>
+        <h3>My contribution</h3>
+        <p>
+          This paper is my contribution to the public discussion. It connects
+          interface decisions with engineering constraints such as access,
+          reliability, and evaluation.
+        </p>
+      </div>
+    </div>
+    <h3 class="minor-heading">Tradeoffs worth naming</h3>
+    <dl class="tradeoffs">
+      {tradeoffs.map(([term, description]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{description}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<section class="rail-row findings" id="s4">
+  <div class="finding-label">
+    <h2 class="rail-label">
+      <span>4</span> — Findings &amp; reflections
+    </h2>
+    <p>Lessons for the practice.</p>
+  </div>
+  <ol class="rail-main findings-list" role="list">
+    {findings.map(([title, text], index) => (
+      <li>
+        <span class="reference" aria-hidden="true">
+          4.{index + 1}
+        </span>
+        <div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="rail-row references" id="refs">
+  <h2 class="rail-label">References</h2>
+  <div class="rail-main">
+    <ol role="list">
+      {references.map(({ href, title, relation }, index) => (
+        <li id={`ref-${index + 1}`}>
+          <span class="reference" aria-hidden="true">
+            [{index + 1}]
+          </span>
+          <span>
+            <a href={href}>{title}</a>
+            <span class="relation"> {relation}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+    <p class="disclosure">
+      Written in a personal capacity. The figures are conceptual. The views
+      expressed here are my own.
+    </p>
+  </div>
+</section>
+
+<style>
+  .rail-label span,
+  .reference,
+  sup a {
+    color: var(--rm-accent);
+  }
+
+  .problem,
+  .investigation {
+    padding-block: 80px 40px;
+    border-block-end: 0;
+  }
+
+  .prose-with-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 36px;
+  }
+
+  .prose-with-note > div {
+    flex: 3 1 410px;
+  }
+
+  .prose-with-note aside {
+    align-self: flex-start;
+  }
+
+  .prose,
+  .prose-with-note > div {
+    max-inline-size: 65ch;
+    color: var(--rm-graphite);
+  }
+
+  .prose p,
+  .prose-with-note p {
+    margin: 0 0 12px;
+  }
+
+  sup {
+    margin-inline-start: 2px;
+    vertical-align: super;
+    font: var(--rm-meta);
+  }
+
+  .investigations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 14px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .investigations li {
+    border-block-start: var(--rm-line);
+    padding-block-start: 10px;
+  }
+
+  .reference {
+    font: var(--rm-meta);
+  }
+
+  .investigations h3,
+  .findings-list h3 {
+    margin: 4px 0 6px;
+    font: 400 23px/1.2 var(--rm-serif);
+  }
+
+  .investigations p,
+  .findings-list p {
+    margin: 0;
+    color: var(--rm-graphite);
+    font: var(--rm-body-small);
+  }
+
+  .paired-figures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-block-start: 26px;
+    align-items: start;
+  }
+
+  .approach {
+    padding-block: 80px 88px;
+    border-block-end: var(--rm-line);
+  }
+
+  .contributions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-block: 28px 40px;
+  }
+
+  .contributions > div {
+    border: var(--rm-divider);
+    padding: 16px;
+  }
+
+  .contributions > div:last-child {
+    border-color: var(--rm-accent);
+    background: var(--rm-panel);
+  }
+
+  .contributions h3,
+  .minor-heading {
+    margin: 0 0 8px;
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+  }
+
+  .contributions p,
+  .tradeoffs dd {
+    margin: 0;
+    font: var(--rm-body-small);
+  }
+
+  .tradeoffs,
+  .findings-list,
+  .references ol {
+    border-block-start: var(--rm-line);
+    margin: 0;
+    padding: 0;
+  }
+
+  .tradeoffs > div {
+    display: grid;
+    grid-template-columns: minmax(0, 165px) minmax(0, 1fr);
+    padding: 12px 0;
+    gap: 8px 16px;
+    border-bottom: var(--rm-divider);
+  }
+
+  .tradeoffs dt,
+  .finding-label p {
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+  }
+
+  .finding-label {
+    flex: 1 1 160px;
+  }
+
+  .finding-label p {
+    margin: 6px 0 0;
+  }
+
+  .findings {
+    border-block-end: var(--rm-line);
+  }
+
+  .findings-list,
+  .references ol {
+    list-style: none;
+  }
+
+  .findings-list li,
+  .references li {
+    display: grid;
+    grid-template-columns: 37px minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 0;
+    border-block-end: var(--rm-divider);
+  }
+
+  .findings-list h3 {
+    margin-block-start: 0;
+  }
+
+  .references {
+    padding-block: 56px 72px;
+  }
+
+  .references li {
+    font: var(--rm-body-small);
+  }
+
+  .references a {
+    color: var(--rm-accent);
+  }
+
+  .relation {
+    margin-inline-start: 3px;
+  }
+
+  .disclosure {
+    margin: 22px 0 0;
+    font: var(--rm-meta);
+    color: var(--rm-gray);
+  }
+
+  @media (max-width: 760px) {
+    .problem,
+    .investigation,
+    .approach,
+    .references {
+      padding-block: 44px 32px;
+    }
+
+    .paired-figures,
+    .contributions,
+    .tradeoffs > div {
+      grid-template-columns: 1fr;
+    }
+
+    .prose-with-note {
+      flex-direction: column;
+    }
+
+    .prose-with-note > div,
+    .prose-with-note aside {
+      flex-basis: auto;
+    }
+  }
+</style>

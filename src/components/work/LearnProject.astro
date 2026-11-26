@@ -1,0 +1,195 @@
+---
+import FigurePlate from '../editorial/FigurePlate.astro';
+import LearnPlate from './LearnPlate.astro';
+import { site } from '../../data/site';
+
+const sections = [
+  {
+    name: 'Problem',
+    text: 'Making one reading activity can mean choosing a topic, finding a text at the right level, writing questions, and preparing something a child can use. Parents need a way to make that practice fit the child and the time they have.',
+    note: 'Audience · Parents and other adults supporting K–12 learning.',
+  },
+  {
+    name: 'Investigation',
+    text: 'The incantation box asks for one plain-language description. The composer interprets it, suggests settings, and exposes controls for details such as grade level and the reading goal.',
+    href: site.links.grimoire,
+    note: 'Read the engineering journal ↗',
+  },
+  {
+    name: 'Contribution',
+    text: 'The design work centers on the handoff from a parent’s idea to a usable activity. It gives parents a place to refine the request and review the generated material before a child sees it.',
+    note: 'Design focus · The parent’s control over the activity.',
+  },
+  {
+    name: 'Artifact',
+    text: 'Spellbooks Learn brings reading practice and math modes together. Math stories give practice a narrative setting, and fact practice supports fluency.',
+    href: site.links.learn,
+    note: 'Visit Spellbooks Learn ↗',
+  },
+];
+
+const steps = [
+  'Parent describes an activity',
+  'Review and refine the request',
+  'Generate a draft',
+  'Review, print, or assign',
+];
+---
+
+<LearnPlate />
+
+<div class="project-sections">
+  {sections.map(({ name, text, note, href }, index) => (
+    <section class="rail-row" id={name.toLowerCase()}>
+      <h2 class="rail-label">
+        <span>3.{index + 1}</span> — {name}
+      </h2>
+      <div class="rail-main copy-with-aside">
+        <p>{text}</p>
+        <aside class="margin-note">
+          {href ? <a href={href}>{note}</a> : note}
+        </aside>
+      </div>
+    </section>
+  ))}
+</div>
+
+<div class="process-figure">
+  <FigurePlate
+    number="3.2"
+    title="The activity request"
+    qualifier="Conceptual"
+    caption="The parent supplies the idea and reviews the activity before sharing it with a learner."
+  >
+    <ol class="process" role="list">
+      {steps.map((step) => (
+        <li>{step}</li>
+      ))}
+    </ol>
+  </FigurePlate>
+</div>
+
+<style>
+  .project-sections {
+    margin-block-start: 38px;
+  }
+
+  .project-sections section {
+    padding-block: 40px;
+    border-block-end: 0;
+    border-block-start: var(--rm-divider);
+  }
+
+  .rail-label span {
+    color: var(--rm-accent);
+  }
+
+  .copy-with-aside {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 44px;
+  }
+
+  .copy-with-aside p {
+    flex: 3 1 390px;
+    max-inline-size: 62ch;
+    margin: 0;
+    color: var(--rm-graphite);
+  }
+
+  .copy-with-aside aside {
+    align-self: flex-start;
+  }
+
+  .copy-with-aside a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--rm-touch);
+    color: var(--rm-accent);
+  }
+
+  .process-figure {
+    margin-block: 0 56px;
+  }
+
+  .process {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    padding: 26px 24px 18px;
+    margin: 0;
+    list-style: none;
+    font: var(--rm-meta);
+  }
+
+  .process li {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-block-size: 64px;
+    padding: 10px;
+    border: var(--rm-line);
+    text-align: center;
+  }
+
+  .process li:nth-child(2) {
+    border: var(--rm-emphasis);
+    color: var(--rm-accent);
+  }
+
+  .process li:last-child {
+    background: var(--rm-ink);
+    color: var(--rm-inverse);
+  }
+
+  .process li + li::before {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 1px;
+    background: var(--rm-connector);
+    right: 100%;
+    top: 50%;
+  }
+
+  @media (max-width: 760px) {
+    .project-sections {
+      margin-block-start: 27px;
+    }
+
+    .project-sections section {
+      padding-block: 26px;
+      row-gap: 10px;
+    }
+
+    .copy-with-aside {
+      flex-direction: column;
+    }
+
+    .copy-with-aside p,
+    .copy-with-aside aside {
+      flex-basis: auto;
+    }
+
+    .process-figure {
+      margin-block-end: 34px;
+    }
+
+    .process {
+      grid-template-columns: 1fr;
+      padding: 16px;
+    }
+
+    .process li {
+      min-block-size: 48px;
+    }
+
+    .process li + li::before {
+      width: 1px;
+      height: 25px;
+      right: 50%;
+      top: auto;
+      bottom: 100%;
+    }
+  }
+</style>

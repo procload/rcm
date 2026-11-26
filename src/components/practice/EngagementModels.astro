@@ -1,0 +1,319 @@
+---
+const models = [
+  {
+    number: 'i',
+    title: 'Consultation',
+    explanation:
+      'A focused conversation, or a short series, around one technical or product challenge.',
+    outcome: 'A clear answer, or a direction worth pursuing',
+  },
+  {
+    number: 'ii',
+    title: 'Assessment',
+    explanation:
+      'An independent review of an existing product, architecture, design system, or engineering practice.',
+    outcome: 'Written findings and prioritized recommendations',
+  },
+  {
+    number: 'iii',
+    title: 'Workshop',
+    explanation:
+      'A focused working session with a small team, built around their code and their questions.',
+    outcome: 'A changed practice, documented for later',
+  },
+  {
+    number: 'iv',
+    title: 'Prototype',
+    explanation:
+      'A bounded engagement to investigate an idea through working software.',
+    outcome: 'A working artifact and an informed decision',
+  },
+  {
+    number: 'v',
+    title: 'Research',
+    explanation:
+      'Specialized contributions to AI evaluation, experimentation, and applied research.',
+    outcome: 'Evaluations, benchmarks, or findings',
+  },
+];
+
+const stages = [
+  { name: 'Question', detail: 'a first note' },
+  { name: 'Scope', detail: 'agreed in writing' },
+  { name: 'Work', detail: 'bounded in time' },
+  { name: 'Outcome', detail: 'something you can use' },
+];
+---
+
+<table class="models" aria-label="Engagement models">
+  <thead>
+    <tr>
+      <th scope="col">No.</th>
+      <th scope="col">Model</th>
+      <th scope="col">What it is</th>
+      <th scope="col">You leave with</th>
+    </tr>
+  </thead>
+  <tbody>
+    {models.map(({ number, title, explanation, outcome }) => (
+      <tr>
+        <td>{number}</td>
+        <th scope="row">{title}</th>
+        <td>{explanation}</td>
+        <td>{outcome}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<ol class="models-list" role="list">
+  {models.map(({ number, title, explanation, outcome }) => (
+    <li>
+      <span class="model-index" aria-hidden="true">
+        {number}
+      </span>
+      <h3>{title}</h3>
+      <p>{explanation}</p>
+      <p class="model-outcome">
+        You leave with — <span>{outcome}</span>
+      </p>
+    </li>
+  ))}
+</ol>
+
+<div class="process">
+  <figure>
+    <ol class="flow" role="list">
+      {stages.map(({ name, detail }) => (
+        <li>
+          {name}
+          <small>{detail}</small>
+        </li>
+      ))}
+    </ol>
+    <figcaption>
+      <span>Fig. 2</span> — The shape of an engagement, from the first note to a
+      usable outcome.
+    </figcaption>
+  </figure>
+  <aside class="margin-note">
+    <dl>
+      <dt>Scope</dt>
+      <dd>Each engagement has an agreed outcome and a defined end.</dd>
+      <dt>Fees</dt>
+      <dd>Set per engagement after a first conversation.</dd>
+    </dl>
+  </aside>
+</div>
+
+<style>
+  .models {
+    width: 100%;
+    border-collapse: collapse;
+    font: var(--rm-body-small);
+    text-align: left;
+  }
+
+  .models th,
+  .models td {
+    padding: 18px 16px 18px 0;
+    border-bottom: var(--rm-divider);
+    vertical-align: top;
+  }
+
+  .models th:last-child,
+  .models td:last-child {
+    width: 28%;
+    padding-inline-end: 0;
+  }
+
+  .models thead th {
+    padding-block: 0 10px;
+    border-bottom: var(--rm-line);
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+  }
+
+  .models td:first-child {
+    width: 48px;
+    color: var(--rm-accent);
+    font: 400 13px/1.6 var(--rm-mono);
+  }
+
+  .models th[scope='row'] {
+    width: 22%;
+    font: 400 22px/1.35 var(--rm-serif);
+  }
+
+  .models td:nth-child(3) {
+    color: var(--rm-graphite);
+  }
+
+  .models td:last-child {
+    font: var(--rm-meta);
+  }
+
+  .models-list {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .process {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 24px 40px;
+    margin-top: 48px;
+  }
+
+  .process figure {
+    flex: 999 1 520px;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .process aside {
+    flex: 1 1 210px;
+  }
+
+  .process dl,
+  .process dd {
+    margin: 0;
+  }
+
+  .process dt {
+    color: var(--rm-ink);
+  }
+
+  .process dt:not(:first-child) {
+    margin-top: 12px;
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flow li {
+    position: relative;
+    padding: 12px 14px;
+    border: var(--rm-line);
+    background: var(--rm-panel);
+    font: 400 17px/1.4 var(--rm-serif);
+  }
+
+  .flow li:not(:last-child)::after {
+    position: absolute;
+    inset: 50% -29px auto auto;
+    width: 28px;
+    height: 1px;
+    background: var(--rm-ink);
+    content: '';
+  }
+
+  .flow li:nth-child(2) {
+    border: var(--rm-emphasis);
+  }
+
+  .flow li:last-child {
+    background: var(--rm-ink);
+    color: var(--rm-inverse);
+  }
+
+  .flow small {
+    display: block;
+    color: var(--rm-gray);
+    font: 400 11px/1.55 var(--rm-mono);
+  }
+
+  .flow li:last-child small {
+    color: var(--rm-inverse-muted);
+  }
+
+  figcaption {
+    margin-top: 12px;
+    color: var(--rm-gray);
+    font: var(--rm-caption);
+  }
+
+  figcaption span {
+    color: var(--rm-accent);
+    font-family: var(--rm-mono);
+  }
+
+  @media (max-width: 780px) {
+    .models {
+      display: none;
+    }
+
+    .models-list {
+      display: block;
+      border-top: var(--rm-line);
+    }
+
+    .models-list li {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      align-items: baseline;
+      gap: 7px 10px;
+      padding-block: 14px;
+      border-bottom: var(--rm-divider);
+    }
+
+    .models-list h3 {
+      margin: 0;
+      font: 400 22px/1.25 var(--rm-serif);
+    }
+
+    .models-list p {
+      grid-column: 2;
+      margin: 0;
+      font: var(--rm-body-small);
+    }
+
+    .model-index {
+      color: var(--rm-accent);
+      font: var(--rm-meta);
+    }
+
+    .models-list .model-outcome {
+      color: var(--rm-gray);
+      font: var(--rm-meta);
+    }
+
+    .model-outcome span {
+      color: var(--rm-ink);
+    }
+
+    .process {
+      margin-top: 32px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .flow {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .flow li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 16px;
+    }
+
+    .flow li:not(:last-child)::after {
+      inset: auto auto -15px 50%;
+      width: 1px;
+      height: 14px;
+    }
+  }
+</style>

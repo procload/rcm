@@ -1,0 +1,9 @@
+.astro
+.wrangler
+dist
+node_modules
+pnpm-lock.yaml
+playwright-report
+test-results
+public
+src/content/archive

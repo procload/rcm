@@ -1,0 +1,136 @@
+import { expect, test } from '@playwright/test';
+import { draftProjectPaths } from './project-paths';
+import { article, missing } from './routes';
+import { site } from '../src/data/site';
+
+test('desktop navigation connects the primary sections and projects', async ({
+  page,
+  browserName,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  expect((await page.goto('/'))?.status()).toBe(200);
+  await expect(page).toHaveTitle(/Ryan Merrill/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'A practice in useful technology.',
+  );
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  await expect(skip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+
+  const primary = page.getByRole('navigation', {
+    name: 'Primary',
+    exact: true,
+  });
+  for (const [name, url] of [
+    ['Practice', '/practice/'],
+    ['Writing', '/writing/'],
+    ['Collaborate', '/collaborate/'],
+    ['Work', '/work/'],
+  ]) {
+    await primary.getByRole('link', { name, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${url}$`));
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(
+      primary.getByRole('link', { name, exact: true }),
+    ).toHaveAttribute('aria-current', 'page');
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  }
+  await page
+    .getByRole('link', { name: /Spellbooks Learn/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/work\/spellbooks-learn\/$/);
+  await expect(
+    page.getByRole('img', { name: /Spellbooks Learn composer/ }),
+  ).toHaveAttribute('fetchpriority', 'high');
+  expect(errors).toEqual([]);
+});
+
+test('the mobile menu opens, closes on Escape, restores focus and navigates', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const open = page.getByRole('button', { name: 'Menu' });
+  const menu = page.getByRole('dialog', { name: 'Site menu' });
+  await open.focus();
+  await page.keyboard.press('Enter');
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'Close' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(open).toBeFocused();
+  await open.click();
+  await menu.getByRole('link', { name: 'Writing' }).click();
+  await expect(page).toHaveURL(/\/writing\/$/);
+});
+
+test('Work filters and restores the unclassified archive', async ({ page }) => {
+  await page.goto('/work/');
+  const rows = page.locator('[data-project-classes]:visible');
+  await expect(rows).toHaveCount(6);
+  const ai = page.getByRole('button', { name: /Applied AI engineering/i });
+  await ai.click();
+  await expect(ai).toHaveAttribute('aria-pressed', 'true');
+  await expect(rows).toHaveCount(4);
+  await expect(page.getByRole('status')).toContainText('Showing 4 of 6');
+  await expect(page.locator('[data-project-featured]')).toBeHidden();
+  await expect(
+    page.getByRole('link', { name: 'Food52', exact: true }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: /All work/ }).click();
+  await expect(rows).toHaveCount(6);
+  await expect(page.locator('[data-project-featured]')).toBeVisible();
+});
+
+test.describe('without client JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('content, collaboration, external properties and the Work index are usable', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: /Write to/ })).toHaveAttribute(
+      'href',
+      `mailto:${site.email}`,
+    );
+    await expect(
+      page.getByRole('link', { name: 'Spellbooks Lab' }),
+    ).toHaveAttribute('href', site.links.lab);
+    await expect(
+      page.getByRole('link', { name: 'Read The Grimoire' }),
+    ).toHaveAttribute('href', site.links.grimoire);
+    const menu = page.getByRole('dialog', { name: 'Site menu' });
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await menu.getByRole('link', { name: 'Work', exact: true }).click();
+    await expect(page.locator('[data-project-classes]:visible')).toHaveCount(6);
+    await expect(page.getByRole('button', { name: /All work/ })).toBeHidden();
+    expect((await page.goto(article))?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      /One-direction Margins/i,
+    );
+  });
+});
+
+test('unknown URLs return the custom 404 and draft routes are excluded', async ({
+  page,
+  request,
+}) => {
+  expect((await page.goto(missing))?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Page not found.',
+  );
+  const sitemap = await request.get('/sitemap-0.xml');
+  expect(sitemap.ok()).toBeTruthy();
+  for (const path of await draftProjectPaths()) {
+    expect((await request.get(path)).status()).toBe(404);
+    expect(await sitemap.text()).not.toContain(path);
+  }
+});
