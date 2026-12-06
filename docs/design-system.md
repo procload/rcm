@@ -12,7 +12,7 @@ Newsreader carries the editorial hierarchy, IBM Plex Sans carries body copy, and
 
 Use the shared content container, wrapping rail rows, and semantic section headings. On narrow screens the rail becomes a section label before its content. Marginal metadata should occur near the relevant text in the reading order. Typography, wrapping, and figure content determine breakpoints.
 
-Use figures with captions for specimens and diagrams. Maintain the handoff's numbering when referring to the same figure elsewhere. Use simple connectors and preserve meaning in the text or an equivalent list when a graphic is redrawn for mobile. Preserve enough contrast to read every diagram without relying on color.
+Use figures with captions for specimens and diagrams. Title figures by what they show rather than by number. Use numbers or codes only when the page refers to them elsewhere, such as the W– project codes, the field numbers and the strata chapter numerals. Section labels name their section without § numbering. Use simple connectors and preserve meaning in the text or an equivalent list when a graphic is redrawn for mobile. Preserve enough contrast to read every diagram without relying on color.
 
 ## Review
 
