@@ -23,7 +23,7 @@ export const capabilities = [
     title: 'AI-Native Design Systems',
     shortTitle: 'AI-native design systems',
     description:
-      'Helping organizations evolve their design systems for a world in which both people and AI agents build software.',
+      'Getting a design system ready for coding agents as well as people, so what they build still looks and works like your product.',
     disciplines: ['D', 'A'],
     engagements: [
       'Component library assessments',
@@ -38,7 +38,7 @@ export const capabilities = [
     title: 'AI Research & Evaluations',
     shortTitle: 'Research & evaluations',
     description:
-      'Contributing professional engineering and design expertise to the development, evaluation, and improvement of AI models and agentic systems.',
+      'Judging AI output as a working designer and engineer, and turning that judgment into criteria others can apply.',
     disciplines: ['D', 'A', 'P'],
     engagements: [
       'Benchmark development',
@@ -53,7 +53,7 @@ export const capabilities = [
     title: 'AI Engineering & Architecture',
     shortTitle: 'Engineering & architecture',
     description:
-      'Helping teams make informed technical decisions about intelligent systems.',
+      'A second opinion on how an AI system is put together, before or after you build it.',
     disciplines: ['A'],
     engagements: [
       'Architecture reviews',
@@ -68,7 +68,7 @@ export const capabilities = [
     title: 'Engineering Practice & Workshops',
     shortTitle: 'Practice & workshops',
     description:
-      'Helping software teams adapt how they work to the capabilities of modern AI tools.',
+      'Helping a software team use coding agents well, in its own repository.',
     disciplines: ['A', 'P'],
     engagements: [
       'AI-assisted engineering workflows',
@@ -83,7 +83,7 @@ export const capabilities = [
     title: 'Product Exploration & Prototyping',
     shortTitle: 'Exploration & prototyping',
     description:
-      'Investigating emerging product ideas through design, experimentation, and working software.',
+      'Building a small working version of an idea so you can decide whether to keep going.',
     disciplines: ['D', 'P'],
     engagements: [
       'Product assessments',

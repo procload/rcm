@@ -244,6 +244,9 @@ const schema = {
   .project-summary :global(p) {
     margin: 0;
   }
+  .project-summary :global(p + p) {
+    margin-block-start: 1em;
+  }
 
   .abstract {
     border-inline-start: var(--rm-line);

@@ -11,9 +11,9 @@ import { site } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const disciplineDetails = {
-  D: 'Enterprise component systems and interface architecture, including Fluent and Fabric at Microsoft.',
-  A: 'Infrastructure, evaluations, and intelligent systems. My current work is in enterprise AI at 84.51°.',
-  P: 'Designing and shipping products end to end through Spellbooks.',
+  D: 'Component systems at 84.51° and Microsoft, including Fabric and Fluent web components.',
+  A: 'Enterprise AI at 84.51°, my current job.',
+  P: 'Spellbooks, where I do the design, the code, and the hardware.',
 };
 ---
 
@@ -30,15 +30,13 @@ const disciplineDetails = {
       </h1>
       <div class="invitation-copy">
         <p class="lede">
-          I occasionally collaborate with organizations, researchers, and
-          independent teams working where design, engineering, and artificial
-          intelligence meet.
+          I take on a few outside projects where design, engineering, and AI
+          overlap.
         </p>
         <p>
-          My interests are in making complex systems intelligible, investigating
-          emerging technologies, and translating promising ideas into useful
-          things. Engagements are small, clearly scoped, and sit alongside my
-          primary professional work.
+          They are small, clearly scoped, and fit around my main job. I’m most
+          useful when a problem needs someone who can both design it and build
+          it.
         </p>
       </div>
     </div>
@@ -65,8 +63,7 @@ const disciplineDetails = {
     </h2>
     <div class="rail-main positioning">
       <p class="section-lede">
-        Most problems in emerging technology need more than one discipline at
-        once.
+        Most AI product problems need more than one of these.
       </p>
       <dl class="disciplines">
         {(Object.keys(disciplines) as Discipline[]).map((letter) => (
@@ -149,7 +146,7 @@ const disciplineDetails = {
     </h2>
     <div class="rail-main">
       <p class="section-lede evidence-lede">
-        A few projects and published experiments behind these fields.
+        Some of the work behind these fields.
       </p>
       <EvidenceOfPractice />
     </div>
@@ -167,9 +164,8 @@ const disciplineDetails = {
       <div class="contact-copy">
         <h3>What are you working on?</h3>
         <p class="lede">
-          I’m available for select, clearly scoped engagements. If you’re
-          investigating an interesting problem and think my experience could be
-          useful, I’d welcome a conversation.
+          If you have a problem that sounds like a fit, send me a note. I’ll
+          tell you if I’m not the right person.
         </p>
         <p>
           Based in {site.location}. Available for remote collaboration and

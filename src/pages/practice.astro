@@ -32,17 +32,14 @@ const studioLinks = [
     </figure>
     <div class="intro-copy">
       <p>
-        I’ve spent my career working somewhere between design and engineering,
-        drawn to the problems that emerge when complicated technology meets
-        ordinary human needs.
+        I’ve never been purely a designer or purely an engineer. I learned both
+        because they let me build things I wanted to exist.
       </p>
       <p>
-        Over time, that interest has taken me from interface design and frontend
-        engineering into design systems, enterprise software, artificial
-        intelligence, and independent product development.
-      </p>
-      <p>
-        The tools have changed considerably. The underlying curiosity hasn’t.
+        I started with websites for local businesses, moved into product design
+        at Food52, and then spent years on design systems at 84.51° and
+        Microsoft. Now I work on enterprise AI and build my own products at
+        Spellbooks.
       </p>
     </div>
   </section>
@@ -53,8 +50,7 @@ const studioLinks = [
     </h2>
     <div class="rail-main">
       <p class="statement">
-        Each chapter added a discipline, and the later work still draws on the
-        earlier ones.
+        Each job added a skill, and I still use all of them.
       </p>
       <StrataChart />
       <div class="chapters">
@@ -77,7 +73,7 @@ const studioLinks = [
       How I approach the work
     </h2>
     <div class="rail-main">
-      <p class="section-intro">Working principles of an evolving practice.</p>
+      <p class="section-intro">Five things I come back to on most projects.</p>
       <ol class="reference-list principle-list" role="list">
         {principles.map((principle) => (
           <li>
@@ -157,15 +153,13 @@ const studioLinks = [
       <div class="about-region">
         <div class="region-copy">
           <p>
-            I grew up in the Great Lakes region and now live in Cincinnati,
-            Ohio. I’ve always been drawn to the practical ingenuity of the
-            Midwest, from industrial towns and workshops to things built to
-            last.
+            I grew up near the abandoned steel yards of the Great Lakes, on
+            underdog sports teams, brutal winters, and minimalist writers. I
+            live in Cincinnati now.
           </p>
           <p>
-            That sensibility shapes how I approach software. I appreciate things
-            that are useful, understandable, carefully made, and able to outlast
-            the circumstances they were made in.
+            It left me with a utilitarian streak. I like software that is plain,
+            sturdy, and easy to repair.
           </p>
         </div>
         <aside class="margin-note">
@@ -219,9 +213,8 @@ const studioLinks = [
     </h2>
     <div class="rail-main">
       <p class="statement">
-        Many of these interests come together at Spellbooks Lab, where I explore
-        them through working products and experiments, and write about them in
-        The Grimoire.
+        Spellbooks Lab is where I build things for my own reasons. I write about
+        some of it in The Grimoire.
       </p>
       <ul class="studio-links" role="list">
         {studioLinks.map(({ name, href, external }) => (
@@ -271,10 +264,6 @@ const studioLinks = [
   .intro-copy p + p,
   .region-copy p + p {
     margin-block-start: 1em;
-  }
-
-  .intro-copy p:last-child {
-    font-style: italic;
   }
 
   .intro-copy p:first-child::first-letter {

@@ -2,7 +2,7 @@ export const site = {
   name: 'Ryan Merrill',
   descriptor: 'Design & Engineering Practice',
   description:
-    'Ryan Merrill is a designer and engineer working across design systems, software, artificial intelligence, and independent product development.',
+    'Ryan Merrill is a designer and engineer in Cincinnati, Ohio. Enterprise AI at 84.51°, design systems before that, and independent products at Spellbooks.',
   location: 'Cincinnati, Ohio',
   email: 'me@ryan.cm',
   url: 'https://ryanmerrill.net',

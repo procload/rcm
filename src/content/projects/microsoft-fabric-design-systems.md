@@ -1,7 +1,7 @@
 ---
 code: W–02
 title: Microsoft Fabric design systems
-summary: Interface architecture and design systems, including Fluent.
+summary: The component system behind Microsoft Fabric, built by the team I led.
 context: Microsoft
 group: professional
 type: Design systems
@@ -9,4 +9,6 @@ disciplines: [D]
 template: brief
 ---
 
-Microsoft Fabric brings a range of data and analytics tools into one product. Design systems give teams working across those tools a common language for interaction, layout, and accessibility. Fluent is Microsoft's public design system.
+Microsoft Fabric brings many data and analytics tools into one product. I was an engineering manager there, leading the team that built the Fabric UX component system.
+
+We also partnered on Fluent's web components, which work in any framework. Alongside managing, I reviewed code, built components, and worked with designers and researchers on usability and accessibility.

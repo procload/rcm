@@ -1,7 +1,7 @@
 ---
 code: W–06
 title: Eldritch UI
-summary: AI-native design systems and developer tooling.
+summary: The Spellbooks design system, written for people and coding agents.
 context: Spellbooks
 group: independent
 type: Tooling

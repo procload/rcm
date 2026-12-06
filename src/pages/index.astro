@@ -9,19 +9,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const areas = [
   [
     'AI Engineering',
-    'Intelligent systems, model evaluations, infrastructure, agents, and the practical application of artificial intelligence.',
+    'Enterprise AI at 84.51°, and smaller systems of my own that run on a Raspberry Pi in the kitchen.',
   ],
   [
     'Design Systems',
-    'Interface architecture, component systems, and coherent product experiences for humans and machines.',
+    'Component systems built with web components, first at 84.51° and then at Microsoft.',
   ],
   [
     'Product Development',
-    'Exploring emerging ideas through design, experimentation, and working software.',
+    'Products I design and build myself, starting with a reading app for families.',
   ],
   [
     'Human–Computer Interaction',
-    'How technology can support learning, creativity, curiosity, and everyday human experience.',
+    'Small screens and handheld objects that stay quiet until someone needs them.',
   ],
 ] as const;
 
@@ -58,7 +58,7 @@ const homeMetadata = {
   title={site.name}
   section="home"
   eyebrow={site.location}
-  subline="Index of work, notes on practice, and an open door for select collaborations"
+  subline="Selected work, how I got here, and how to work with me"
   structuredData={homeMetadata}
 >
   <section class="rail-row intro" aria-labelledby="intro">
@@ -69,15 +69,15 @@ const homeMetadata = {
       </h1>
       <div class="intro-text">
         <p class="lede">
-          I'm a designer and engineer working at the intersection of software,
-          systems, and artificial intelligence. My practice explores how
-          emerging technology can become more useful, understandable, and
-          meaningful in everyday life.
+          I'm a designer and engineer in Cincinnati. I make complicated software
+          easier to understand and use, and I usually build the thing to find
+          out whether it works.
         </p>
         <p>
-          I work on enterprise AI at 84.51°, previously worked on design systems
-          at Microsoft, and build independently through Spellbooks, a small
-          studio for experimental tools and learning software.
+          I work on enterprise AI at 84.51°. Before that I led a team building
+          interface components at Microsoft. On my own time I run Spellbooks, a
+          one-person studio making a reading app for families and a household
+          wizard named Waylon.
         </p>
       </div>
     </div>
@@ -129,8 +129,7 @@ const homeMetadata = {
     </h2>
     <div class="rail-main">
       <p class="lede work-intro">
-        Each entry records the problem, the investigation, what I contributed,
-        and what was left behind: a system, a tool, or a working product.
+        Work for employers, and the products I build on my own.
       </p>
       <FeaturedWork home />
       <WorkRows home />
@@ -155,8 +154,8 @@ const homeMetadata = {
           <span>The studio</span>
           <h3>Spellbooks</h3>
           <p>
-            An independent studio exploring technology through products, tools,
-            and experiments.
+            My one-person studio for learning software, household computing, and
+            the odd experiment.
           </p>
           <a class="meta-link" href={site.links.lab}>
             Spellbooks Lab <span aria-hidden="true">↗</span>
@@ -171,8 +170,8 @@ const homeMetadata = {
             <em>The Grimoire</em>
           </h3>
           <p>
-            Experiments, technical decisions, and observations on building
-            software in the age of AI.
+            Notes on agentic coding, learning Python, and keeping my own skills
+            sharp.
           </p>
           <a class="meta-link" href={site.links.grimoire}>
             Read The Grimoire <span aria-hidden="true">↗</span>
@@ -193,14 +192,10 @@ const homeMetadata = {
     <div class="rail-main contact">
       <div>
         <p class="invitation">
-          I occasionally collaborate on research, evaluations, design systems,
-          and engineering engagements related to emerging technology and useful
-          software.
+          I take on a few small projects alongside my main job, mostly in design
+          systems, AI engineering, and prototyping.
         </p>
-        <p>
-          If you're working on something interesting, I'd welcome a
-          conversation.
-        </p>
+        <p>Tell me what you're working on. A few sentences are plenty.</p>
         <div class="contact-links">
           <a class="contact-button" href={`mailto:${site.email}`}>
             Write to {site.email}

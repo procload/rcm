@@ -5,7 +5,7 @@ export const chapters = [
     place: 'Freelance',
     title: 'Interface design',
     summary:
-      'Websites and stores for local businesses like MadTree Brewing. Learning how people experience software, one client at a time.',
+      'Websites and online stores for local businesses, including MadTree Brewing here in Cincinnati.',
   },
   {
     numeral: 'II',
@@ -13,7 +13,7 @@ export const chapters = [
     place: 'Food52 · Cladwell',
     title: 'Frontend engineering',
     summary:
-      'From wireframes to working code at startups, including web and iOS work at Food52 and a UX redesign for Cladwell.',
+      'Design and code at Food52, including its content management system and its (Not)Recipes iOS app, and a UX redesign for Cladwell.',
   },
   {
     numeral: 'III',
@@ -21,7 +21,7 @@ export const chapters = [
     place: '84.51° · Microsoft',
     title: 'Design systems',
     summary:
-      'Component systems and interface architecture at enterprise scale. Coherence became the problem worth solving.',
+      'Led the design and build of a web component system at 84.51°, then worked on component systems at Microsoft.',
   },
   {
     numeral: 'IV',
@@ -29,7 +29,7 @@ export const chapters = [
     place: 'Microsoft',
     title: 'Engineering leadership',
     summary:
-      'Leading a team that built and maintained interface components, mentoring engineers, and working with designers and researchers.',
+      'Led the team behind the Fabric UX component system. I still reviewed code and built components.',
   },
   {
     numeral: 'V',
@@ -37,15 +37,14 @@ export const chapters = [
     place: '84.51°',
     title: 'AI engineering',
     summary:
-      'Enterprise AI raises familiar design questions about how people find and use new capabilities.',
+      'Back at 84.51°, working on enterprise AI. The design questions are familiar: can people find it, understand it, and recover when it fails?',
   },
   {
     numeral: 'VI',
     start: 6,
     place: 'Spellbooks',
     title: 'Independent practice',
-    summary:
-      'Self-directed experiments and products that draw on every earlier chapter.',
+    summary: 'A reading app, a household wizard and the tools behind them.',
   },
 ] as const;
 
@@ -54,31 +53,30 @@ export const principles = [
     numeral: 'I',
     title: 'Make complexity intelligible.',
     description:
-      'Sophisticated technology should become easier to understand and use through thoughtful design.',
+      'If people need a manual to get started, the design isn’t finished.',
   },
   {
     numeral: 'II',
     title: 'Build to understand.',
     description:
-      'Working software and prototypes are often the most useful instruments for investigating an idea.',
+      'A rough working version answers questions that a document can’t.',
   },
   {
     numeral: 'III',
     title: 'Think in systems.',
-    description:
-      'Individual decisions should add up to coherent, understandable, maintainable systems.',
+    description: 'Make each decision so the next person can guess it.',
   },
   {
     numeral: 'IV',
     title: 'Prefer usefulness over novelty.',
     description:
-      'Reach for a new capability when it helps solve the problem at hand.',
+      'New technology has to earn its place by solving the problem at hand.',
   },
   {
     numeral: 'V',
     title: 'Preserve human agency.',
     description:
-      'Technology should extend people’s ability to learn, create, explore, and take part in the world.',
+      'Software should help people do the thing themselves. In a reading quest, that means a hint and never the answer.',
   },
 ] as const;
 

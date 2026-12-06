@@ -1,7 +1,7 @@
 ---
 code: W–05
 title: Riftbook
-summary: Music education and skill acquisition.
+summary: Guided guitar practice in short exercises.
 context: Spellbooks
 group: independent
 type: Learning
