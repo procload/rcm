@@ -1,0 +1,78 @@
+---
+import FigurePlate from '../editorial/FigurePlate.astro';
+
+interface Props {
+  reused?: boolean;
+}
+
+const { reused = false } = Astro.props;
+const layers = [
+  'one request',
+  'access · routing · fallback',
+  'policy · quotas · audit',
+  'observability · evaluation',
+  'many models and providers',
+];
+---
+
+<FigurePlate
+  title="Layers of abstraction"
+  qualifier={reused ? 'From W–01 · Conceptual' : 'Conceptual'}
+  caption="A single request can stand for multiple layers of work, from routing through policy and evaluation to the underlying models."
+>
+  <ol class="layers" role="list">
+    {layers.map((label) => (
+      <li>{label}</li>
+    ))}
+  </ol>
+</FigurePlate>
+
+<style>
+  .layers {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 28px 28px 16px;
+    list-style: none;
+    margin: 0;
+    font: var(--rm-meta);
+    color: var(--rm-graphite);
+    text-align: center;
+  }
+
+  .layers li {
+    border: var(--rm-line);
+    padding: 8px 6px;
+    overflow-wrap: anywhere;
+  }
+
+  .layers li:nth-child(1) {
+    inline-size: 34%;
+    border: var(--rm-emphasis);
+    color: var(--rm-ink);
+  }
+
+  .layers li:nth-child(2) {
+    inline-size: 52%;
+  }
+
+  .layers li:nth-child(3) {
+    inline-size: 70%;
+  }
+
+  .layers li:nth-child(4) {
+    inline-size: 88%;
+  }
+
+  .layers li:last-child {
+    inline-size: 100%;
+    background: var(--rm-ink);
+    color: var(--rm-inverse);
+  }
+
+  @media (max-width: 600px) {
+    .layers {
+      padding-inline: 12px;
+    }
+  }
+</style>

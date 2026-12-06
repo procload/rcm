@@ -1,0 +1,261 @@
+---
+import FigurePlate from '../editorial/FigurePlate.astro';
+import {
+  capabilities,
+  disciplines,
+  type Discipline,
+} from '../../data/capabilities';
+
+const classes = Object.keys(disciplines) as Discipline[];
+---
+
+<div class="field-figure">
+  <FigurePlate
+    title="Fields of collaboration"
+    qualifier="Conceptual"
+    caption="Each field draws on the disciplines marked in the figure. Research and evaluations brings all three together."
+  >
+    <div
+      class="venn"
+      role="group"
+      aria-label="Collaboration fields by discipline"
+    >
+      <span class="circle circle-d" aria-hidden="true"></span>
+      <span class="circle circle-a" aria-hidden="true"></span>
+      <span class="circle circle-p" aria-hidden="true"></span>
+      <div class="circle-label label-d" aria-hidden="true">
+        D · Design systems &amp; interface<small>Microsoft</small>
+      </div>
+      <div class="circle-label label-a" aria-hidden="true">
+        A · Applied AI engineering<small>84.51°</small>
+      </div>
+      <div class="circle-label label-p" aria-hidden="true">
+        P · Product development <small>Spellbooks</small>
+      </div>
+      {capabilities.map(({ id, number, title, disciplines: selected }) => (
+        <a
+          class:list={[
+            'plot-link',
+            selected.length === classes.length && 'intersection',
+          ]}
+          data-field={id}
+          href={`#${id}`}
+          aria-label={`Field ${number}, ${title}. Draws on ${selected.map((letter) => disciplines[letter]).join(', ')}.`}
+        >
+          {number}
+        </a>
+      ))}
+    </div>
+    <table
+      class="field-matrix"
+      aria-label="Fields by discipline. A filled dot marks each discipline a field draws on."
+    >
+      <thead>
+        <tr>
+          <th scope="col">Field</th>
+          {classes.map((letter) => (
+            <th scope="col">
+              <span aria-hidden="true">{letter}</span>
+              <span class="sr-only">{disciplines[letter]}</span>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {capabilities.map(
+          ({ id, number, shortTitle, disciplines: selected }) => (
+            <tr>
+              <th scope="row">
+                <a href={`#${id}`}>
+                  <span>{number}</span> {shortTitle}
+                </a>
+              </th>
+              {classes.map((letter) => {
+                const present = (selected as readonly Discipline[]).includes(
+                  letter,
+                );
+                return (
+                  <td class:list={[present && 'present']}>
+                    <span aria-hidden="true">{present ? '●' : '·'}</span>
+                    <span class="sr-only">
+                      {present ? 'Draws on this discipline' : 'No overlap'}
+                    </span>
+                  </td>
+                );
+              })}
+            </tr>
+          ),
+        )}
+      </tbody>
+    </table>
+  </FigurePlate>
+</div>
+
+<style>
+  .field-figure {
+    min-width: 0;
+    container-type: inline-size;
+  }
+
+  .venn {
+    position: relative;
+    width: min(100%, 560px);
+    aspect-ratio: 560 / 500;
+    margin: 8px auto 0;
+  }
+
+  .circle {
+    position: absolute;
+    width: 50%;
+    aspect-ratio: 1;
+    border: var(--rm-line);
+    border-radius: 50%;
+  }
+
+  .circle-d {
+    inset: 10% auto auto 10.7%;
+  }
+
+  .circle-a {
+    inset: 10% auto auto 39.3%;
+  }
+
+  .circle-p {
+    inset: 38% auto auto 25%;
+    border-style: dashed;
+  }
+
+  .circle-label {
+    position: absolute;
+    font: 400 clamp(14px, 3.1cqw, 18px)/1.2 var(--rm-serif);
+  }
+
+  .circle-label small {
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+    font-size: 11px;
+  }
+
+  .label-d {
+    inset: 2% auto auto 2.15%;
+  }
+
+  .label-a {
+    inset: 2% 2.15% auto auto;
+    text-align: end;
+  }
+
+  .label-d small,
+  .label-a small {
+    display: block;
+  }
+
+  .label-p {
+    inset: 94.8% 0 auto;
+    text-align: center;
+  }
+
+  .plot-link {
+    position: absolute;
+    inset: var(--plot-y) auto auto var(--plot-x);
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    border: var(--rm-emphasis);
+    border-radius: 50%;
+    background: var(--rm-panel);
+    color: var(--rm-accent);
+    font: 500 13px/1 var(--rm-mono);
+    text-decoration: none;
+  }
+
+  .plot-link[data-field='f01'] {
+    --plot-x: 50%;
+    --plot-y: 26%;
+  }
+
+  .plot-link[data-field='f02'] {
+    --plot-x: 50%;
+    --plot-y: 47%;
+  }
+
+  .plot-link[data-field='f03'] {
+    --plot-x: 75%;
+    --plot-y: 32%;
+  }
+
+  .plot-link[data-field='f04'] {
+    --plot-x: 62.5%;
+    --plot-y: 60%;
+  }
+
+  .plot-link[data-field='f05'] {
+    --plot-x: 37.5%;
+    --plot-y: 60%;
+  }
+
+  .plot-link:hover,
+  .plot-link.intersection {
+    background: var(--rm-accent);
+    color: var(--rm-paper);
+  }
+
+  .plot-link.intersection:hover {
+    background: var(--rm-ink);
+  }
+
+  .field-matrix {
+    display: none;
+    width: calc(100% - 20px);
+    margin: 6px 10px 0;
+    border-collapse: collapse;
+    font: var(--rm-meta);
+  }
+
+  .field-matrix th:first-child {
+    text-align: left;
+  }
+
+  .field-matrix th,
+  .field-matrix td {
+    padding: 0 4px;
+    border-bottom: var(--rm-divider);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .field-matrix th {
+    font-weight: 400;
+  }
+
+  .field-matrix thead th {
+    padding-block: 6px;
+    color: var(--rm-gray);
+  }
+
+  .field-matrix a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    min-height: 44px;
+    padding-block: 2px;
+  }
+
+  .field-matrix a span,
+  .field-matrix .present {
+    color: var(--rm-accent);
+  }
+
+  @container (max-width: 485px) {
+    .venn {
+      display: none;
+    }
+
+    .field-matrix {
+      display: table;
+    }
+  }
+</style>

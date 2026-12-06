@@ -1,0 +1,285 @@
+---
+import { navigation, site, type Section } from '../../data/site';
+
+interface Props {
+  section?: Section;
+  eyebrow?: string;
+  subline?: string;
+  customSubbar?: boolean;
+}
+
+const { section, eyebrow, subline, customSubbar } = Astro.props;
+const desktopItems = ['work', 'practice', 'writing', 'collaborate'].map((key) =>
+  navigation.find((item) => item.key === key)!,
+);
+const exactNav = (href: string) =>
+  Astro.url.pathname.replace(/\/$/, '') === href.replace(/\/$/, '')
+    ? 'page'
+    : undefined;
+---
+
+<div class="container">
+  <a class="skip-link" href="#main">
+    Skip to content
+  </a>
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-current={exactNav('/')}>
+      <span>{site.name}</span>
+      <small>{site.descriptor}</small>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary">
+      {desktopItems.map(({ key, label, href }) => (
+        <a
+          href={href}
+          class:list={{ current: section === key }}
+          aria-current={exactNav(href)}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+    <button
+      type="button"
+      class="menu-control menu-opener"
+      aria-haspopup="dialog"
+      aria-controls="mobile-menu"
+      commandfor="mobile-menu"
+      command="show-modal"
+    >
+      Menu
+    </button>
+  </header>
+  {(eyebrow || customSubbar) && (
+    <div class="subbar">
+      {customSubbar ? (
+        <slot name="subbar" />
+      ) : (
+        <>
+          <span>{eyebrow}</span>
+          {subline && <span class="subline">{subline}</span>}
+        </>
+      )}
+    </div>
+  )}
+</div>
+<dialog id="mobile-menu" class="menu" aria-label="Site menu">
+  <div class="container menu-inner">
+    <div class="masthead">
+      <a class="wordmark" href="/">
+        <span>{site.name}</span>
+        <small>{site.descriptor}</small>
+      </a>
+      <form method="dialog">
+        <button class="menu-control menu-close" type="submit" autofocus>
+          Close
+        </button>
+      </form>
+    </div>
+    <nav aria-label="Primary">
+      <ol>
+        {navigation.map(({ key, label, href }) => (
+          <li>
+            <a
+              href={href}
+              class:list={{ current: section === key }}
+              aria-current={exactNav(href)}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <div class="menu-colophon">
+      <div>
+        <a href={site.links.grimoire}>
+          The Grimoire <span aria-hidden="true">↗</span>
+        </a>
+        <a href={site.links.github}>GitHub</a>
+        <a href={site.links.linkedin}>LinkedIn</a>
+      </div>
+      <span>{site.location}</span>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding: 28px 0 18px;
+    border-bottom: var(--rm-line);
+  }
+  .wordmark {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    min-inline-size: 0;
+    text-decoration: none;
+  }
+  .wordmark span {
+    font: 500 26px/1.6 var(--rm-serif);
+  }
+  .wordmark small {
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .desktop-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    font: 400 13px/1.6 var(--rm-mono);
+  }
+  .desktop-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 40px;
+    text-decoration: none;
+  }
+  .desktop-nav .current {
+    color: var(--rm-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.45em;
+  }
+  .subbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: var(--rm-divider);
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+  }
+  .skip-link {
+    position: fixed;
+    z-index: 2;
+    inset: 10px auto auto 12px;
+    padding: 10px 16px;
+    background: var(--rm-ink);
+    color: var(--rm-paper);
+    font: var(--rm-meta);
+  }
+  .skip-link:not(:focus) {
+    translate: 0 -200%;
+  }
+  .menu[open] {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--rm-paper);
+    color: var(--rm-ink);
+    overscroll-behavior: contain;
+  }
+  .menu-inner {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100%;
+  }
+  .menu nav {
+    padding-block: 24px;
+  }
+  .menu ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: var(--rm-line);
+  }
+  .menu li a {
+    display: flex;
+    align-items: center;
+    min-block-size: 72px;
+    padding: 14px 0;
+    border-block-end: var(--rm-divider);
+    font: 400 32px/1.3 var(--rm-serif);
+    text-decoration: none;
+  }
+  .menu .current {
+    color: var(--rm-accent);
+  }
+  .menu-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-block-size: var(--rm-touch);
+    padding-inline: 14px;
+    border: var(--rm-line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--rm-ink);
+    font: var(--rm-meta);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .menu-close {
+    background: var(--rm-ink);
+    color: var(--rm-inverse);
+  }
+  .menu-opener {
+    display: none;
+  }
+  .menu-colophon {
+    margin-block-start: auto;
+    padding: 14px 0 28px;
+    border-block-start: var(--rm-line);
+    color: var(--rm-gray);
+    font: 400 11px/1.6 var(--rm-mono);
+  }
+  .menu-colophon div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+  .menu-colophon a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-block-size: var(--rm-touch);
+  }
+  @media (max-width: 800px) {
+    .masthead {
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 0 12px;
+    }
+    .wordmark {
+      flex-direction: column;
+      gap: 0;
+      padding: 4px 0;
+    }
+    .wordmark span {
+      font-size: 22px;
+      line-height: 1.1;
+    }
+    .wordmark small {
+      font-size: 10px;
+    }
+    .desktop-nav,
+    .subline {
+      display: none;
+    }
+    .menu-opener {
+      display: inline-flex;
+    }
+    .subbar {
+      padding: 7px 0;
+      font-size: 11px;
+    }
+  }
+</style>

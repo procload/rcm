@@ -1,0 +1,194 @@
+---
+import {
+  disciplines,
+  getProjects,
+  projectGroups,
+  projectUrl,
+} from '../../data/work';
+import AbstractionLayers from './AbstractionLayers.astro';
+import DisciplineMarks from './DisciplineMarks.astro';
+import LearnPlate from './LearnPlate.astro';
+
+interface Props {
+  home?: boolean;
+}
+
+const { home = false } = Astro.props;
+const projects = await getProjects();
+const project = home
+  ? projects.find(({ id }) => id === 'spellbooks-learn')
+  : projects.find(({ data }) => data.featured);
+const Heading = home ? 'h3' : 'h2';
+const isLearn = project?.id === 'spellbooks-learn';
+const isEnterprise = project?.id === 'enterprise-ai-platform';
+---
+
+{project && (
+  <article
+    class:list={[
+      'featured-work',
+      home ? 'home-feature' : 'rail-row index-feature',
+    ]}
+    data-project-featured
+  >
+    {!home && <p class="rail-label">Featured</p>}
+    <div class:list={['feature-inner', !home && 'rail-main']}>
+      {(isLearn || isEnterprise) && (
+        <div class="feature-art">
+          {isLearn ? <LearnPlate featured /> : <AbstractionLayers reused />}
+        </div>
+      )}
+      <div class="feature-description">
+        <p class="feature-code">
+          <span>{project.data.code}</span> · {project.data.context} ·{' '}
+          {home ? (
+            <span
+              role="img"
+              aria-label={project.data.disciplines
+                .map((key) => disciplines[key])
+                .join(', ')}
+            >
+              {project.data.disciplines.join(' · ')}
+            </span>
+          ) : (
+            projectGroups[project.data.group].label
+          )}
+        </p>
+        <Heading>
+          {project.data.headline?.replace(/\.$/, '') ?? project.data.title}
+        </Heading>
+        {isLearn ? (
+          <>
+            <p class="preface">
+              Reading and math practice built around what a child already loves.
+              For reading, a parent describes the activity and AI drafts it.
+            </p>
+            <ol class="feature-notes">
+              <li>A plain-language prompt begins the activity.</li>
+              <li>
+                Level, length, and reading goal can be fine-tuned before
+                generation.
+              </li>
+            </ol>
+          </>
+        ) : (
+          <>
+            <p class="preface">
+              {isEnterprise
+                ? 'The infrastructure, interfaces, and engineering practices that make artificial intelligence usable at enterprise scale.'
+                : project.data.summary}
+            </p>
+            <DisciplineMarks disciplines={project.data.disciplines} />
+          </>
+        )}
+        <a class="feature-link" href={projectUrl(project)}>
+          {project.data.template === 'professional-paper'
+            ? 'Read the paper'
+            : 'Read the entry'}{' '}
+          →
+        </a>
+      </div>
+    </div>
+  </article>
+)}
+
+<style>
+  .index-feature {
+    padding-block: 48px 56px;
+    border-bottom: var(--rm-divider);
+  }
+
+  .home-feature {
+    margin-block-end: 56px;
+  }
+
+  .feature-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 30px 40px;
+  }
+
+  .feature-art {
+    flex: 3 1 370px;
+    min-inline-size: 0;
+  }
+
+  .feature-description {
+    flex: 2 1 240px;
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .feature-code,
+  .preface {
+    margin: 0;
+  }
+
+  .feature-code {
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+  }
+
+  .feature-code > span:first-child {
+    color: var(--rm-accent);
+  }
+
+  .feature-description h2,
+  .feature-description h3 {
+    margin: 0;
+    font: 300 clamp(32px, 3.1vw, 44px)/1.02 var(--rm-serif);
+    letter-spacing: -0.015em;
+  }
+
+  .preface {
+    font: var(--rm-body-small);
+    color: var(--rm-graphite);
+  }
+
+  .home-feature .preface {
+    font: 400 19px/1.45 var(--rm-serif);
+  }
+
+  .feature-notes {
+    margin: 0;
+    border-top: var(--rm-divider);
+    padding: 10px 0 0 20px;
+    font: 400 14px/1.55 var(--rm-sans);
+    color: var(--rm-graphite);
+  }
+
+  .feature-notes li + li {
+    margin-block-start: 10px;
+  }
+
+  .feature-notes li::marker {
+    font-family: var(--rm-mono);
+    color: var(--rm-accent);
+  }
+
+  .feature-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--rm-touch);
+    color: var(--rm-accent);
+    font: 400 13px/1.6 var(--rm-mono);
+  }
+
+  @media (max-width: 760px) {
+    .index-feature {
+      display: none;
+    }
+
+    .home-feature {
+      margin-block-end: 34px;
+    }
+
+    .feature-inner {
+      row-gap: 18px;
+    }
+  }
+</style>

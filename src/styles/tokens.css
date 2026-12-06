@@ -1,0 +1,56 @@
+/* Ryan Merrill — personal practice. Design tokens (final A × B direction). */
+:root {
+  /* color */
+  --rm-paper: #f2f0e8;
+  --rm-panel: #f7f6f0;
+  --rm-specimen: #e8e5db;
+  --rm-ink: #23272a;
+  --rm-graphite: #3a3e3e;
+  --rm-gray: #5c605b; /* smallest-text color; 5.6:1 on paper */
+  --rm-rule: #c9cbc3; /* lines only */
+  --rm-hairline: #e2e1da; /* lines only */
+  --rm-connector: #a9aca5; /* decorative only */
+  --rm-accent: #2f5670; /* reference marks, links, current nav */
+  --rm-inverse: #f2f0e8;
+  --rm-inverse-muted: #c9cbc3;
+
+  /* type families */
+  --rm-serif: 'Newsreader', Georgia, serif;
+  --rm-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --rm-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* type roles */
+  --rm-display: 300 clamp(48px, 7vw, 104px)/0.98 var(--rm-serif);
+  --rm-display-index: 300 clamp(46px, 6.4vw, 96px)/0.98 var(--rm-serif);
+  --rm-statement: 300 clamp(28px, 3.4vw, 46px)/1.05 var(--rm-serif);
+  --rm-lede: 400 22px/1.45 var(--rm-serif);
+  --rm-prose: 400 21px/1.6 var(--rm-serif);
+  --rm-body: 400 17px/1.6 var(--rm-sans);
+  --rm-body-small: 400 15px/1.55 var(--rm-sans);
+  --rm-caption: 400 13px/1.55 var(--rm-sans);
+  --rm-meta: 400 12px/1.6 var(--rm-mono);
+  --rm-tracking-display: -0.02em;
+  --rm-tracking-label: 0.06em;
+
+  /* space & layout */
+  --rm-container: 1280px;
+  --rm-gutter: clamp(20px, 4vw, 56px);
+  --rm-section-y: 88px;
+  --rm-rail-gap: 48px;
+  --rm-touch: 44px;
+
+  /* borders */
+  --rm-line: 1px solid var(--rm-ink);
+  --rm-divider: 1px solid var(--rm-rule);
+  --rm-row: 1px solid var(--rm-hairline);
+  --rm-emphasis: 1.5px solid var(--rm-accent);
+}
+@media (max-width: 600px) {
+  :root {
+    --rm-section-y: 44px;
+    --rm-gutter: 20px;
+    --rm-lede: 400 19px/1.45 var(--rm-serif);
+    --rm-prose: 400 19px/1.6 var(--rm-serif);
+    --rm-body: 400 16px/1.6 var(--rm-sans);
+  }
+}

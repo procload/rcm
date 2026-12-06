@@ -1,0 +1,59 @@
+---
+interface Props {
+  title: string;
+  qualifier?: string;
+  caption?: string;
+  class?: string;
+}
+const { title, qualifier, caption } = Astro.props;
+---
+
+<figure class:list={['figure-plate', Astro.props.class]}>
+  <div class="figure-heading">
+    <span class="figure-title">{title}</span>
+    {qualifier && <span class="qualifier">{qualifier}</span>}
+  </div>
+  <slot />
+  {(caption || Astro.slots.has('caption')) && (
+    <figcaption>
+      {caption}
+      <slot name="caption" />
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .figure-plate {
+    min-inline-size: 0;
+    background: var(--rm-panel);
+    border: var(--rm-line);
+  }
+  .figure-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    padding: 7px 14px;
+    border-block-end: var(--rm-line);
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+  }
+  .figure-title {
+    color: var(--rm-ink);
+  }
+  figcaption {
+    padding: 0 24px 20px;
+    color: var(--rm-gray);
+    font: var(--rm-caption);
+  }
+  @media (max-width: 600px) {
+    .figure-heading {
+      padding: 6px 12px;
+      font-size: 11px;
+    }
+    figcaption {
+      padding: 4px 12px 12px;
+      font-size: 12px;
+    }
+  }
+</style>

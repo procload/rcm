@@ -1,0 +1,110 @@
+---
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import SiteHeader from '../components/layout/SiteHeader.astro';
+import { site, type Section } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  section?: Section;
+  eyebrow?: string;
+  subline?: string;
+  canonical?: string;
+  image?: string;
+  structuredData?: Record<string, unknown>;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  section,
+  subline,
+  structuredData,
+  noindex,
+} = Astro.props;
+const { eyebrow } = Astro.props;
+const canonical = new URL(
+  Astro.props.canonical ?? Astro.url.pathname,
+  site.url,
+);
+const image = new URL(Astro.props.image ?? site.socialImage, site.url);
+const pageTitle =
+  Astro.url.pathname === '/'
+    ? `${site.name} · ${site.descriptor}`
+    : `${title} · ${site.name}`;
+const preview = import.meta.env.PUBLIC_SITE_PREVIEW === 'true';
+const ogType = structuredData?.['@type'] === 'Article' ? 'article' : 'website';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {(preview || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={image.href} />
+    {!Astro.props.image && (
+      <meta
+        property="og:image:alt"
+        content="Ryan Merrill · Design and Engineering Practice"
+      />
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      title="Historical writing by Ryan Merrill"
+      href="/feed.xml"
+    />
+    <link
+      rel="alternate"
+      type="application/feed+json"
+      title="Historical writing by Ryan Merrill"
+      href="/feed.json"
+    />
+    <link
+      rel="preload"
+      href="/fonts/newsreader-site-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    {structuredData && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')}
+      />
+    )}
+    <slot name="head" />
+  </head>
+  <body>
+    <SiteHeader
+      {section}
+      {eyebrow}
+      {subline}
+      customSubbar={Astro.slots.has('subbar')}
+    >
+      {Astro.slots.has('subbar') && (
+        <Fragment slot="subbar">
+          <slot name="subbar" />
+        </Fragment>
+      )}
+    </SiteHeader>
+    <main class="container" id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

@@ -1,0 +1,172 @@
+---
+import LegacyPage from '../../components/archive/LegacyPage.astro';
+---
+
+<LegacyPage
+  title="Cladwell"
+  description="A responsive UX redesign and interactive prototype."
+  canonical="/work/cladwell"
+>
+  <div class="section-body">
+    <p>
+      Cladwell approached a colleague and me to rethink the UX and flow of their
+      product.
+    </p>
+    <p>
+      <a href="http://cladwell.com">Cladwell is a web product</a> aimed at guys
+      who know they want to dress well, but either don't have the time to find
+      the right clothes or the knowledge to know what's best.
+    </p>
+    <p>
+      The site was rapidly built by developers without much thought about the
+      user experience. The underlying technology was solid, but the interface
+      needed a face lift.
+    </p>
+    <h2>Static Won't Cut It</h2>
+    <p>
+      The client didn't have the budget for a native app and wanted the product
+      be accessible on any screen size.
+    </p>
+    <p>
+      Static wireframes weren't going to cut it for the responsive constraints
+      and the level of interaction design required. We used{' '}
+      <a href="http://middlemanapp.com">Middleman</a>, a Ruby-based static-site
+      generator, to help us demonstrate our interaction designs to the client in
+      the browser.
+    </p>
+  </div>
+  <figure class="section-image-row resp">
+    <img
+      src="/images/work/cladwell/img-resp-1.png"
+      alt="Cladwell browser prototype on a laptop"
+      width="1000"
+      height="1009"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      src="/images/work/cladwell/img-resp-2.png"
+      alt="Cladwell browser prototype on a phone"
+      width="1000"
+      height="1009"
+      loading="lazy"
+      decoding="async"
+    />
+  </figure>
+  <div class="section-body">
+    <p>
+      We setup an instance on Heroku and gave the client access to view the
+      prototype whenever they wanted so they could always reference the latest
+      round of revisions, even if they weren't 100 percent complete.
+    </p>
+    <p>
+      Since Cladwell is the full-time gig of its founders, the client was
+      heavily involved from the beginning. We brainstormed ideas on paper, made
+      real-time changes using Chrome's developer tools and tried to get the
+      client involved as part of the team instead of an outside observer.
+    </p>
+  </div>
+  <figure class="section-image-row gifs">
+    <img
+      src="/images/work/cladwell/comments.png"
+      alt="Demonstration of comments in the Cladwell prototype"
+      width="451"
+      height="311"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      src="/images/work/cladwell/checklist.png"
+      alt="Demonstration of the Cladwell checklist"
+      width="908"
+      height="628"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      We could easily collaborate with the client through animated gifs and
+      sketches. View the original{' '}
+      <a href="/images/work/cladwell/comments.gif">comments animation</a> or{' '}
+      <a href="/images/work/cladwell/checklist.gif">checklist animation</a>.
+    </figcaption>
+  </figure>
+  <div class="section-body">
+    <!-- Insert Animated Gif and Wireframe Revision Pictures here -->
+    <h2>Bootstrap as Scaffolding</h2>
+    <p>
+      We setup the project using Twitter Bootstrap as a foundation to minimize
+      the time spent on redesigning generic UI elements such as modals and
+      form-control styling. Once we had the wireframes translated into the
+      browser and approved by the client, we took our styles and applied them to
+      Bootstrap's to work closer to a finished product.
+    </p>
+    <p>
+      Design in HTML, CSS and JavaScript for interaction has its benefits over
+      Photoshop because of its ability to remove abstraction, but sometimes it's
+      a necessity to jump into a graphic program for fine-tuning. We took the
+      wireframes for the most important section of the site into Photoshop where
+      we applied textures, refined typography and defined a color palette. With
+      the designs finalized and approved by the client we were ready to start
+      refining the UI.
+    </p>
+    <p>
+      Much of the HTML and CSS was written in a modular way, which allowed for
+      easy application of our styles across the site without negatively
+      affecting any work we had previously done.
+    </p>
+  </div>
+  <figure class="section-image-row process">
+    <img
+      src="/images/work/cladwell/img-process-1.png"
+      alt="Pen and paper sketches of the Cladwell interface"
+      width="680"
+      height="497"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      src="/images/work/cladwell/img-process-2.png"
+      alt="Clickable Bootstrap wireframe of the Cladwell interface"
+      width="680"
+      height="497"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      src="/images/work/cladwell/img-process-3.png"
+      alt="Refined design of the Cladwell interface"
+      width="680"
+      height="497"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      We started off with pen and paper sketches before moving into clickable
+      wireframes with Bootstrap and refining with designed HTML &amp; CSS
+      deliverables
+    </figcaption>
+  </figure>
+  <div class="section-body">
+    <h2>Delivering the Product</h2>
+    <p>
+      The back-end of Cladwell was built in Rails, which made the hand-off that
+      much easier since Middleman uses .erb template files. Cladwell's back-end
+      developer was able to cross reference our{' '}
+      <a href="http://cladwell-ux.herokuapp.com/">working prototype</a> to the
+      code he was implementing to make sure the designs matched up.
+    </p>
+    <p>
+      Cladwell has since hired a full-time UI designer and changed the layer of
+      paint applied on top of our working prototype, but the user experience,
+      clever interactions and responsive layout remain intact.
+    </p>
+    <p>
+      You can view our user experience and interaction design work on the latest
+      version of the prototype at{' '}
+      <a href="http://cladwell-ux.herokuapp.com">
+        http://cladwell-ux.herokuapp.com/
+      </a>
+      .
+    </p>
+  </div>
+</LegacyPage>

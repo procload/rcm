@@ -1,0 +1,479 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DisciplineMarks from '../../components/work/DisciplineMarks.astro';
+import LearnProject from '../../components/work/LearnProject.astro';
+import ProfessionalPaper from '../../components/work/ProfessionalPaper.astro';
+import FigurePlate from '../../components/editorial/FigurePlate.astro';
+import { getProjects, projectUrl, specimens } from '../../data/work';
+import { site } from '../../data/site';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      previous: projects[index - 1],
+      next: projects[index + 1],
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project, previous, next } = Astro.props;
+const { Content } = await render(project);
+const { data } = project;
+const isPaper = data.template === 'professional-paper';
+const isEnterprise = project.id === 'enterprise-ai-platform';
+const isLearn = project.id === 'spellbooks-learn';
+const specimen = specimens[project.id];
+const share = specimen
+  ? (await getImage({ src: specimen.image, width: 780, format: 'jpeg' })).src
+  : undefined;
+const headline = data.headline ?? data.title;
+const description = isEnterprise
+  ? 'A paper on AI infrastructure, governance, and the developer experience at enterprise scale.'
+  : data.summary;
+const contents = [
+  ['s1', 'The problem'],
+  ['s2', 'Areas of investigation'],
+  ['s3', 'Approach & contribution'],
+  ['s4', 'Findings'],
+  ['refs', 'References'],
+];
+const references: Record<string, { href: string; label: string }> = {
+  'microsoft-fabric-design-systems': {
+    href: site.links.fluent,
+    label: 'Fluent 2 design system',
+  },
+  waylon: { href: site.links.waylon, label: 'Visit the Waylon project' },
+};
+const reference = references[project.id];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: headline,
+  description,
+  url: new URL(projectUrl(project), site.url).href,
+  creator: { '@type': 'Person', name: site.name, url: site.url },
+};
+---
+
+<BaseLayout
+  title={data.title}
+  description={description}
+  section="work"
+  image={share}
+  structuredData={schema}
+>
+  <nav class="project-crumb" slot="subbar" aria-label="Breadcrumb">
+    <a href="/work/">← Selected work</a>
+    <span class="crumb-context">
+      {data.group === 'professional' ? 'Professional' : 'Independent'}{' '}
+      <span aria-hidden="true">/</span> {data.code}
+    </span>
+    <span class="crumb-code">{data.code}</span>
+  </nav>
+
+  <article aria-labelledby="work-title">
+    <header class:list={['project-header', isPaper && 'paper-header']}>
+      <div class="project-intro">
+        {isPaper && (
+          <p class="paper-eyebrow">
+            A paper on practice <span>· {data.code}</span>
+          </p>
+        )}
+        <h1 class="display" id="work-title">
+          {headline}
+        </h1>
+        <div class:list={['project-summary', isPaper && 'abstract']}>
+          {isPaper && <h2>Abstract</h2>}
+          <Content />
+        </div>
+      </div>
+      <aside class="project-facts" aria-label="Project details">
+        <dl>
+          <dt class="desktop-fact">Index</dt>
+          <dd class="desktop-fact">{data.code}</dd>
+          <dt>{data.group === 'professional' ? 'Organization' : 'Studio'}</dt>
+          <dd>{data.context}</dd>
+          {data.role && (
+            <>
+              <dt>Role</dt>
+              <dd>{data.role}</dd>
+            </>
+          )}
+          {data.period && (
+            <>
+              <dt>Period</dt>
+              <dd>{data.period}</dd>
+            </>
+          )}
+          <dt>Disciplines</dt>
+          <dd>
+            <DisciplineMarks disciplines={data.disciplines} />
+          </dd>
+          {isEnterprise && (
+            <>
+              <dt>Area</dt>
+              <dd>AI infrastructure &amp; governance</dd>
+            </>
+          )}
+          <dt>Category</dt>
+          <dd>{data.type}</dd>
+        </dl>
+        {isPaper && <p>Written in a personal capacity.</p>}
+      </aside>
+      {isEnterprise && (
+        <nav class="paper-contents" aria-label="Paper contents">
+          <ol role="list">
+            {contents.map(([id, label]) => (
+              <li>
+                <a href={`#${id}`}>{label}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+    </header>
+
+    {isEnterprise && <ProfessionalPaper />}
+    {isLearn && <LearnProject />}
+    {!isLearn && specimen && (
+      <div class="brief-art">
+        <FigurePlate title={specimen.label} caption={specimen.alt}>
+          <Image
+            src={specimen.image}
+            alt={specimen.alt}
+            widths={[320, 560, specimen.image.width]}
+            sizes="(max-width: 760px) 90vw, 720px"
+          />
+        </FigurePlate>
+      </div>
+    )}
+    {reference && (
+      <p class="public-reference">
+        <a class="meta-link" href={reference.href}>
+          {reference.label} ↗
+        </a>
+      </p>
+    )}
+  </article>
+
+  <nav class="adjacent" aria-label="Adjacent projects">
+    <a href={previous ? projectUrl(previous) : '/work/'}>
+      <span>← {previous?.data.code ?? 'Index'}</span>
+      {previous?.data.title ?? 'Selected work'}
+    </a>
+    {next && (
+      <a href={projectUrl(next)}>
+        <span>{next.data.code} →</span>
+        {next.data.title}
+      </a>
+    )}
+  </nav>
+</BaseLayout>
+
+<style>
+  .project-crumb {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    inline-size: 100%;
+  }
+
+  .project-crumb a {
+    color: var(--rm-accent);
+  }
+
+  .crumb-code {
+    display: none;
+  }
+
+  .project-header {
+    display: grid;
+    grid-template-columns: minmax(188px, 1fr) minmax(0, 3.65fr);
+    grid-template-areas:
+      'facts intro'
+      'facts contents';
+    column-gap: clamp(28px, 4vw, 60px);
+    padding-block: 88px 64px;
+  }
+
+  .paper-header {
+    padding-block-end: 72px;
+    border-block-end: var(--rm-line);
+  }
+
+  .project-intro {
+    grid-area: intro;
+  }
+
+  .project-intro h1 {
+    margin: 0;
+  }
+
+  .paper-header h1 {
+    max-width: 14ch;
+    font-size: clamp(46px, 6vw, 88px);
+    line-height: 1;
+  }
+
+  .paper-eyebrow,
+  .abstract h2 {
+    margin: 0 0 18px;
+    font: var(--rm-meta);
+    color: var(--rm-gray);
+    text-transform: uppercase;
+    letter-spacing: var(--rm-tracking-label);
+  }
+
+  .project-summary {
+    max-inline-size: 45ch;
+    margin-block-start: 30px;
+    color: var(--rm-graphite);
+    font: var(--rm-lede);
+  }
+
+  .project-summary :global(p) {
+    margin: 0;
+  }
+  .project-summary :global(p + p) {
+    margin-block-start: 1em;
+  }
+
+  .abstract {
+    border-inline-start: var(--rm-line);
+    padding-inline-start: 18px;
+    margin-block-start: 38px;
+  }
+
+  .abstract h2 {
+    margin-block-end: 6px;
+  }
+
+  .project-facts {
+    grid-area: facts;
+    max-inline-size: 265px;
+    font: var(--rm-meta);
+    color: var(--rm-gray);
+  }
+
+  .project-facts dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 12px;
+    margin: 0;
+    border-block-start: var(--rm-line);
+  }
+
+  .project-facts dt,
+  .project-facts dd {
+    padding-block: 8px;
+    border-block-end: var(--rm-divider);
+  }
+
+  .project-facts dd {
+    color: var(--rm-ink);
+    margin: 0;
+  }
+
+  .project-facts dd:first-of-type {
+    color: var(--rm-accent);
+  }
+
+  .project-facts p {
+    max-inline-size: 34ch;
+    margin: 14px 0 0;
+  }
+
+  .paper-contents {
+    grid-area: contents;
+    margin-block-start: 30px;
+  }
+
+  .paper-contents ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    border-block: var(--rm-divider);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .paper-contents a {
+    min-block-size: var(--rm-touch);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font: var(--rm-meta);
+    text-decoration-color: var(--rm-rule);
+  }
+
+  .brief-art {
+    width: min(100%, 860px);
+    margin-inline: auto;
+    margin-block: 0 56px;
+  }
+
+  .brief-art img {
+    width: min(100%, 720px);
+    margin: 16px auto;
+  }
+
+  .public-reference {
+    margin-block: 0 48px;
+  }
+
+  .adjacent {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px 24px;
+    border-block-start: var(--rm-line);
+    padding-block: 28px 36px;
+  }
+
+  .adjacent a {
+    display: flex;
+    flex-direction: column;
+    font: 400 21px/1.25 var(--rm-serif);
+    min-block-size: var(--rm-touch);
+    text-decoration-color: var(--rm-rule);
+  }
+
+  .adjacent a span {
+    color: var(--rm-accent);
+    font: var(--rm-meta);
+  }
+
+  @media (min-width: 761px) {
+    .paper-header {
+      grid-template-columns: minmax(0, 1fr) 200px;
+      grid-template-areas:
+        'intro facts'
+        'contents facts';
+      column-gap: 48px;
+    }
+
+    .paper-eyebrow {
+      margin-block-end: 24px;
+    }
+
+    .paper-header .project-facts {
+      align-self: start;
+    }
+
+    .paper-header .project-facts dl {
+      grid-template-columns: 84px minmax(0, 1fr);
+      column-gap: 8px;
+    }
+
+    .abstract {
+      max-inline-size: 680px;
+      margin-block-start: 40px;
+      border-inline-start: 0;
+      border-block-start: var(--rm-line);
+      padding: 18px 0 0;
+      font: 400 22px/1.5 var(--rm-serif);
+    }
+
+    .abstract h2 {
+      margin-block-end: 8px;
+      color: var(--rm-accent);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .paper-contents {
+      margin-block-start: 40px;
+    }
+
+    .paper-contents ol {
+      gap: 4px 28px;
+      border: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .crumb-context {
+      display: none;
+    }
+
+    .crumb-code {
+      display: inline;
+    }
+
+    .project-header {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'intro' 'facts' 'contents';
+      padding-block: 38px 30px;
+    }
+
+    .project-summary {
+      margin-block-start: 14px;
+    }
+
+    .paper-header h1 {
+      max-inline-size: none;
+      font-size: clamp(42px, 10.5vw, 52px);
+    }
+
+    .paper-eyebrow {
+      margin-block-end: 10px;
+    }
+
+    .paper-eyebrow span {
+      display: none;
+    }
+
+    .abstract {
+      margin-block-start: 25px;
+      border-inline-start: none;
+      border-block-start: var(--rm-line);
+      padding-inline-start: 0;
+      padding-block-start: 10px;
+    }
+
+    .abstract h2 {
+      color: var(--rm-accent);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .project-facts {
+      max-inline-size: none;
+      margin-block-start: 24px;
+      font-size: 11px;
+    }
+
+    .desktop-fact {
+      display: none;
+    }
+
+    .paper-contents {
+      margin-block-start: 16px;
+    }
+
+    .paper-contents ol {
+      gap: 0 12px;
+    }
+
+    .paper-contents a {
+      font-size: 11px;
+    }
+
+    .adjacent {
+      padding-block: 16px 22px;
+    }
+
+    .adjacent a {
+      font-size: 18px;
+    }
+  }
+</style>

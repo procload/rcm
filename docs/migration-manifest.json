@@ -1,0 +1,1431 @@
+[
+  {
+    "path": "/2012/04/24/updated",
+    "status": 200,
+    "title": "All the Cool Kids"
+  },
+  {
+    "path": "/2012/04/24/updated.html",
+    "status": 301,
+    "destination": "/2012/04/24/updated"
+  },
+  {
+    "path": "/2012/04/24/updated/",
+    "status": 301,
+    "destination": "/2012/04/24/updated"
+  },
+  {
+    "path": "/2012/04/25/expecting-praise",
+    "status": 200,
+    "title": "Don't Expect Praise"
+  },
+  {
+    "path": "/2012/04/25/expecting-praise.html",
+    "status": 301,
+    "destination": "/2012/04/25/expecting-praise"
+  },
+  {
+    "path": "/2012/04/25/expecting-praise/",
+    "status": 301,
+    "destination": "/2012/04/25/expecting-praise"
+  },
+  {
+    "path": "/2012/04/25/neue-haas",
+    "status": 200,
+    "title": "Neue Haas Grotesk"
+  },
+  {
+    "path": "/2012/04/25/neue-haas.html",
+    "status": 301,
+    "destination": "/2012/04/25/neue-haas"
+  },
+  {
+    "path": "/2012/04/25/neue-haas/",
+    "status": 301,
+    "destination": "/2012/04/25/neue-haas"
+  },
+  {
+    "path": "/2012/04/25/two-things",
+    "status": 200,
+    "title": "Two Things, Wildly Different yet Similar"
+  },
+  {
+    "path": "/2012/04/25/two-things.html",
+    "status": 301,
+    "destination": "/2012/04/25/two-things"
+  },
+  {
+    "path": "/2012/04/25/two-things/",
+    "status": 301,
+    "destination": "/2012/04/25/two-things"
+  },
+  {
+    "path": "/2012/04/26/automobile-for-mind",
+    "status": 200,
+    "title": "An Automobile for our Mind?"
+  },
+  {
+    "path": "/2012/04/26/automobile-for-mind.html",
+    "status": 301,
+    "destination": "/2012/04/26/automobile-for-mind"
+  },
+  {
+    "path": "/2012/04/26/automobile-for-mind/",
+    "status": 301,
+    "destination": "/2012/04/26/automobile-for-mind"
+  },
+  {
+    "path": "/2012/04/26/google-social",
+    "status": 200,
+    "title": "Google's Social Problems"
+  },
+  {
+    "path": "/2012/04/26/google-social.html",
+    "status": 301,
+    "destination": "/2012/04/26/google-social"
+  },
+  {
+    "path": "/2012/04/26/google-social/",
+    "status": 301,
+    "destination": "/2012/04/26/google-social"
+  },
+  {
+    "path": "/2012/04/30/best-of",
+    "status": 200,
+    "title": "Weekly Best-Of"
+  },
+  {
+    "path": "/2012/04/30/best-of.html",
+    "status": 301,
+    "destination": "/2012/04/30/best-of"
+  },
+  {
+    "path": "/2012/04/30/best-of/",
+    "status": 301,
+    "destination": "/2012/04/30/best-of"
+  },
+  {
+    "path": "/2012/05/01/hustle",
+    "status": 200,
+    "title": "Don't stop hustling"
+  },
+  {
+    "path": "/2012/05/01/hustle.html",
+    "status": 301,
+    "destination": "/2012/05/01/hustle"
+  },
+  {
+    "path": "/2012/05/01/hustle/",
+    "status": 301,
+    "destination": "/2012/05/01/hustle"
+  },
+  {
+    "path": "/2012/05/01/wasted-minds",
+    "status": 200,
+    "title": "Wasted Minds"
+  },
+  {
+    "path": "/2012/05/01/wasted-minds.html",
+    "status": 301,
+    "destination": "/2012/05/01/wasted-minds"
+  },
+  {
+    "path": "/2012/05/01/wasted-minds/",
+    "status": 301,
+    "destination": "/2012/05/01/wasted-minds"
+  },
+  {
+    "path": "/2012/05/07/best-of",
+    "status": 200,
+    "title": "Best of April 30 - May 7"
+  },
+  {
+    "path": "/2012/05/07/best-of.html",
+    "status": 301,
+    "destination": "/2012/05/07/best-of"
+  },
+  {
+    "path": "/2012/05/07/best-of/",
+    "status": 301,
+    "destination": "/2012/05/07/best-of"
+  },
+  {
+    "path": "/2012/05/09/intro-typeface",
+    "status": 200,
+    "title": "Intro Font Family"
+  },
+  {
+    "path": "/2012/05/09/intro-typeface.html",
+    "status": 301,
+    "destination": "/2012/05/09/intro-typeface"
+  },
+  {
+    "path": "/2012/05/09/intro-typeface/",
+    "status": 301,
+    "destination": "/2012/05/09/intro-typeface"
+  },
+  {
+    "path": "/2012/05/14/best-of",
+    "status": 200,
+    "title": "Weekly Best-Of"
+  },
+  {
+    "path": "/2012/05/14/best-of.html",
+    "status": 301,
+    "destination": "/2012/05/14/best-of"
+  },
+  {
+    "path": "/2012/05/14/best-of/",
+    "status": 301,
+    "destination": "/2012/05/14/best-of"
+  },
+  {
+    "path": "/2012/05/14/qc-merge",
+    "status": 200,
+    "title": "QCMerge 2012"
+  },
+  {
+    "path": "/2012/05/14/qc-merge.html",
+    "status": 301,
+    "destination": "/2012/05/14/qc-merge"
+  },
+  {
+    "path": "/2012/05/14/qc-merge/",
+    "status": 301,
+    "destination": "/2012/05/14/qc-merge"
+  },
+  {
+    "path": "/2012/05/21/best-of",
+    "status": 200,
+    "title": "Weekly Best-Of"
+  },
+  {
+    "path": "/2012/05/21/best-of.html",
+    "status": 301,
+    "destination": "/2012/05/21/best-of"
+  },
+  {
+    "path": "/2012/05/21/best-of/",
+    "status": 301,
+    "destination": "/2012/05/21/best-of"
+  },
+  {
+    "path": "/2012/05/25/facebook-camera",
+    "status": 200,
+    "title": "App Cannibalism"
+  },
+  {
+    "path": "/2012/05/25/facebook-camera.html",
+    "status": 301,
+    "destination": "/2012/05/25/facebook-camera"
+  },
+  {
+    "path": "/2012/05/25/facebook-camera/",
+    "status": 301,
+    "destination": "/2012/05/25/facebook-camera"
+  },
+  {
+    "path": "/2012/05/29/best-of",
+    "status": 200,
+    "title": "Weekly Best-Of"
+  },
+  {
+    "path": "/2012/05/29/best-of.html",
+    "status": 301,
+    "destination": "/2012/05/29/best-of"
+  },
+  {
+    "path": "/2012/05/29/best-of/",
+    "status": 301,
+    "destination": "/2012/05/29/best-of"
+  },
+  {
+    "path": "/2012/06/21/one-direction-margins",
+    "status": 200,
+    "title": "One-direction Margins"
+  },
+  {
+    "path": "/2012/06/21/one-direction-margins.html",
+    "status": 301,
+    "destination": "/2012/06/21/one-direction-margins"
+  },
+  {
+    "path": "/2012/06/21/one-direction-margins/",
+    "status": 301,
+    "destination": "/2012/06/21/one-direction-margins"
+  },
+  {
+    "path": "/2012/06/22/%20burn-out",
+    "status": 200,
+    "title": "Lighting Couches on Fire"
+  },
+  {
+    "path": "/2012/06/22/%20burn-out.html",
+    "status": 301,
+    "destination": "/2012/06/22/%20burn-out"
+  },
+  {
+    "path": "/2012/06/22/%20burn-out/",
+    "status": 301,
+    "destination": "/2012/06/22/%20burn-out"
+  },
+  {
+    "path": "/2012/07/10/read-over",
+    "status": 200,
+    "title": "Black and White and Read All Over?"
+  },
+  {
+    "path": "/2012/07/10/read-over.html",
+    "status": 301,
+    "destination": "/2012/07/10/read-over"
+  },
+  {
+    "path": "/2012/07/10/read-over/",
+    "status": 301,
+    "destination": "/2012/07/10/read-over"
+  },
+  {
+    "path": "/2012/07/26/clock",
+    "status": 200,
+    "title": "Designing a Clock"
+  },
+  {
+    "path": "/2012/07/26/clock.html",
+    "status": 301,
+    "destination": "/2012/07/26/clock"
+  },
+  {
+    "path": "/2012/07/26/clock/",
+    "status": 301,
+    "destination": "/2012/07/26/clock"
+  },
+  {
+    "path": "/2012/08/07/louis-ck",
+    "status": 200,
+    "title": "Hardest Working Man in Show Business"
+  },
+  {
+    "path": "/2012/08/07/louis-ck.html",
+    "status": 301,
+    "destination": "/2012/08/07/louis-ck"
+  },
+  {
+    "path": "/2012/08/07/louis-ck/",
+    "status": 301,
+    "destination": "/2012/08/07/louis-ck"
+  },
+  {
+    "path": "/2012/08/15/what-medium",
+    "status": 200,
+    "title": "What's Next in Publishing"
+  },
+  {
+    "path": "/2012/08/15/what-medium.html",
+    "status": 301,
+    "destination": "/2012/08/15/what-medium"
+  },
+  {
+    "path": "/2012/08/15/what-medium/",
+    "status": 301,
+    "destination": "/2012/08/15/what-medium"
+  },
+  {
+    "path": "/2012/10/10/font",
+    "status": 200,
+    "title": "Source Code Pro"
+  },
+  {
+    "path": "/2012/10/10/font.html",
+    "status": 301,
+    "destination": "/2012/10/10/font"
+  },
+  {
+    "path": "/2012/10/10/font/",
+    "status": 301,
+    "destination": "/2012/10/10/font"
+  },
+  {
+    "path": "/2012/10/10/shouting",
+    "status": 200,
+    "title": "It's All Over Except the Shouting"
+  },
+  {
+    "path": "/2012/10/10/shouting.html",
+    "status": 301,
+    "destination": "/2012/10/10/shouting"
+  },
+  {
+    "path": "/2012/10/10/shouting/",
+    "status": 301,
+    "destination": "/2012/10/10/shouting"
+  },
+  {
+    "path": "/2012/10/11/time",
+    "status": 200,
+    "title": "How to Create More Time"
+  },
+  {
+    "path": "/2012/10/11/time.html",
+    "status": 301,
+    "destination": "/2012/10/11/time"
+  },
+  {
+    "path": "/2012/10/11/time/",
+    "status": 301,
+    "destination": "/2012/10/11/time"
+  },
+  {
+    "path": "/2012/10/17/ems",
+    "status": 200,
+    "title": "Sizing Text in Pixels, Ems or Rems — What's Correct?"
+  },
+  {
+    "path": "/2012/10/17/ems.html",
+    "status": 301,
+    "destination": "/2012/10/17/ems"
+  },
+  {
+    "path": "/2012/10/17/ems/",
+    "status": 301,
+    "destination": "/2012/10/17/ems"
+  },
+  {
+    "path": "/2012/12/10/collections",
+    "status": 200,
+    "title": "NYTimes Compendium"
+  },
+  {
+    "path": "/2012/12/10/collections.html",
+    "status": 301,
+    "destination": "/2012/12/10/collections"
+  },
+  {
+    "path": "/2012/12/10/collections/",
+    "status": 301,
+    "destination": "/2012/12/10/collections"
+  },
+  {
+    "path": "/2014/06/09/learning-swift",
+    "status": 200,
+    "title": "Learning and Writing Swift"
+  },
+  {
+    "path": "/2014/06/09/learning-swift.html",
+    "status": 301,
+    "destination": "/2014/06/09/learning-swift"
+  },
+  {
+    "path": "/2014/06/09/learning-swift/",
+    "status": 301,
+    "destination": "/2014/06/09/learning-swift"
+  },
+  {
+    "path": "/2014/07/25/custom-collections",
+    "status": 200,
+    "title": "Custom collections with Middleman"
+  },
+  {
+    "path": "/2014/07/25/custom-collections.html",
+    "status": 301,
+    "destination": "/2014/07/25/custom-collections"
+  },
+  {
+    "path": "/2014/07/25/custom-collections/",
+    "status": 301,
+    "destination": "/2014/07/25/custom-collections"
+  },
+  {
+    "path": "/2016/02/25/launchscreen",
+    "status": 200,
+    "title": "Custom Launch Screen for iOS"
+  },
+  {
+    "path": "/2016/02/25/launchscreen.html",
+    "status": 301,
+    "destination": "/2016/02/25/launchscreen"
+  },
+  {
+    "path": "/2016/02/25/launchscreen/",
+    "status": 301,
+    "destination": "/2016/02/25/launchscreen"
+  },
+  {
+    "path": "/2016/02/26/cheat",
+    "status": 200,
+    "title": "Design Cheating"
+  },
+  {
+    "path": "/2016/02/26/cheat.html",
+    "status": 301,
+    "destination": "/2016/02/26/cheat"
+  },
+  {
+    "path": "/2016/02/26/cheat/",
+    "status": 301,
+    "destination": "/2016/02/26/cheat"
+  },
+  {
+    "path": "/2016/03/01/anchor",
+    "status": 200,
+    "title": "Where's the Class Go?"
+  },
+  {
+    "path": "/2016/03/01/anchor.html",
+    "status": 301,
+    "destination": "/2016/03/01/anchor"
+  },
+  {
+    "path": "/2016/03/01/anchor/",
+    "status": 301,
+    "destination": "/2016/03/01/anchor"
+  },
+  {
+    "path": "/2017/05/17/remote",
+    "status": 200,
+    "title": "Tips for Remote Work"
+  },
+  {
+    "path": "/2017/05/17/remote.html",
+    "status": 301,
+    "destination": "/2017/05/17/remote"
+  },
+  {
+    "path": "/2017/05/17/remote/",
+    "status": 301,
+    "destination": "/2017/05/17/remote"
+  },
+  {
+    "path": "/2018/02/13/accessibility",
+    "status": 200,
+    "title": "Accessibility Basics for Developers"
+  },
+  {
+    "path": "/2018/02/13/accessibility.html",
+    "status": 301,
+    "destination": "/2018/02/13/accessibility"
+  },
+  {
+    "path": "/2018/02/13/accessibility/",
+    "status": 301,
+    "destination": "/2018/02/13/accessibility"
+  },
+  {
+    "path": "/2018/06/12/wwdc-design-sessions",
+    "status": 200,
+    "title": "WWDC Design Sessions"
+  },
+  {
+    "path": "/2018/06/12/wwdc-design-sessions.html",
+    "status": 301,
+    "destination": "/2018/06/12/wwdc-design-sessions"
+  },
+  {
+    "path": "/2018/06/12/wwdc-design-sessions/",
+    "status": 301,
+    "destination": "/2018/06/12/wwdc-design-sessions"
+  },
+  {
+    "path": "/2018/09/11/excitable-boy",
+    "status": 200,
+    "title": "Excitable Boy"
+  },
+  {
+    "path": "/2018/09/11/excitable-boy.html",
+    "status": 301,
+    "destination": "/2018/09/11/excitable-boy"
+  },
+  {
+    "path": "/2018/09/11/excitable-boy/",
+    "status": 301,
+    "destination": "/2018/09/11/excitable-boy"
+  },
+  {
+    "path": "/2019/01/11/bringing-design-to-software",
+    "status": 200,
+    "title": "Bringing Design to Software"
+  },
+  {
+    "path": "/2019/01/11/bringing-design-to-software.html",
+    "status": 301,
+    "destination": "/2019/01/11/bringing-design-to-software"
+  },
+  {
+    "path": "/2019/01/11/bringing-design-to-software/",
+    "status": 301,
+    "destination": "/2019/01/11/bringing-design-to-software"
+  },
+  {
+    "path": "/2019/01/11/design-ops-research",
+    "status": 200,
+    "title": "Design Ops & Research"
+  },
+  {
+    "path": "/2019/01/11/design-ops-research.html",
+    "status": 301,
+    "destination": "/2019/01/11/design-ops-research"
+  },
+  {
+    "path": "/2019/01/11/design-ops-research/",
+    "status": 301,
+    "destination": "/2019/01/11/design-ops-research"
+  },
+  {
+    "path": "/2019/04/19/the-front-end-split",
+    "status": 200,
+    "title": "The Front-end Split"
+  },
+  {
+    "path": "/2019/04/19/the-front-end-split.html",
+    "status": 301,
+    "destination": "/2019/04/19/the-front-end-split"
+  },
+  {
+    "path": "/2019/04/19/the-front-end-split/",
+    "status": 301,
+    "destination": "/2019/04/19/the-front-end-split"
+  },
+  {
+    "path": "/2019/04/29/the-place-of-ux",
+    "status": 200,
+    "title": "The Place of UX"
+  },
+  {
+    "path": "/2019/04/29/the-place-of-ux.html",
+    "status": 301,
+    "destination": "/2019/04/29/the-place-of-ux"
+  },
+  {
+    "path": "/2019/04/29/the-place-of-ux/",
+    "status": 301,
+    "destination": "/2019/04/29/the-place-of-ux"
+  },
+  {
+    "path": "/2019/05/15/love-tech",
+    "status": 200,
+    "title": "Paul Still Loves Tech and I do too"
+  },
+  {
+    "path": "/2019/05/15/love-tech.html",
+    "status": 301,
+    "destination": "/2019/05/15/love-tech"
+  },
+  {
+    "path": "/2019/05/15/love-tech/",
+    "status": 301,
+    "destination": "/2019/05/15/love-tech"
+  },
+  {
+    "path": "/2019/05/18/basecamp-hires",
+    "status": 200,
+    "title": "Basecamp Hires"
+  },
+  {
+    "path": "/2019/05/18/basecamp-hires.html",
+    "status": 301,
+    "destination": "/2019/05/18/basecamp-hires"
+  },
+  {
+    "path": "/2019/05/18/basecamp-hires/",
+    "status": 301,
+    "destination": "/2019/05/18/basecamp-hires"
+  },
+  {
+    "path": "/2019/05/22/rich-text-to-markdown",
+    "status": 200,
+    "title": "Rich Text to Markdown"
+  },
+  {
+    "path": "/2019/05/22/rich-text-to-markdown.html",
+    "status": 301,
+    "destination": "/2019/05/22/rich-text-to-markdown"
+  },
+  {
+    "path": "/2019/05/22/rich-text-to-markdown/",
+    "status": 301,
+    "destination": "/2019/05/22/rich-text-to-markdown"
+  },
+  {
+    "path": "/2019/05/22/this-hit-the-nail-on-the-head",
+    "status": 200,
+    "title": "This Hit the Nail on the Head"
+  },
+  {
+    "path": "/2019/05/22/this-hit-the-nail-on-the-head.html",
+    "status": 301,
+    "destination": "/2019/05/22/this-hit-the-nail-on-the-head"
+  },
+  {
+    "path": "/2019/05/22/this-hit-the-nail-on-the-head/",
+    "status": 301,
+    "destination": "/2019/05/22/this-hit-the-nail-on-the-head"
+  },
+  {
+    "path": "/2019/06/07/hamburger-history",
+    "status": 200,
+    "title": "Hamburger History"
+  },
+  {
+    "path": "/2019/06/07/hamburger-history.html",
+    "status": 301,
+    "destination": "/2019/06/07/hamburger-history"
+  },
+  {
+    "path": "/2019/06/07/hamburger-history/",
+    "status": 301,
+    "destination": "/2019/06/07/hamburger-history"
+  },
+  {
+    "path": "/2019/06/21/prioritizing-features",
+    "status": 200,
+    "title": "Prioritizing Features"
+  },
+  {
+    "path": "/2019/06/21/prioritizing-features.html",
+    "status": 301,
+    "destination": "/2019/06/21/prioritizing-features"
+  },
+  {
+    "path": "/2019/06/21/prioritizing-features/",
+    "status": 301,
+    "destination": "/2019/06/21/prioritizing-features"
+  },
+  {
+    "path": "/2019/07/03/mental-models-for-product-owners",
+    "status": 200,
+    "title": "Mental Models for Product Owners"
+  },
+  {
+    "path": "/2019/07/03/mental-models-for-product-owners.html",
+    "status": 301,
+    "destination": "/2019/07/03/mental-models-for-product-owners"
+  },
+  {
+    "path": "/2019/07/03/mental-models-for-product-owners/",
+    "status": 301,
+    "destination": "/2019/07/03/mental-models-for-product-owners"
+  },
+  {
+    "path": "/2020/01/06/collaboration-and-work",
+    "status": 200,
+    "title": "Collaboration and Work"
+  },
+  {
+    "path": "/2020/01/06/collaboration-and-work.html",
+    "status": 301,
+    "destination": "/2020/01/06/collaboration-and-work"
+  },
+  {
+    "path": "/2020/01/06/collaboration-and-work/",
+    "status": 301,
+    "destination": "/2020/01/06/collaboration-and-work"
+  },
+  {
+    "path": "/2020/01/06/leading-in-design",
+    "status": 200,
+    "title": "Leading in Design"
+  },
+  {
+    "path": "/2020/01/06/leading-in-design.html",
+    "status": 301,
+    "destination": "/2020/01/06/leading-in-design"
+  },
+  {
+    "path": "/2020/01/06/leading-in-design/",
+    "status": 301,
+    "destination": "/2020/01/06/leading-in-design"
+  },
+  {
+    "path": "/2020/01/08/agencies-and-design-systems",
+    "status": 200,
+    "title": "Agencies and Design Systems"
+  },
+  {
+    "path": "/2020/01/08/agencies-and-design-systems.html",
+    "status": 301,
+    "destination": "/2020/01/08/agencies-and-design-systems"
+  },
+  {
+    "path": "/2020/01/08/agencies-and-design-systems/",
+    "status": 301,
+    "destination": "/2020/01/08/agencies-and-design-systems"
+  },
+  {
+    "path": "/2020/01/08/ai-machine-learning-and-design",
+    "status": 200,
+    "title": "AI, Machine Learning, and Design"
+  },
+  {
+    "path": "/2020/01/08/ai-machine-learning-and-design.html",
+    "status": 301,
+    "destination": "/2020/01/08/ai-machine-learning-and-design"
+  },
+  {
+    "path": "/2020/01/08/ai-machine-learning-and-design/",
+    "status": 301,
+    "destination": "/2020/01/08/ai-machine-learning-and-design"
+  },
+  {
+    "path": "/2020/01/08/thinking-modular",
+    "status": 200,
+    "title": "Thinking Modular"
+  },
+  {
+    "path": "/2020/01/08/thinking-modular.html",
+    "status": 301,
+    "destination": "/2020/01/08/thinking-modular"
+  },
+  {
+    "path": "/2020/01/08/thinking-modular/",
+    "status": 301,
+    "destination": "/2020/01/08/thinking-modular"
+  },
+  {
+    "path": "/2020/01/14/the-no-code-backlash",
+    "status": 200,
+    "title": "The No Code Backlash"
+  },
+  {
+    "path": "/2020/01/14/the-no-code-backlash.html",
+    "status": 301,
+    "destination": "/2020/01/14/the-no-code-backlash"
+  },
+  {
+    "path": "/2020/01/14/the-no-code-backlash/",
+    "status": 301,
+    "destination": "/2020/01/14/the-no-code-backlash"
+  },
+  {
+    "path": "/2020/02/05/gardening-and-design-systems",
+    "status": 200,
+    "title": "Gardening and Design Systems"
+  },
+  {
+    "path": "/2020/02/05/gardening-and-design-systems.html",
+    "status": 301,
+    "destination": "/2020/02/05/gardening-and-design-systems"
+  },
+  {
+    "path": "/2020/02/05/gardening-and-design-systems/",
+    "status": 301,
+    "destination": "/2020/02/05/gardening-and-design-systems"
+  },
+  {
+    "path": "/2020/03/03/keeping-systems-simple",
+    "status": 200,
+    "title": "Keeping Systems Simple"
+  },
+  {
+    "path": "/2020/03/03/keeping-systems-simple.html",
+    "status": 301,
+    "destination": "/2020/03/03/keeping-systems-simple"
+  },
+  {
+    "path": "/2020/03/03/keeping-systems-simple/",
+    "status": 301,
+    "destination": "/2020/03/03/keeping-systems-simple"
+  },
+  {
+    "path": "/2020/07/08/simple-ui",
+    "status": 200,
+    "title": "Simple UI"
+  },
+  {
+    "path": "/2020/07/08/simple-ui.html",
+    "status": 301,
+    "destination": "/2020/07/08/simple-ui"
+  },
+  {
+    "path": "/2020/07/08/simple-ui/",
+    "status": 301,
+    "destination": "/2020/07/08/simple-ui"
+  },
+  {
+    "path": "/2020/07/10/adam-argyle-from-google-on-design-systems",
+    "status": 200,
+    "title": "Adam Argyle from Google on Design Systems"
+  },
+  {
+    "path": "/2020/07/10/adam-argyle-from-google-on-design-systems.html",
+    "status": 301,
+    "destination": "/2020/07/10/adam-argyle-from-google-on-design-systems"
+  },
+  {
+    "path": "/2020/07/10/adam-argyle-from-google-on-design-systems/",
+    "status": 301,
+    "destination": "/2020/07/10/adam-argyle-from-google-on-design-systems"
+  },
+  {
+    "path": "/2020/07/10/what-design-should-do",
+    "status": 200,
+    "title": "What Design Should Do"
+  },
+  {
+    "path": "/2020/07/10/what-design-should-do.html",
+    "status": 301,
+    "destination": "/2020/07/10/what-design-should-do"
+  },
+  {
+    "path": "/2020/07/10/what-design-should-do/",
+    "status": 301,
+    "destination": "/2020/07/10/what-design-should-do"
+  },
+  {
+    "path": "/2021/02/23/guilty-as-charged",
+    "status": 200,
+    "title": "Guilty as Charged"
+  },
+  {
+    "path": "/2021/02/23/guilty-as-charged.html",
+    "status": 301,
+    "destination": "/2021/02/23/guilty-as-charged"
+  },
+  {
+    "path": "/2021/02/23/guilty-as-charged/",
+    "status": 301,
+    "destination": "/2021/02/23/guilty-as-charged"
+  },
+  {
+    "path": "/2012/06/22/burn-out",
+    "status": 301,
+    "destination": "/2012/06/22/%20burn-out"
+  },
+  {
+    "path": "/2012/06/22/burn-out.html",
+    "status": 301,
+    "destination": "/2012/06/22/%20burn-out"
+  },
+  {
+    "path": "/2012/06/22/burn-out/",
+    "status": 301,
+    "destination": "/2012/06/22/%20burn-out"
+  },
+  {
+    "path": "/work/food52",
+    "status": 200,
+    "title": "Food52"
+  },
+  {
+    "path": "/work/food52.html",
+    "status": 301,
+    "destination": "/work/food52"
+  },
+  {
+    "path": "/work/food52/",
+    "status": 301,
+    "destination": "/work/food52"
+  },
+  {
+    "path": "/work/not-recipes",
+    "status": 200,
+    "title": "(Not)Recipes"
+  },
+  {
+    "path": "/work/not-recipes.html",
+    "status": 301,
+    "destination": "/work/not-recipes"
+  },
+  {
+    "path": "/work/not-recipes/",
+    "status": 301,
+    "destination": "/work/not-recipes"
+  },
+  {
+    "path": "/work/cladwell",
+    "status": 200,
+    "title": "Cladwell"
+  },
+  {
+    "path": "/work/cladwell.html",
+    "status": 301,
+    "destination": "/work/cladwell"
+  },
+  {
+    "path": "/work/cladwell/",
+    "status": 301,
+    "destination": "/work/cladwell"
+  },
+  {
+    "path": "/work/madtree",
+    "status": 200,
+    "title": "Madtree Brewing"
+  },
+  {
+    "path": "/work/madtree.html",
+    "status": 301,
+    "destination": "/work/madtree"
+  },
+  {
+    "path": "/work/madtree/",
+    "status": 301,
+    "destination": "/work/madtree"
+  },
+  {
+    "path": "/",
+    "status": 200,
+    "contentType": "text/html"
+  },
+  {
+    "path": "/index.html",
+    "status": 301,
+    "destination": "/"
+  },
+  {
+    "path": "/work/",
+    "status": 200,
+    "title": "Selected work",
+    "contentType": "text/html"
+  },
+  {
+    "path": "/work",
+    "status": 301,
+    "destination": "/work/"
+  },
+  {
+    "path": "/work/index.html",
+    "status": 301,
+    "destination": "/work/"
+  },
+  {
+    "path": "/writing/",
+    "status": 200,
+    "title": "Writing archive",
+    "contentType": "text/html"
+  },
+  {
+    "path": "/writing",
+    "status": 301,
+    "destination": "/writing/"
+  },
+  {
+    "path": "/writing/index.html",
+    "status": 301,
+    "destination": "/writing/"
+  },
+  {
+    "path": "/8451/",
+    "status": 200,
+    "title": "84.51° work samples",
+    "contentType": "text/html"
+  },
+  {
+    "path": "/8451",
+    "status": 301,
+    "destination": "/8451/"
+  },
+  {
+    "path": "/8451/index.html",
+    "status": 301,
+    "destination": "/8451/"
+  },
+  {
+    "path": "/resume/",
+    "status": 200,
+    "title": "Archived résumé",
+    "contentType": "text/html"
+  },
+  {
+    "path": "/resume",
+    "status": 301,
+    "destination": "/resume/"
+  },
+  {
+    "path": "/resume/index.html",
+    "status": 301,
+    "destination": "/resume/"
+  },
+  {
+    "path": "/practice/",
+    "status": 200,
+    "contentType": "text/html"
+  },
+  {
+    "path": "/practice",
+    "status": 301,
+    "destination": "/practice/"
+  },
+  {
+    "path": "/about",
+    "status": 301,
+    "destination": "/practice/"
+  },
+  {
+    "path": "/about/",
+    "status": 301,
+    "destination": "/practice/"
+  },
+  {
+    "path": "/feed.xml",
+    "status": 200,
+    "contentType": "xml"
+  },
+  {
+    "path": "/feed.json",
+    "status": 200,
+    "contentType": "json"
+  },
+  {
+    "path": "/2012/05/09/html9",
+    "status": 200,
+    "contentType": "text/plain"
+  },
+  {
+    "path": "/posts/html9",
+    "status": 200,
+    "contentType": "text/plain"
+  },
+  {
+    "path": "/images/2012/05/09/img-intro.png",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/2012/05/25/img-contact-sheet.png",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/2012/05/25/img-login.png",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/2012/05/25/img-stream.png",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/2016/02/25/blank.png",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/2016/02/25/launch_adding.png",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/2016/02/25/launch_settings.png",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/2016/02/25/tabbar.png",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/stratum.gif",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/cladwell/checklist.gif",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/cladwell/comments.gif",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/cladwell/img-process-1.png",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/cladwell/img-process-2.png",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/cladwell/img-process-3.png",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/cladwell/img-resp-1.png",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/cladwell/img-resp-2.png",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/food52/contest-show.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/food52/contest-show%402x.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/food52/contest-show@2x.jpg",
+    "status": 301,
+    "destination": "/images/work/food52/contest-show%402x.jpg"
+  },
+  {
+    "path": "/images/work/food52/contest.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/food52/contest%402x.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/food52/contest@2x.jpg",
+    "status": 301,
+    "destination": "/images/work/food52/contest%402x.jpg"
+  },
+  {
+    "path": "/images/work/food52/flag-cake.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/food52/flag-cake%402x.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/food52/flag-cake@2x.jpg",
+    "status": 301,
+    "destination": "/images/work/food52/flag-cake%402x.jpg"
+  },
+  {
+    "path": "/images/work/food52/genie.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/food52/genie%402x.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/food52/genie@2x.jpg",
+    "status": 301,
+    "destination": "/images/work/food52/genie%402x.jpg"
+  },
+  {
+    "path": "/images/work/food52/styleguide.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/food52/styleguide%402x.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/food52/styleguide@2x.jpg",
+    "status": 301,
+    "destination": "/images/work/food52/styleguide%402x.jpg"
+  },
+  {
+    "path": "/images/work/madtree/beer-index.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/madtree/beer-index%402x.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/madtree/beer-index@2x.jpg",
+    "status": 301,
+    "destination": "/images/work/madtree/beer-index%402x.jpg"
+  },
+  {
+    "path": "/images/work/madtree/home.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/madtree/home%402x.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/madtree/home@2x.jpg",
+    "status": 301,
+    "destination": "/images/work/madtree/home%402x.jpg"
+  },
+  {
+    "path": "/images/work/madtree/store-index.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/madtree/store-index%402x.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/madtree/store-index@2x.jpg",
+    "status": 301,
+    "destination": "/images/work/madtree/store-index%402x.jpg"
+  },
+  {
+    "path": "/images/work/not-recipes/detail.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/not-recipes/detail%402x.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/not-recipes/detail@2x.jpg",
+    "status": 301,
+    "destination": "/images/work/not-recipes/detail%402x.jpg"
+  },
+  {
+    "path": "/images/work/not-recipes/home.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/not-recipes/home%402x.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/not-recipes/home@2x.jpg",
+    "status": 301,
+    "destination": "/images/work/not-recipes/home%402x.jpg"
+  },
+  {
+    "path": "/images/work/not-recipes/marketing.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/not-recipes/marketing%402x.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/not-recipes/marketing@2x.jpg",
+    "status": 301,
+    "destination": "/images/work/not-recipes/marketing%402x.jpg"
+  },
+  {
+    "path": "/images/work/not-recipes/notification-home.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/not-recipes/notification-home%402x.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/not-recipes/notification-home@2x.jpg",
+    "status": 301,
+    "destination": "/images/work/not-recipes/notification-home%402x.jpg"
+  },
+  {
+    "path": "/images/work/not-recipes/notifications.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/not-recipes/notifications%402x.jpg",
+    "status": 200,
+    "contentType": "image/"
+  },
+  {
+    "path": "/images/work/not-recipes/notifications@2x.jpg",
+    "status": 301,
+    "destination": "/images/work/not-recipes/notifications%402x.jpg"
+  },
+  {
+    "path": "/android-chrome-192x192.png",
+    "status": 200
+  },
+  {
+    "path": "/android-chrome-512x512.png",
+    "status": 200
+  },
+  {
+    "path": "/apple-touch-icon.png",
+    "status": 200
+  },
+  {
+    "path": "/browserconfig.xml",
+    "status": 200
+  },
+  {
+    "path": "/favicon-16x16.png",
+    "status": 200
+  },
+  {
+    "path": "/favicon-32x32.png",
+    "status": 200
+  },
+  {
+    "path": "/favicon.ico",
+    "status": 200
+  },
+  {
+    "path": "/manifest.json",
+    "status": 200
+  },
+  {
+    "path": "/mstile-144x144.png",
+    "status": 200
+  },
+  {
+    "path": "/mstile-150x150.png",
+    "status": 200
+  },
+  {
+    "path": "/mstile-310x150.png",
+    "status": 200
+  },
+  {
+    "path": "/mstile-310x310.png",
+    "status": 200
+  },
+  {
+    "path": "/mstile-70x70.png",
+    "status": 200
+  },
+  {
+    "path": "/safari-pinned-tab.svg",
+    "status": 200
+  },
+  {
+    "path": "/admin",
+    "status": 404
+  },
+  {
+    "path": "/admin/",
+    "status": 404
+  },
+  {
+    "path": "/admin/index.html",
+    "status": 404
+  },
+  {
+    "path": "/admin/config.yml",
+    "status": 404
+  },
+  {
+    "path": "/posts/2018-04-20-this",
+    "status": 404
+  },
+  {
+    "path": "/posts/2018-04-20-another-test",
+    "status": 404
+  }
+]

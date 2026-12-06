@@ -1,0 +1,180 @@
+---
+const models = [
+  {
+    title: 'Consultation',
+    explanation:
+      'A focused conversation, or a short series, around one technical or product challenge.',
+    outcome: 'A clear answer, or a direction worth pursuing',
+  },
+  {
+    title: 'Assessment',
+    explanation:
+      'An independent review of an existing product, architecture, design system, or engineering practice.',
+    outcome: 'Written findings and prioritized recommendations',
+  },
+  {
+    title: 'Workshop',
+    explanation:
+      'A focused working session with a small team, built around their code and their questions.',
+    outcome: 'A changed practice, documented for later',
+  },
+  {
+    title: 'Prototype',
+    explanation:
+      'A bounded engagement to investigate an idea through working software.',
+    outcome: 'A working artifact and an informed decision',
+  },
+  {
+    title: 'Research',
+    explanation:
+      'Specialized contributions to AI evaluation, experimentation, and applied research.',
+    outcome: 'Evaluations, benchmarks, or findings',
+  },
+];
+---
+
+<table class="models" aria-label="Engagement models">
+  <thead>
+    <tr>
+      <th scope="col">Model</th>
+      <th scope="col">What it is</th>
+      <th scope="col">You leave with</th>
+    </tr>
+  </thead>
+  <tbody>
+    {models.map(({ title, explanation, outcome }) => (
+      <tr>
+        <th scope="row">{title}</th>
+        <td>{explanation}</td>
+        <td>{outcome}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<ol class="models-list" role="list">
+  {models.map(({ title, explanation, outcome }) => (
+    <li>
+      <h3>{title}</h3>
+      <p>{explanation}</p>
+      <p class="model-outcome">
+        You leave with — <span>{outcome}</span>
+      </p>
+    </li>
+  ))}
+</ol>
+
+<dl class="terms">
+  <dt>Scope</dt>
+  <dd>Each engagement has an agreed outcome and a defined end.</dd>
+  <dt>Fees</dt>
+  <dd>Set per engagement after a first conversation.</dd>
+</dl>
+
+<style>
+  .models {
+    width: 100%;
+    border-collapse: collapse;
+    font: var(--rm-body-small);
+    text-align: left;
+  }
+
+  .models th,
+  .models td {
+    padding: 18px 16px 18px 0;
+    border-bottom: var(--rm-divider);
+    vertical-align: top;
+  }
+
+  .models th:last-child,
+  .models td:last-child {
+    width: 28%;
+    padding-inline-end: 0;
+  }
+
+  .models thead th {
+    padding-block: 0 10px;
+    border-bottom: var(--rm-line);
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+  }
+
+  .models th[scope='row'] {
+    width: 22%;
+    font: 400 22px/1.35 var(--rm-serif);
+  }
+
+  .models td:nth-child(2) {
+    color: var(--rm-graphite);
+  }
+
+  .models td:last-child {
+    font: var(--rm-meta);
+  }
+
+  .models-list {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .terms {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px 24px;
+    max-inline-size: 640px;
+    margin: 48px 0 0;
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+  }
+
+  .terms dt {
+    color: var(--rm-ink);
+  }
+
+  .terms dd {
+    margin: 0;
+  }
+
+  @media (max-width: 780px) {
+    .models {
+      display: none;
+    }
+
+    .models-list {
+      display: block;
+      border-top: var(--rm-line);
+    }
+
+    .models-list li {
+      display: grid;
+      gap: 7px;
+      padding-block: 14px;
+      border-bottom: var(--rm-divider);
+    }
+
+    .models-list h3 {
+      margin: 0;
+      font: 400 22px/1.25 var(--rm-serif);
+    }
+
+    .models-list p {
+      margin: 0;
+      font: var(--rm-body-small);
+    }
+
+    .models-list .model-outcome {
+      color: var(--rm-gray);
+      font: var(--rm-meta);
+    }
+
+    .model-outcome span {
+      color: var(--rm-ink);
+    }
+
+    .terms {
+      margin-top: 32px;
+    }
+  }
+</style>

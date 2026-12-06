@@ -1,0 +1,57 @@
+---
+import { disciplines as labels } from '../../data/work';
+import type { Discipline } from '../../data/work';
+
+interface Props {
+  disciplines: Discipline[];
+}
+
+const { disciplines } = Astro.props;
+const keys = Object.keys(labels) as Discipline[];
+---
+
+<span
+  class="marks"
+  role="img"
+  aria-label={`Disciplines: ${disciplines.map((key) => labels[key]).join(', ')}`}
+>
+  {keys.map((key) => (
+    <span
+      aria-hidden="true"
+      class:list={['mark', disciplines.includes(key) && 'present']}
+      data-mark={key}
+    >
+      {disciplines.includes(key) ? key : ''}
+    </span>
+  ))}
+</span>
+
+<style>
+  .marks {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--rm-ink);
+  }
+
+  .mark {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 20px;
+    block-size: 20px;
+    border: 1px dashed var(--rm-rule);
+    font: 400 11px/1 var(--rm-mono);
+  }
+
+  .present {
+    border: var(--rm-line);
+  }
+
+  :global([data-active-class='D']) .present[data-mark='D'],
+  :global([data-active-class='A']) .present[data-mark='A'],
+  :global([data-active-class='P']) .present[data-mark='P'] {
+    color: var(--rm-inverse);
+    border-color: var(--rm-accent);
+    background: var(--rm-accent);
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import FigurePlate from '../editorial/FigurePlate.astro';
+import { chapters } from '../../data/practice';
+---
+
+<FigurePlate
+  title="Strata of a practice"
+  qualifier="Each line runs to the present"
+  caption="A heavy bar marks where a discipline began. A thin line carries it forward."
+>
+  <div
+    class="strata"
+    role="img"
+    aria-label={chapters
+      .map(
+        ({ title, numeral }) =>
+          `${title} began in Chapter ${numeral} and continues to the present.`,
+      )
+      .join(' ')}
+  >
+    <div class="axis" aria-hidden="true">
+      {chapters.map(({ numeral }) => (
+        <span>{numeral}</span>
+      ))}
+    </div>
+    {chapters.map(({ title, start }) => (
+      <div class="band" aria-hidden="true">
+        <span>{title}</span>
+        <div class="bar">
+          {chapters.map((_, index) => (
+            <span
+              class:list={[
+                index + 1 === start && 'starts',
+                index + 1 > start && 'continues',
+                start === chapters.length && 'latest',
+              ]}
+            />
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</FigurePlate>
+
+<style>
+  .strata {
+    --label-width: minmax(140px, 210px);
+    padding: 24px 24px 6px;
+  }
+
+  .axis,
+  .band {
+    display: grid;
+    grid-template-columns: var(--label-width) repeat(6, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .axis {
+    padding-block-end: 10px;
+    border-bottom: var(--rm-divider);
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+  }
+
+  .axis::before {
+    content: '';
+  }
+
+  .band {
+    min-height: 40px;
+    border-bottom: var(--rm-row);
+    font: 400 17px/1.3 var(--rm-serif);
+  }
+
+  .bar {
+    grid-column: span 6;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .starts,
+  .continues {
+    background: var(--rm-ink);
+  }
+
+  .starts {
+    height: 10px;
+  }
+
+  .continues {
+    height: 2px;
+  }
+
+  .starts.latest {
+    background: var(--rm-accent);
+  }
+
+  @media (max-width: 700px) {
+    .strata {
+      padding: 12px 11px 2px;
+    }
+
+    .axis,
+    .band {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .axis::before {
+      display: none;
+    }
+
+    .axis {
+      padding-block-end: 7px;
+    }
+
+    .axis span {
+      text-align: center;
+    }
+
+    .band {
+      display: block;
+      min-height: 0;
+      padding-block: 7px;
+    }
+
+    .bar {
+      margin-top: 5px;
+      min-height: 10px;
+    }
+
+    .starts {
+      height: 7px;
+    }
+  }
+</style>

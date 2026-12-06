@@ -1,0 +1,376 @@
+---
+import {
+  disciplines,
+  getProjects,
+  projectGroups,
+  projectUrl,
+} from '../../data/work';
+import ArtifactSpecimen from './ArtifactSpecimen.astro';
+import DisciplineMarks from './DisciplineMarks.astro';
+import type { Project } from '../../data/work';
+
+interface Props {
+  home?: boolean;
+  projects?: Project[];
+}
+
+const { home = false } = Astro.props;
+const projects = Astro.props.projects ?? (await getProjects());
+const groups = ['professional', 'independent'] as const;
+---
+
+{home ? (
+  <>
+    <table class="home-index">
+      <thead>
+        <tr>
+          <th scope="col">No.</th>
+          <th scope="col">Project</th>
+          <th scope="col" class="home-context">
+            Context
+          </th>
+          <th scope="col">Class</th>
+        </tr>
+      </thead>
+      <tbody>
+        {projects.map((project) => (
+          <tr>
+            <td class="code">{project.data.code}</td>
+            <td>
+              <a href={projectUrl(project)}>{project.data.title}</a>
+            </td>
+            <td class="home-context">{project.data.context}</td>
+            <td class="classes">
+              <span aria-hidden="true">
+                {project.data.disciplines.join(' · ')}
+              </span>
+              <span class="visually-hidden">
+                {project.data.disciplines
+                  .map((key) => disciplines[key])
+                  .join(', ')}
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="index-footer">
+      <span>
+        D {disciplines.D} · A {disciplines.A} · P {disciplines.P}
+      </span>
+      <a href="/work/">
+        Full index <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </>
+) : (
+  groups.map((group) => {
+    const listed = projects.filter(({ data }) => data.group === group);
+    const groupInfo = projectGroups[group];
+    return (
+      <section
+        class="rail-row project-group"
+        aria-labelledby={`${group}-heading`}
+        data-project-group
+      >
+        <div class="group-key">
+          <h2 class="rail-label" id={`${group}-heading`}>
+            {groupInfo.label}
+            <span class="mobile-count">
+              {' '}
+              · <span data-group-count>{listed.length}</span>
+            </span>
+          </h2>
+          <p class="group-count">
+            <span data-group-count>{listed.length}</span>{' '}
+            <span data-entry-word>
+              {listed.length === 1 ? 'entry' : 'entries'}
+            </span>{' '}
+            · {groupInfo.context}
+          </p>
+        </div>
+        <ol class="rail-main catalog" role="list">
+          {listed.map((project) => (
+            <li
+              class="project"
+              data-project-classes={project.data.disciplines.join(' ')}
+            >
+              <span class="code catalog-code" aria-hidden="true">
+                {project.data.code}
+              </span>
+              <div class="catalog-figure">
+                <ArtifactSpecimen project={project} />
+              </div>
+              <div class="catalog-title">
+                <div class="mobile-meta">
+                  <span class="code">
+                    {project.data.code} · <span>{project.data.context}</span>
+                  </span>
+                  <DisciplineMarks disciplines={project.data.disciplines} />
+                </div>
+                <h3>
+                  <a href={projectUrl(project)}>{project.data.title}</a>
+                </h3>
+                <p>{project.data.summary}</p>
+              </div>
+              <dl class="catalog-meta">
+                <dt>Context</dt>
+                <dd>{project.data.context}</dd>
+                <dt>Type</dt>
+                <dd>{project.data.type}</dd>
+                {project.data.period && (
+                  <>
+                    <dt>Period</dt>
+                    <dd>{project.data.period}</dd>
+                  </>
+                )}
+                <dt>Class</dt>
+                <dd>
+                  <DisciplineMarks disciplines={project.data.disciplines} />
+                </dd>
+              </dl>
+            </li>
+          ))}
+        </ol>
+      </section>
+    );
+  })
+)}
+
+<style>
+  .code {
+    color: var(--rm-accent);
+    font: 400 13px/1.5 var(--rm-mono);
+  }
+
+  .home-index {
+    width: 100%;
+    border-collapse: collapse;
+    font: var(--rm-body-small);
+  }
+
+  .home-index th,
+  .home-index td {
+    text-align: left;
+    padding: 10px 16px 10px 0;
+  }
+
+  .home-index th {
+    font: var(--rm-meta);
+    color: var(--rm-gray);
+    border-bottom: var(--rm-line);
+  }
+
+  .home-index td {
+    border-bottom: var(--rm-divider);
+  }
+
+  .home-index a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 40px;
+    font: 400 21px/1.15 var(--rm-serif);
+    text-decoration-color: var(--rm-rule);
+  }
+
+  .home-index .classes {
+    font: var(--rm-meta);
+    color: var(--rm-gray);
+    white-space: nowrap;
+    padding-inline-end: 0;
+  }
+
+  .index-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    padding-block-start: 10px;
+    font: var(--rm-meta);
+    color: var(--rm-gray);
+  }
+
+  .index-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-block-size: var(--rm-touch);
+    color: var(--rm-accent);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .project-group {
+    padding-block: 48px 24px;
+    row-gap: 16px;
+    border-block-end: 0;
+  }
+
+  .group-key {
+    flex: 1 1 160px;
+  }
+
+  .group-count {
+    margin: 6px 0 0;
+    font: var(--rm-meta);
+    color: var(--rm-gray);
+  }
+
+  .catalog {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--rm-line);
+  }
+
+  .project {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px 28px;
+    padding-block: 24px;
+    border-bottom: var(--rm-divider);
+  }
+
+  .catalog-code {
+    flex: 0 0 52px;
+    padding-block-start: 4px;
+  }
+
+  .catalog-figure {
+    flex: 0 0 150px;
+    min-inline-size: 0;
+  }
+
+  .catalog-title {
+    flex: 3 1 200px;
+    min-inline-size: 0;
+  }
+
+  .catalog-title h3 {
+    margin: 0;
+    font: 400 26px/1.15 var(--rm-serif);
+  }
+
+  .catalog-title a {
+    text-decoration-color: var(--rm-rule);
+  }
+
+  .catalog-title p {
+    margin: 6px 0 0;
+    font: 400 15px/1.5 var(--rm-sans);
+    color: var(--rm-graphite);
+  }
+
+  .catalog-meta {
+    flex: 1 1 138px;
+    display: grid;
+    grid-template-columns: minmax(48px, auto) minmax(0, 1fr);
+    gap: 4px 8px;
+    margin: 0;
+    font: 400 11px/1.5 var(--rm-mono);
+  }
+
+  .catalog-meta dt {
+    color: var(--rm-gray);
+  }
+
+  .catalog-meta dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-meta,
+  .mobile-count {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .home-index .home-context {
+      display: none;
+    }
+
+    .home-index th,
+    .home-index td {
+      padding: 4px 8px 4px 0;
+    }
+
+    .home-index a {
+      min-block-size: var(--rm-touch);
+      font-size: 18px;
+    }
+
+    .home-index .classes {
+      font-size: 10px;
+    }
+
+    .project-group {
+      padding-block: 32px 0;
+      row-gap: 8px;
+    }
+
+    .group-count,
+    .catalog-code,
+    .catalog-meta {
+      display: none;
+    }
+
+    .mobile-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      margin-block-end: 4px;
+    }
+
+    .mobile-count {
+      display: inline;
+    }
+
+    .mobile-meta .code {
+      font-size: 11px;
+    }
+
+    .mobile-meta .code span {
+      color: var(--rm-gray);
+    }
+
+    .project {
+      position: relative;
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 0 14px;
+      padding-block: 16px;
+    }
+
+    .catalog-title h3 {
+      font-size: 21px;
+    }
+
+    .catalog-title a {
+      display: inline;
+    }
+
+    .catalog-title a::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+    }
+
+    .catalog-title p {
+      margin-block-start: 4px;
+      font-size: 13px;
+    }
+  }
+</style>

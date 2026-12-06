@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="This page could not be found in Ryan Merrill’s personal practice site."
+  canonical="/404.html"
+  noindex
+>
+  <section class="rail-row error">
+    <p class="rail-label">Error 404</p>
+    <div class="rail-main">
+      <h1 class="display-index">Page not found.</h1>
+      <p class="lede">Nothing exists at this address.</p>
+      <div class="links">
+        <a class="meta-link" href="/">
+          Home <span aria-hidden="true">→</span>
+        </a>
+        <a class="meta-link" href="/work/">
+          Selected work <span aria-hidden="true">→</span>
+        </a>
+        <a class="meta-link" href="/writing/">
+          Writing archive <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .error {
+    min-block-size: 54vh;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+  .links a {
+    gap: 5px;
+  }
+</style>

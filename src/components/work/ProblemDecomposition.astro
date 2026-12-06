@@ -1,0 +1,132 @@
+---
+import FigurePlate from '../editorial/FigurePlate.astro';
+
+const concerns = [
+  ['Access', 'Who can use which models?', 'Identity, credentials, routing'],
+  [
+    'Reliability',
+    'What happens when a model fails?',
+    'Fallbacks, limits, monitoring',
+  ],
+  [
+    'Developer experience',
+    'How do teams get started and recover from errors?',
+    'Defaults, documentation, errors',
+  ],
+  [
+    'Governance',
+    'How are rules enforced and reviewed?',
+    'Policies, quotas, audit',
+  ],
+  [
+    'Operations',
+    'What can teams see and maintain?',
+    'Observability, evaluation, cost',
+  ],
+];
+---
+
+<FigurePlate
+  title="Problem decomposition"
+  qualifier="Conceptual illustration"
+  caption="Putting AI to work at scale means engineering for access, reliability, developer experience, governance, and day-to-day operations."
+>
+  <div class="decomposition">
+    <p>AI in use across an organization</p>
+    <ul role="list">
+      {concerns.map(([label, question, examples]) => (
+        <li>
+          <strong>{label}</strong>
+          <span>{question}</span>
+          <small>{examples}</small>
+        </li>
+      ))}
+    </ul>
+  </div>
+</FigurePlate>
+
+<style>
+  .decomposition {
+    padding: clamp(14px, 3vw, 32px);
+    font: var(--rm-meta);
+  }
+
+  .decomposition > p {
+    position: relative;
+    width: fit-content;
+    margin: 0 auto 24px;
+    border: var(--rm-emphasis);
+    padding: 10px 18px;
+    text-align: center;
+  }
+
+  .decomposition > p::after {
+    content: '';
+    position: absolute;
+    inline-size: 1px;
+    block-size: 24px;
+    background: var(--rm-connector);
+    top: 100%;
+    left: 50%;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-block-start: 1px solid var(--rm-connector);
+    gap: 8px;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    border: var(--rm-divider);
+    padding: 12px 8px;
+    margin-block-start: 16px;
+  }
+
+  li::before {
+    content: '';
+    inline-size: 1px;
+    block-size: 17px;
+    background: var(--rm-connector);
+    position: absolute;
+    top: -17px;
+    left: 50%;
+  }
+
+  li strong {
+    font-weight: 500;
+  }
+
+  li small {
+    color: var(--rm-gray);
+    font-size: 11px;
+  }
+
+  @media (max-width: 790px) {
+    ul {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      border-block-start: none;
+    }
+
+    li {
+      gap: 3px;
+      margin: 0;
+    }
+
+    li::before {
+      block-size: 16px;
+    }
+
+    li:first-child::before {
+      display: none;
+    }
+  }
+</style>
