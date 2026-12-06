@@ -94,9 +94,7 @@ const references = [
 ---
 
 <section class="rail-row problem" id="s1">
-  <h2 class="rail-label">
-    <span>1</span> — The problem
-  </h2>
+  <h2 class="rail-label">The problem</h2>
   <div class="rail-main prose-with-note">
     <div>
       <p>
@@ -124,15 +122,10 @@ const references = [
 <ProblemDecomposition />
 
 <section class="rail-row investigation" id="s2">
-  <h2 class="rail-label">
-    <span>2</span> — Areas of investigation
-  </h2>
+  <h2 class="rail-label">Areas of investigation</h2>
   <ol class="rail-main investigations" role="list">
-    {investigations.map(([title, text], index) => (
+    {investigations.map(([title, text]) => (
       <li>
-        <span class="reference" aria-hidden="true">
-          2.{index + 1}
-        </span>
         <h3>{title}</h3>
         <p>{text}</p>
       </li>
@@ -146,9 +139,7 @@ const references = [
 </div>
 
 <section class="rail-row approach" id="s3">
-  <h2 class="rail-label">
-    <span>3</span> — Approach &amp; contribution
-  </h2>
+  <h2 class="rail-label">Approach &amp; contribution</h2>
   <div class="rail-main">
     <div class="prose">
       <p>
@@ -196,21 +187,14 @@ const references = [
 
 <section class="rail-row findings" id="s4">
   <div class="finding-label">
-    <h2 class="rail-label">
-      <span>4</span> — Findings &amp; reflections
-    </h2>
+    <h2 class="rail-label">Findings &amp; reflections</h2>
     <p>Lessons for the practice.</p>
   </div>
   <ol class="rail-main findings-list" role="list">
-    {findings.map(([title, text], index) => (
+    {findings.map(([title, text]) => (
       <li>
-        <span class="reference" aria-hidden="true">
-          4.{index + 1}
-        </span>
-        <div>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </div>
+        <h3>{title}</h3>
+        <p>{text}</p>
       </li>
     ))}
   </ol>
@@ -240,7 +224,6 @@ const references = [
 </section>
 
 <style>
-  .rail-label span,
   .reference,
   sup a {
     color: var(--rm-accent);
@@ -303,7 +286,7 @@ const references = [
 
   .investigations h3,
   .findings-list h3 {
-    margin: 4px 0 6px;
+    margin: 0 0 6px;
     font: 400 23px/1.2 var(--rm-serif);
   }
 
@@ -398,15 +381,14 @@ const references = [
 
   .findings-list li,
   .references li {
-    display: grid;
-    grid-template-columns: 37px minmax(0, 1fr);
-    gap: 8px;
     padding: 14px 0;
     border-block-end: var(--rm-divider);
   }
 
-  .findings-list h3 {
-    margin-block-start: 0;
+  .references li {
+    display: grid;
+    grid-template-columns: 37px minmax(0, 1fr);
+    gap: 8px;
   }
 
   .references {

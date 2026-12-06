@@ -39,11 +39,9 @@ const steps = [
 <LearnPlate />
 
 <div class="project-sections">
-  {sections.map(({ name, text, note, href }, index) => (
+  {sections.map(({ name, text, note, href }) => (
     <section class="rail-row" id={name.toLowerCase()}>
-      <h2 class="rail-label">
-        <span>3.{index + 1}</span> — {name}
-      </h2>
+      <h2 class="rail-label">{name}</h2>
       <div class="rail-main copy-with-aside">
         <p>{text}</p>
         <aside class="margin-note">
@@ -77,10 +75,6 @@ const steps = [
     padding-block: 40px;
     border-block-end: 0;
     border-block-start: var(--rm-divider);
-  }
-
-  .rail-label span {
-    color: var(--rm-accent);
   }
 
   .copy-with-aside {

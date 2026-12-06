@@ -34,11 +34,8 @@ const concerns = [
   <div class="decomposition">
     <p>AI in use across an organization</p>
     <ul role="list">
-      {concerns.map(([label, question, examples], index) => (
+      {concerns.map(([label, question, examples]) => (
         <li>
-          <span class="callout" aria-hidden="true">
-            {index + 1}
-          </span>
           <strong>{label}</strong>
           <span>{question}</span>
           <small>{examples}</small>
@@ -103,21 +100,6 @@ const concerns = [
     left: 50%;
   }
 
-  .callout {
-    display: inline-grid;
-    place-items: center;
-    border: 1px solid var(--rm-accent);
-    border-radius: 50%;
-    color: var(--rm-accent);
-    inline-size: 26px;
-    block-size: 26px;
-  }
-
-  li:first-child .callout {
-    color: var(--rm-inverse);
-    background: var(--rm-accent);
-  }
-
   li strong {
     font-weight: 500;
   }
@@ -135,9 +117,7 @@ const concerns = [
     }
 
     li {
-      display: grid;
-      grid-template-columns: 28px minmax(0, 1fr);
-      gap: 3px 10px;
+      gap: 3px;
       margin: 0;
     }
 
@@ -147,14 +127,6 @@ const concerns = [
 
     li:first-child::before {
       display: none;
-    }
-
-    li :not(.callout) {
-      grid-column: 2;
-    }
-
-    li .callout {
-      grid-row: 1 / span 3;
     }
   }
 </style>

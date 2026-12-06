@@ -37,11 +37,11 @@ const description = isEnterprise
   ? 'A paper on AI infrastructure, governance, and the developer experience at enterprise scale.'
   : data.summary;
 const contents = [
-  ['s1', '1', 'The problem'],
-  ['s2', '2', 'Areas of investigation'],
-  ['s3', '3', 'Approach & contribution'],
-  ['s4', '4', 'Findings'],
-  ['refs', 'R', 'References'],
+  ['s1', 'The problem'],
+  ['s2', 'Areas of investigation'],
+  ['s3', 'Approach & contribution'],
+  ['s4', 'Findings'],
+  ['refs', 'References'],
 ];
 const references: Record<string, { href: string; label: string }> = {
   'microsoft-fabric-design-systems': {
@@ -129,11 +129,9 @@ const schema = {
       {isEnterprise && (
         <nav class="paper-contents" aria-label="Paper contents">
           <ol role="list">
-            {contents.map(([id, num, label]) => (
+            {contents.map(([id, label]) => (
               <li>
-                <a href={`#${id}`}>
-                  <span>{num}</span> {label}
-                </a>
+                <a href={`#${id}`}>{label}</a>
               </li>
             ))}
           </ol>
@@ -315,10 +313,6 @@ const schema = {
     gap: 5px;
     font: var(--rm-meta);
     text-decoration-color: var(--rm-rule);
-  }
-
-  .paper-contents a span {
-    color: var(--rm-accent);
   }
 
   .brief-art {
