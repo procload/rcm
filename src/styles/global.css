@@ -79,6 +79,11 @@ td {
   letter-spacing: var(--rm-tracking-label);
   text-transform: uppercase;
 }
+@media (max-width: 800px) {
+  .rail-label:empty {
+    display: none;
+  }
+}
 .rail-main {
   flex: 999 1 620px;
   min-inline-size: 0;

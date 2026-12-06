@@ -71,7 +71,7 @@ const schema = {
   <nav class="project-crumb" slot="subbar" aria-label="Breadcrumb">
     <a href="/work/">← Selected work</a>
     <span class="crumb-context">
-      § 02 — {data.group === 'professional' ? 'Professional' : 'Independent'}{' '}
+      {data.group === 'professional' ? 'Professional' : 'Independent'}{' '}
       <span aria-hidden="true">/</span> {data.code}
     </span>
     <span class="crumb-code">{data.code}</span>
@@ -145,11 +145,7 @@ const schema = {
     {isLearn && <LearnProject />}
     {!isLearn && specimen && (
       <div class="brief-art">
-        <FigurePlate
-          number={`${Number(data.code.slice(-2))}.1`}
-          title={specimen.label}
-          caption={specimen.alt}
-        >
+        <FigurePlate title={specimen.label} caption={specimen.alt}>
           <Image
             src={specimen.image}
             alt={specimen.alt}

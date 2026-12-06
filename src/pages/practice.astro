@@ -18,11 +18,9 @@ const studioLinks = [
   title="Practice"
   description="Ryan Merrill’s practice across interface design, software engineering, applied AI, and independent product development."
   section="practice"
-  eyebrow="§ 01 Practice — An introduction to the work and the person"
-  subline={site.location}
 >
   <section class="rail-row introduction" aria-labelledby="practice-title">
-    <p class="rail-label">§ 1.0 — Introduction</p>
+    <div class="rail-label" aria-hidden="true"></div>
     <h1 class="display" id="practice-title">
       A practice shaped by curiosity.
     </h1>
@@ -30,9 +28,7 @@ const studioLinks = [
       <blockquote class="specimen epigraph-quote">
         <p>“I like my friends old, music loud and work tough.”</p>
       </blockquote>
-      <figcaption>
-        <span>Plate 1</span> — From the previous version of this site.
-      </figcaption>
+      <figcaption>From the previous version of this site.</figcaption>
     </figure>
     <div class="intro-copy">
       <p>
@@ -53,12 +49,12 @@ const studioLinks = [
 
   <section class="rail-row" id="evolution" aria-labelledby="evolution-title">
     <h2 class="rail-label" id="evolution-title">
-      § 1.1 — How the practice grew
+      How the practice grew
     </h2>
     <div class="rail-main">
       <p class="statement">
-        Each chapter added a discipline. None of them ended. The later work
-        still leans on the earlier.
+        Each chapter added a discipline, and the later work still draws on the
+        earlier ones.
       </p>
       <StrataChart />
       <div class="chapters">
@@ -78,16 +74,13 @@ const studioLinks = [
 
   <section class="rail-row" id="principles" aria-labelledby="principles-title">
     <h2 class="rail-label" id="principles-title">
-      § 1.2 — How I approach the work
+      How I approach the work
     </h2>
     <div class="rail-main">
       <p class="section-intro">Working principles of an evolving practice.</p>
       <ol class="reference-list principle-list" role="list">
         {principles.map((principle) => (
           <li>
-            <span class="index-mark" aria-hidden="true">
-              {principle.numeral}
-            </span>
             <span class="row-title">{principle.title}</span>
             <p>{principle.description}</p>
           </li>
@@ -98,18 +91,15 @@ const studioLinks = [
 
   <section class="rail-row" id="influences" aria-labelledby="influences-title">
     <h2 class="rail-label" id="influences-title">
-      § 1.3 — Influences
+      Influences
     </h2>
     <div class="rail-main">
       <p class="statement influences-intro">
         A short shelf of references for design, computing, and craft.
       </p>
       <ol class="reference-list" role="list">
-        {references.map((reference, index) => (
+        {references.map((reference) => (
           <li>
-            <span class="index-mark" aria-hidden="true">
-              [{index + 1}]
-            </span>
             <span class="row-title">
               {'href' in reference ? (
                 <a href={reference.href}>{reference.title}</a>
@@ -126,7 +116,7 @@ const studioLinks = [
 
   <section class="rail-row" id="midwest" aria-labelledby="midwest-title">
     <h2 class="rail-label" id="midwest-title">
-      § 1.4 — A Midwestern sensibility
+      A Midwestern sensibility
     </h2>
     <div class="rail-main">
       <div class="midwest-plates">
@@ -141,7 +131,7 @@ const studioLinks = [
             />
           </div>
           <figcaption>
-            <span>Plate 2</span> — Lake Erie ore dock, Cleveland, 1979.{' '}
+            Lake Erie ore dock, Cleveland, 1979.{' '}
             <a href="https://www.loc.gov/pictures/item/oh0121.photos.125957p/">
               Jet Lowe, Library of Congress
             </a>
@@ -159,7 +149,6 @@ const studioLinks = [
             />
           </div>
           <figcaption>
-            <span>Plate 3</span> —{' '}
             <a href="/work/madtree">MadTree Brewing’s online store</a>, from the
             archive.
           </figcaption>
@@ -195,7 +184,7 @@ const studioLinks = [
 
   <section class="rail-row" id="outside" aria-labelledby="outside-title">
     <h2 class="rail-label" id="outside-title">
-      § 1.5 — Outside the work
+      Outside the work
     </h2>
     <div class="rail-main">
       <p class="statement">
@@ -226,7 +215,7 @@ const studioLinks = [
 
   <section class="rail-row studio" id="studio" aria-labelledby="studio-title">
     <h2 class="rail-label" id="studio-title">
-      § 1.6 — The studio
+      The studio
     </h2>
     <div class="rail-main">
       <p class="statement">
@@ -360,11 +349,6 @@ const studioLinks = [
     font: var(--rm-caption);
   }
 
-  figcaption span {
-    color: var(--rm-accent);
-    font-family: var(--rm-mono);
-  }
-
   .chapters {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
@@ -402,10 +386,6 @@ const studioLinks = [
   }
 
   .chapter-meta span:first-child,
-  .index-mark {
-    color: var(--rm-accent);
-  }
-
   .reference-list,
   .studio-links {
     margin: 0;
@@ -416,7 +396,7 @@ const studioLinks = [
 
   .reference-list li {
     display: grid;
-    grid-template-columns: 46px minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: baseline;
     gap: 12px 22px;
     padding-block: 17px;
@@ -424,11 +404,10 @@ const studioLinks = [
   }
 
   .principle-list li {
-    grid-template-columns: 46px repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding-block: 21px;
   }
 
-  .index-mark,
   .interests dt,
   .studio-links {
     font: var(--rm-meta);
@@ -577,12 +556,8 @@ const studioLinks = [
   @media (max-width: 700px) {
     .reference-list li,
     .principle-list li {
-      grid-template-columns: 30px minmax(0, 1fr);
-      gap: 6px 10px;
-    }
-
-    .reference-list p {
-      grid-column: 2;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
     }
 
     .midwest-plates {

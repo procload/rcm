@@ -19,14 +19,13 @@ export const site = {
 } as const;
 
 export const navigation = [
-  { key: 'home', label: 'Home', number: '00', href: '/' },
-  { key: 'practice', label: 'Practice', number: '01', href: '/practice/' },
-  { key: 'work', label: 'Work', number: '02', href: '/work/' },
-  { key: 'writing', label: 'Writing', number: '03', href: '/writing/' },
+  { key: 'home', label: 'Home', href: '/' },
+  { key: 'practice', label: 'Practice', href: '/practice/' },
+  { key: 'work', label: 'Work', href: '/work/' },
+  { key: 'writing', label: 'Writing', href: '/writing/' },
   {
     key: 'collaborate',
     label: 'Collaborate',
-    number: '04',
     href: '/collaborate/',
   },
 ] as const;

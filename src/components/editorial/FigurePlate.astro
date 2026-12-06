@@ -1,19 +1,16 @@
 ---
 interface Props {
-  number: string | number;
   title: string;
   qualifier?: string;
   caption?: string;
   class?: string;
 }
-const { number, title, qualifier, caption } = Astro.props;
+const { title, qualifier, caption } = Astro.props;
 ---
 
 <figure class:list={['figure-plate', Astro.props.class]}>
   <div class="figure-heading">
-    <span>
-      <span class="figure-number">Fig. {number}</span> — {title}
-    </span>
+    <span class="figure-title">{title}</span>
     {qualifier && <span class="qualifier">{qualifier}</span>}
   </div>
   <slot />
@@ -41,8 +38,8 @@ const { number, title, qualifier, caption } = Astro.props;
     color: var(--rm-gray);
     font: var(--rm-meta);
   }
-  .figure-number {
-    color: var(--rm-accent);
+  .figure-title {
+    color: var(--rm-ink);
   }
   figcaption {
     padding: 0 24px 20px;

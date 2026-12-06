@@ -21,16 +21,8 @@ const filters = [
   description="Professional projects, independent products, and experiments across design, engineering, and emerging technology."
   section="work"
 >
-  <Fragment slot="subbar">
-    <span class="catalog-subbar">
-      § 02 Selected work <span>— Index of projects</span>
-    </span>
-    <span class="catalog-subbar-count">
-      {projects.length} entries · {archivedProjects.length} archived
-    </span>
-  </Fragment>
   <section class="rail-row catalog-intro">
-    <p class="rail-label">§ 2.0 — Index</p>
+    <div class="rail-label" aria-hidden="true"></div>
     <div class="rail-main catalog-intro-inner">
       <h1 class="display-index">Selected work</h1>
       <p>
@@ -79,10 +71,10 @@ const filters = [
     aria-labelledby="archive-heading"
   >
     <h2 class="rail-label" id="archive-heading">
-      § 2.9 — Archive
+      Archive
     </h2>
     <div class="rail-main">
-      <p>Earlier projects at their original addresses.</p>
+      <p>Earlier client and freelance projects.</p>
       <table>
         <thead>
           <tr>
@@ -342,8 +334,6 @@ const filters = [
       row-gap: 12px;
     }
 
-    .catalog-subbar span,
-    .catalog-subbar-count,
     .catalog-intro > .rail-label {
       display: none;
     }

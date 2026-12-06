@@ -1,7 +1,7 @@
 ---
 import SiteFooter from '../components/layout/SiteFooter.astro';
 import SiteHeader from '../components/layout/SiteHeader.astro';
-import { navigation, site, type Section } from '../data/site';
+import { site, type Section } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
@@ -24,9 +24,7 @@ const {
   structuredData,
   noindex,
 } = Astro.props;
-const navItem = navigation.find(({ key }) => key === section);
-const eyebrow =
-  Astro.props.eyebrow ?? (navItem && `§ ${navItem.number} — ${navItem.label}`);
+const { eyebrow } = Astro.props;
 const canonical = new URL(
   Astro.props.canonical ?? Astro.url.pathname,
   site.url,

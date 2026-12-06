@@ -27,10 +27,10 @@ const areas = [
 
 const workLayers = [
   { name: 'People', note: 'Learning, work, curiosity' },
-  { name: 'Interface', note: 'Fluent and Fabric at Microsoft', mark: '①' },
-  { name: 'Product', note: 'Spellbooks spans every layer', mark: '②' },
+  { name: 'Interface', note: 'Fluent and Fabric at Microsoft' },
+  { name: 'Product', note: 'Spellbooks spans every layer' },
   { name: 'Intelligence', note: 'Models, evaluations, agents' },
-  { name: 'Infrastructure', note: 'Enterprise AI at 84.51°', mark: '③' },
+  { name: 'Infrastructure', note: 'Enterprise AI at 84.51°' },
 ] as const;
 
 const personId = new URL('#ryan', site.url).href;
@@ -62,7 +62,7 @@ const homeMetadata = {
   structuredData={homeMetadata}
 >
   <section class="rail-row intro" aria-labelledby="intro">
-    <p class="rail-label">§ 00 — Introduction</p>
+    <div class="rail-label" aria-hidden="true"></div>
     <div class="rail-main">
       <h1 id="intro" class="display">
         A practice in useful technology.
@@ -95,20 +95,18 @@ const homeMetadata = {
 
   <section class="rail-row home-section" aria-labelledby="areas">
     <h2 id="areas" class="rail-label">
-      § 01 — Areas of practice
+      Areas of practice
     </h2>
     <div class="rail-main practice-content">
       <div class="areas">
-        {areas.map(([area, description], index) => (
+        {areas.map(([area, description]) => (
           <div>
-            <span aria-hidden="true">1.{index + 1}</span>
             <h3>{area}</h3>
             <p>{description}</p>
           </div>
         ))}
       </div>
       <FigurePlate
-        number={1}
         title="Where the work sits"
         qualifier="Conceptual"
         caption="A career that began at the interface and moved toward the infrastructure beneath it. Spellbooks is where every layer meets."
@@ -117,12 +115,7 @@ const homeMetadata = {
           {workLayers.map((layer) => (
             <li>
               <span class="layer-node">{layer.name}</span>
-              <span class="layer-note">
-                {'mark' in layer && (
-                  <span aria-hidden="true">{layer.mark} </span>
-                )}
-                {layer.note}
-              </span>
+              <span class="layer-note">{layer.note}</span>
             </li>
           ))}
         </ol>
@@ -132,7 +125,7 @@ const homeMetadata = {
 
   <section class="rail-row home-section" aria-labelledby="selected-work">
     <h2 id="selected-work" class="rail-label">
-      § 02 — Selected work
+      Selected work
     </h2>
     <div class="rail-main">
       <p class="lede work-intro">
@@ -146,14 +139,14 @@ const homeMetadata = {
 
   <section class="rail-row home-section" aria-labelledby="independent">
     <h2 id="independent" class="rail-label">
-      § 03 — Independent work
+      Independent work
     </h2>
     <figure class="rail-main">
       <div class="ecosystem">
         <div class="ecosystem-entry">
           <span>The practitioner</span>
           <h3>Ryan Merrill</h3>
-          <p>Expertise, selected work, collaboration. You are here.</p>
+          <p>Selected work, notes on practice, and collaboration.</p>
         </div>
         <div class="connection">
           builds through <span aria-hidden="true">→</span>
@@ -187,16 +180,15 @@ const homeMetadata = {
         </div>
       </div>
       <figcaption>
-        <span>Fig. 2 —</span> Three surfaces, one body of work. New writing
-        lives in The Grimoire. <a href="/writing/">Earlier articles</a> remain
-        at their original addresses.
+        New writing lives in The Grimoire.
+        <a href="/writing/">Earlier articles</a> are in the writing archive.
       </figcaption>
     </figure>
   </section>
 
   <section class="rail-row home-section" aria-labelledby="collaborate">
     <h2 id="collaborate" class="rail-label">
-      § 04 — Collaborate
+      Collaborate
     </h2>
     <div class="rail-main contact">
       <div>
@@ -292,12 +284,8 @@ const homeMetadata = {
     align-content: start;
     gap: 40px 32px;
   }
-  .areas span {
-    color: var(--rm-accent);
-    font: var(--rm-meta);
-  }
   .areas h3 {
-    margin: 6px 0 8px;
+    margin: 0 0 8px;
     font: 400 25px/1.2 var(--rm-serif);
   }
   .areas p {
@@ -352,10 +340,6 @@ const homeMetadata = {
     grid-column: 3;
     color: var(--rm-gray);
     font: 400 11px/1.45 var(--rm-mono);
-  }
-  .layer-note span,
-  figcaption span {
-    color: var(--rm-accent);
   }
   .work-intro {
     max-inline-size: 34em;
@@ -413,9 +397,6 @@ const homeMetadata = {
     margin-block-start: 14px;
     color: var(--rm-gray);
     font: var(--rm-caption);
-  }
-  figcaption span {
-    font-family: var(--rm-mono);
   }
   .contact {
     display: flex;

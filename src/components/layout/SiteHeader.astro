@@ -77,14 +77,13 @@ const exactNav = (href: string) =>
     </div>
     <nav aria-label="Primary">
       <ol>
-        {navigation.map(({ key, label, href, number }) => (
+        {navigation.map(({ key, label, href }) => (
           <li>
             <a
               href={href}
               class:list={{ current: section === key }}
               aria-current={exactNav(href)}
             >
-              <span aria-hidden="true">§ {number}</span>
               {label}
             </a>
           </li>
@@ -201,18 +200,13 @@ const exactNav = (href: string) =>
     border-block-start: var(--rm-line);
   }
   .menu li a {
-    display: grid;
-    grid-template-columns: 52px minmax(0, 1fr);
-    align-items: baseline;
+    display: flex;
+    align-items: center;
     min-block-size: 72px;
     padding: 14px 0;
     border-block-end: var(--rm-divider);
     font: 400 32px/1.3 var(--rm-serif);
     text-decoration: none;
-  }
-  .menu li span {
-    color: var(--rm-accent);
-    font: var(--rm-meta);
   }
   .menu .current {
     color: var(--rm-accent);

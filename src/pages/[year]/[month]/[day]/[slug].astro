@@ -49,14 +49,13 @@ const structuredData = {
 >
   <nav slot="subbar" class="archive-breadcrumb" aria-label="Breadcrumb">
     <div class="breadcrumb-wide">
-      <a href="/writing/">§ 03 Writing archive</a>
+      <a href="/writing/">Writing archive</a>
       <span aria-hidden="true">/</span>
       <a href={`/writing/#y${year}`}>{year}</a>
     </div>
     <a class="breadcrumb-compact" href={`/writing/#y${year}`}>
       <span aria-hidden="true">← </span>Writing archive · {year}
     </a>
-    <span class="breadcrumb-path">{legacyPath}</span>
   </nav>
 
   <article class="archived-article">
@@ -149,9 +148,6 @@ const structuredData = {
   }
   .archive-breadcrumb .breadcrumb-compact {
     display: none;
-  }
-  .breadcrumb-path {
-    overflow-wrap: anywhere;
   }
   .archived-article {
     display: grid;
@@ -251,8 +247,7 @@ const structuredData = {
       gap: 0.6ch;
       min-block-size: var(--rm-touch);
     }
-    .breadcrumb-wide,
-    .breadcrumb-path {
+    .breadcrumb-wide {
       display: none;
     }
     .archived-article {

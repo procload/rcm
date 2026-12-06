@@ -15,26 +15,18 @@ const disciplineDetails = {
   A: 'Infrastructure, evaluations, and intelligent systems. My current work is in enterprise AI at 84.51°.',
   P: 'Designing and shipping products end to end through Spellbooks.',
 };
-
-const approach = [
-  { number: 'i.', action: 'Investigate', detail: 'the problem as it is' },
-  { number: 'ii.', action: 'Direct', detail: 'a course worth taking' },
-  { number: 'iii.', action: 'Build', detail: 'it in working software' },
-];
 ---
 
 <BaseLayout
   title="Collaborate"
   description="Work with Ryan Merrill on AI-native design systems, evaluations, architecture, engineering practice, and product exploration."
   section="collaborate"
-  eyebrow="§ 04 Collaborate — A statement of practice"
-  subline="Select engagements"
 >
   <section class="rail-row invitation" aria-labelledby="collaborate-title">
-    <p class="rail-label">§ 4.0 — Invitation</p>
+    <div class="rail-label" aria-hidden="true"></div>
     <div class="rail-main">
       <h1 class="display-index" id="collaborate-title">
-        Good work begins with an interesting problem.
+        Select collaborations
       </h1>
       <div class="invitation-copy">
         <p class="lede">
@@ -69,12 +61,12 @@ const approach = [
     aria-labelledby="discipline-title"
   >
     <h2 class="rail-label" id="discipline-title">
-      § 4.1 — Three disciplines
+      Three disciplines
     </h2>
     <div class="rail-main positioning">
       <p class="section-lede">
         Most problems in emerging technology need more than one discipline at
-        once. I bring technical depth and design judgment to the same table.
+        once.
       </p>
       <dl class="disciplines">
         {(Object.keys(disciplines) as Discipline[]).map((letter) => (
@@ -90,14 +82,6 @@ const approach = [
       <div class="field-plot">
         <FieldsOfCollaboration />
       </div>
-      <ol class="approach" role="list">
-        {approach.map(({ number, action, detail }) => (
-          <li>
-            <span aria-hidden="true">{number}</span> {action}{' '}
-            <small>{detail}</small>
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 
@@ -107,7 +91,7 @@ const approach = [
     aria-labelledby="fields-title"
   >
     <h2 class="rail-label" id="fields-title">
-      § 4.2 — Fields of collaboration
+      Fields of collaboration
     </h2>
     <div class="rail-main fields">
       {capabilities.map((capability) => (
@@ -145,12 +129,11 @@ const approach = [
     aria-labelledby="models-title"
   >
     <h2 class="rail-label" id="models-title">
-      § 4.3 — Ways of working
+      Ways of working
     </h2>
     <div class="rail-main">
       <p class="section-lede">
-        Every engagement begins with a question and ends with something you can
-        use. We agree on a scope before work starts.
+        We agree on a scope and an outcome before work starts.
       </p>
       <EngagementModels />
     </div>
@@ -162,7 +145,7 @@ const approach = [
     aria-labelledby="evidence-title"
   >
     <h2 class="rail-label" id="evidence-title">
-      § 4.4 — Evidence of practice
+      Evidence of practice
     </h2>
     <div class="rail-main">
       <p class="section-lede evidence-lede">
@@ -178,7 +161,7 @@ const approach = [
     aria-labelledby="contact-label"
   >
     <h2 class="rail-label" id="contact-label">
-      § 4.5 — Correspondence
+      Contact
     </h2>
     <div class="rail-main contact">
       <div class="contact-copy">
@@ -277,8 +260,8 @@ const approach = [
   .positioning {
     display: grid;
     grid-template-columns: minmax(0, 0.67fr) minmax(0, 1fr);
-    grid-template-areas: 'intro diagram' 'disciplines diagram' 'approach diagram';
-    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'intro diagram' 'disciplines diagram';
+    grid-template-rows: auto 1fr;
     align-items: start;
     gap: 28px 56px;
   }
@@ -321,35 +304,6 @@ const approach = [
   .field-plot {
     grid-area: diagram;
     min-width: 0;
-  }
-
-  .approach {
-    grid-area: approach;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin: 0;
-    padding: 0;
-    border: var(--rm-line);
-    font: var(--rm-meta);
-    list-style: none;
-  }
-
-  .approach li {
-    padding: 12px 14px;
-  }
-
-  .approach li + li {
-    border-inline-start: var(--rm-divider);
-  }
-
-  .approach span {
-    color: var(--rm-accent);
-  }
-
-  .approach small {
-    display: block;
-    color: var(--rm-gray);
-    font-size: 11px;
   }
 
   .fields {
@@ -496,7 +450,7 @@ const approach = [
 
   @media (max-width: 1100px) {
     .positioning {
-      grid-template-areas: 'intro' 'disciplines' 'diagram' 'approach';
+      grid-template-areas: 'intro' 'disciplines' 'diagram';
       grid-template-columns: 1fr;
       grid-template-rows: none;
     }
@@ -582,27 +536,6 @@ const approach = [
 
     .disciplines dd {
       font-size: 13px;
-    }
-
-    .approach {
-      grid-template-columns: 1fr;
-    }
-
-    .approach li {
-      padding: 8px 12px;
-    }
-
-    .approach li + li {
-      border-top: var(--rm-divider);
-      border-inline-start: 0;
-    }
-
-    .approach small {
-      display: inline;
-    }
-
-    .approach small::before {
-      content: ' — ';
     }
 
     .field {
