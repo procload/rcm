@@ -103,5 +103,5 @@ jobs:
         with:
           node-version-file: .node-version
       - run: pnpm install --frozen-lockfile
-      - run: pnpm deploy
+      - run: pnpm run deploy
       - run: pnpm test:migration

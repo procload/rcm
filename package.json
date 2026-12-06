@@ -18,7 +18,7 @@
     "test": "playwright test --project=chromium --project=firefox --project=webkit --project=accessibility --project=migration",
     "test:visual": "playwright test --project=visual",
     "test:migration": "playwright test --project=migration",
-    "deploy": "pnpm build && wrangler deploy"
+    "deploy": "pnpm build && wrangler deploy --env=\"\""
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
