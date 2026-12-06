@@ -44,7 +44,8 @@ export const chapters = [
     start: 6,
     place: 'Spellbooks',
     title: 'Independent practice',
-    summary: 'A reading app, a household wizard and the tools behind them.',
+    summary:
+      'A reading and math app, a household wizard and the tools behind them.',
   },
 ] as const;
 
