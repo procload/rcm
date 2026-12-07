@@ -1,0 +1,226 @@
+---
+import { capabilities } from '../../data/capabilities';
+import { serviceOffers, serviceUrl } from '../../data/service-offers';
+import { site } from '../../data/site';
+import { getProjects, projectUrl } from '../../data/work';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return capabilities.map((capability) => ({
+    params: { service: serviceOffers[capability.id].slug },
+    props: { capability, offer: serviceOffers[capability.id] },
+  }));
+}
+
+type Props = ReturnType<typeof getStaticPaths>[number]['props'];
+
+const { capability, offer } = Astro.props;
+const projects = await getProjects();
+const examples = offer.evidence.map((evidence) => {
+  if ('href' in evidence) return { ...evidence, external: true };
+  const item = projects.find(({ id }) => id === evidence.project);
+  if (!item) throw new Error(`Missing work example: ${evidence.project}`);
+  return {
+    title: item.data.title,
+    href: projectUrl(item),
+    connection: evidence.connection,
+    external: false,
+  };
+});
+const related = capabilities.filter(({ id }) => id !== capability.id);
+const contact = `mailto:${site.email}?subject=${encodeURIComponent(capability.title)}`;
+---
+
+<BaseLayout
+  title={capability.title}
+  description={offer.intro}
+  section="collaborate"
+>
+  <section class="rail-row service-head" aria-labelledby="service-title">
+    <nav class="rail-label" aria-label="Collaboration">
+      <a href="/collaborate/#fields">← All fields</a>
+    </nav>
+    <div class="rail-main">
+      <p class="service-label">Field {capability.number}</p>
+      <h1 class="display" id="service-title">
+        {capability.title}
+      </h1>
+      <p class="headline">{offer.headline}</p>
+      <p class="service-intro">{offer.intro}</p>
+      <a class="action" href="#engagement">
+        See a typical engagement <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="rail-row service-section" aria-labelledby="fit-title">
+    <h2 class="rail-label" id="fit-title">
+      When it helps
+    </h2>
+    <div class="rail-main">
+      <ul class="notes" role="list">
+        {offer.fit.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section
+    class="rail-row service-section"
+    id="engagement"
+    aria-labelledby="engagement-title"
+  >
+    <h2 class="rail-label" id="engagement-title">
+      Typical engagement
+    </h2>
+    <div class="rail-main">
+      <h3>{offer.engagement}</h3>
+      <p>{offer.scope}</p>
+      <h4>You leave with</h4>
+      <ul>
+        {offer.deliverables.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+    <aside class="margin-note scope-note">
+      <p>
+        Small on purpose. These fit around my main job, so each one has an
+        agreed outcome and a defined end. We set the fee after a first
+        conversation.
+      </p>
+    </aside>
+  </section>
+
+  <section class="rail-row service-section" aria-labelledby="evidence-title">
+    <h2 class="rail-label" id="evidence-title">
+      From my work
+    </h2>
+    <div class="rail-main">
+      <ul class="notes" role="list">
+        {examples.map(({ title, href, connection, external }) => (
+          <li>
+            <h3>
+              <a href={href}>
+                {title} <span aria-hidden="true">{external ? '↗' : '→'}</span>
+              </a>
+            </h3>
+            <p>{connection}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="rail-row service-section" aria-labelledby="contact-title">
+    <h2 class="rail-label" id="contact-title">
+      Contact
+    </h2>
+    <div class="rail-main">
+      <h3>Does this sound like your problem?</h3>
+      <p>
+        Send me a few sentences on what you’re working on, where it stands, and
+        what you’d like to leave with. I’ll tell you if I’m not the right
+        person.
+      </p>
+      <a class="action" href={contact}>
+        Write to {site.email} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <nav class="rail-row service-section" aria-labelledby="related-title">
+    <h2 class="rail-label" id="related-title">
+      Other fields
+    </h2>
+    <ul class="rail-main notes" role="list">
+      {related.map(({ id, title }) => (
+        <li>
+          <a href={serviceUrl(id)}>{title}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</BaseLayout>
+
+<style>
+  .service-head {
+    padding-block: clamp(48px, 8vw, 96px);
+  }
+
+  .service-head h1 {
+    max-inline-size: 19ch;
+    margin: 0 0 0.35em;
+  }
+
+  .service-label {
+    color: var(--rm-graphite);
+    margin-block: 0 20px;
+  }
+
+  .headline {
+    color: var(--rm-ink);
+    font-size: clamp(21px, 3vw, 29px);
+    margin-block: 0 12px;
+  }
+
+  .service-intro,
+  .service-section p,
+  .service-section li {
+    max-inline-size: 63ch;
+  }
+
+  .service-section {
+    padding-block: clamp(30px, 5vw, 64px);
+  }
+
+  .service-section h3,
+  .service-section h4,
+  .service-section p {
+    margin-block: 0 12px;
+  }
+
+  .service-section h4 {
+    margin-block-start: 24px;
+  }
+
+  .service-section ul:not(.notes) {
+    margin-block: 0;
+    padding-inline-start: 1.35em;
+  }
+
+  .service-section li + li {
+    margin-block-start: 8px;
+  }
+
+  .notes {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .notes p {
+    margin-block-end: 0;
+  }
+
+  .scope-note {
+    justify-self: start;
+  }
+
+  a {
+    color: var(--rm-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  .action,
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 32px;
+    gap: 0.35em;
+    max-inline-size: 100%;
+  }
+</style>

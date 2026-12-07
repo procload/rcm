@@ -1,14 +1,15 @@
 ---
-import EvidenceOfPractice from '../components/practice/EvidenceOfPractice.astro';
-import FieldsOfCollaboration from '../components/practice/FieldsOfCollaboration.astro';
-import EngagementModels from '../components/practice/EngagementModels.astro';
+import EvidenceOfPractice from '../../components/practice/EvidenceOfPractice.astro';
+import FieldsOfCollaboration from '../../components/practice/FieldsOfCollaboration.astro';
+import EngagementModels from '../../components/practice/EngagementModels.astro';
 import {
   capabilities,
   disciplines,
   type Discipline,
-} from '../data/capabilities';
-import { site } from '../data/site';
-import BaseLayout from '../layouts/BaseLayout.astro';
+} from '../../data/capabilities';
+import { serviceUrl } from '../../data/service-offers';
+import { site } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const disciplineDetails = {
   D: 'Component systems at 84.51° and Microsoft, including Fabric and Fluent web components.',
@@ -39,6 +40,14 @@ const disciplineDetails = {
           it.
         </p>
       </div>
+      <ul class="start-here" aria-label="Two ways to start" role="list">
+        <li>
+          <a href={serviceUrl('f01')}>Assess your design system</a>
+        </li>
+        <li>
+          <a href={serviceUrl('f03')}>Review your AI architecture</a>
+        </li>
+      </ul>
     </div>
     <aside class="margin-note availability">
       <dl>
@@ -95,7 +104,9 @@ const disciplineDetails = {
         <article class="field" id={capability.id} tabindex="-1">
           <p class="field-index">{capability.number}</p>
           <div class="field-copy">
-            <h3>{capability.title}</h3>
+            <h3>
+              <a href={serviceUrl(capability.id)}>{capability.title}</a>
+            </h3>
             <p>{capability.description}</p>
           </div>
           <div class="engagement-list">
@@ -223,6 +234,22 @@ const disciplineDetails = {
     color: var(--rm-graphite);
   }
 
+  .start-here {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+  }
+
+  .start-here a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 32px;
+    color: var(--rm-accent);
+  }
+
   .availability {
     flex: 1 1 200px;
   }
@@ -245,6 +272,12 @@ const disciplineDetails = {
     gap: 5px;
     min-height: 32px;
     color: var(--rm-accent);
+  }
+
+  .field-copy h3 a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
 
   .section-lede {

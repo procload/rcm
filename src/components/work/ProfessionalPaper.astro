@@ -3,6 +3,7 @@ import AbstractionLayers from './AbstractionLayers.astro';
 import DesignEngineeringMatrix from './DesignEngineeringMatrix.astro';
 import ProblemDecomposition from './ProblemDecomposition.astro';
 import SystemsRelationships from './SystemsRelationships.astro';
+import { serviceUrl } from '../../data/service-offers';
 import { site } from '../../data/site';
 
 const investigations = [
@@ -86,7 +87,7 @@ const references = [
     relation: 'AI-native interface conventions.',
   },
   {
-    href: '/collaborate/#f03',
+    href: serviceUrl('f03'),
     title: 'Field 03 · AI engineering & architecture',
     relation: 'The collaboration brief.',
   },

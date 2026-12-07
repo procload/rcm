@@ -3,6 +3,7 @@ import FigurePlate from '../components/editorial/FigurePlate.astro';
 import FeaturedWork from '../components/work/FeaturedWork.astro';
 import WorkRows from '../components/work/WorkRows.astro';
 import { capabilities } from '../data/capabilities';
+import { serviceUrl } from '../data/service-offers';
 import { site } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -208,7 +209,7 @@ const homeMetadata = {
       <ol class="fields" role="list">
         {capabilities.map(({ id, number, title }) => (
           <li>
-            <a href={`/collaborate/#${id}`}>
+            <a href={serviceUrl(id)}>
               <span aria-hidden="true">{number}</span>
               {title}
             </a>
