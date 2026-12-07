@@ -1,0 +1,82 @@
+---
+interface Props {
+  sections: {
+    name: string;
+    text: string;
+    note: string;
+    href?: string;
+  }[];
+}
+
+const { sections } = Astro.props;
+---
+
+<div class="project-sections">
+  {sections.map(({ name, text, note, href }) => (
+    <section class="rail-row" id={name.toLowerCase().replaceAll(' ', '-')}>
+      <h2 class="rail-label">{name}</h2>
+      <div class="rail-main copy-with-aside">
+        <p>{text}</p>
+        <aside class="margin-note">
+          {href ? <a href={href}>{note}</a> : note}
+        </aside>
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  .project-sections {
+    margin-block-start: 38px;
+  }
+
+  .project-sections section {
+    padding-block: 40px;
+    border-block-end: 0;
+    border-block-start: var(--rm-divider);
+  }
+
+  .copy-with-aside {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 44px;
+  }
+
+  .copy-with-aside p {
+    flex: 3 1 390px;
+    max-inline-size: 62ch;
+    margin: 0;
+    color: var(--rm-graphite);
+  }
+
+  .copy-with-aside aside {
+    align-self: flex-start;
+  }
+
+  .copy-with-aside a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--rm-touch);
+    color: var(--rm-accent);
+  }
+
+  @media (max-width: 760px) {
+    .project-sections {
+      margin-block-start: 27px;
+    }
+
+    .project-sections section {
+      padding-block: 26px;
+      row-gap: 10px;
+    }
+
+    .copy-with-aside {
+      flex-direction: column;
+    }
+
+    .copy-with-aside p,
+    .copy-with-aside aside {
+      flex-basis: auto;
+    }
+  }
+</style>
