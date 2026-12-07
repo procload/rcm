@@ -1,0 +1,193 @@
+---
+import FigurePlate from '../editorial/FigurePlate.astro';
+import ProjectSections from './ProjectSections.astro';
+import WorkEvidence from './WorkEvidence.astro';
+import { site } from '../../data/site';
+import { fabricEvidence, fluentEvidence } from '../../data/work-evidence';
+
+const docs = `${site.links.fabricUx}?path=/docs/for-developers-`;
+
+const sections = [
+  {
+    name: 'Problem',
+    text: 'Fabric’s product teams don’t share a framework. Some build in Angular and some in React. A component library written for one would have left the other out, and writing everything twice would have meant two sets of bugs and two dialogs that slowly stopped matching.',
+    note: 'Audience · Product teams building Fabric in Angular and React.',
+  },
+  {
+    name: 'Architecture',
+    text: 'We built each component once, as a web component. It is a custom element with its own Shadow DOM, styled with Fluent 2 design tokens. The keyboard handling, focus, and accessibility live in that one element, so a fix lands for every team at once. Product styles can’t leak in. Teams adjust a component through its slots, its CSS parts, and the tokens.',
+    href: `${docs}framework-guides-web-components--docs`,
+    note: 'Read the web components guide ↗',
+  },
+  {
+    name: 'React',
+    text: 'A React developer shouldn’t have to think about custom elements. The React package wraps each one in a component that takes typed props, turns custom events into callbacks like onToggle, and forwards a ref with methods such as show() and hide(). The wrapper keeps no state of its own, so it can’t drift from the element underneath.',
+    href: `${docs}framework-guides-react--docs`,
+    note: 'Read the React guide ↗',
+  },
+  {
+    name: 'Angular',
+    text: 'The Angular package is a set of standalone directives, imported one at a time, with no NgModule. Forms were the hard part. A custom element doesn’t know about Angular forms, so the form controls implement ControlValueAccessor. A Fabric text input or dropdown then works with formControlName and ngModel the way a native input does.',
+    href: `${docs}framework-guides-angular--docs`,
+    note: 'Read the Angular guide ↗',
+  },
+  {
+    name: 'Performance',
+    text: 'Fabric is a large app, and a component shouldn’t cost anything until a page uses it. Each one ships as its own definition. The React wrapper registers its element on first render, and the Angular directive registers when it is created. A bundler can drop whatever a product never imports, and something heavy like a dialog can load when someone opens it.',
+    href: `${docs}best-practices--docs`,
+    note: 'Read the best practices ↗',
+  },
+  {
+    name: 'Contribution',
+    text: 'I managed the team and stayed in the code. I reviewed pull requests, built components, and worked with designers and researchers on usability and accessibility. We built Fabric UX in partnership with the Fluent team, and some of my own work went upstream to Fluent UI Web Components. Two of those pieces are shown below.',
+    href: site.links.fabricUx,
+    note: 'Open the Fabric UX Storybook ↗',
+  },
+];
+
+const wrappers = [
+  ['React', 'Wrapper component', 'Props, callbacks, refs'],
+  ['Angular', 'Standalone directive', 'Attributes, events, forms'],
+  ['Plain HTML', 'No wrapper', 'Attributes and DOM events'],
+];
+---
+
+<ProjectSections sections={sections} />
+
+<div class="layers-figure">
+  <FigurePlate
+    title="One component, three ways in"
+    qualifier="Conceptual"
+    caption="React and Angular each get a thin wrapper around the same custom element. A plain HTML page uses the element directly. The element holds the template, styles, behavior, and accessibility, and takes its look from Fluent 2 design tokens."
+  >
+    <div class="layers">
+      <ul class="wrappers" role="list">
+        {wrappers.map(([framework, kind, surface]) => (
+          <li>
+            <span class="layer-label">{framework}</span>
+            <strong>{kind}</strong>
+            <span>{surface}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="element">
+        <span class="layer-label">Web component</span>
+        <strong>&lt;fabric-dialog&gt;</strong>
+        <span>Template, styles, behavior, accessibility</span>
+      </p>
+      <p class="tokens">
+        <span class="layer-label">Theme</span>
+        <strong>Fluent 2 design tokens</strong>
+      </p>
+    </div>
+  </FigurePlate>
+</div>
+
+<WorkEvidence
+  id="fabric-components"
+  title="Two Fabric UX components"
+  figures={fabricEvidence}
+/>
+<WorkEvidence
+  id="fluent-components"
+  title="Upstream in Fluent UI Web Components"
+  figures={fluentEvidence}
+/>
+
+<style>
+  .layers-figure {
+    margin-block: 0 56px;
+  }
+
+  .layers {
+    display: grid;
+    gap: 25px;
+    padding: 26px 24px 22px;
+    font: var(--rm-meta);
+  }
+
+  .wrappers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .wrappers li,
+  .layers p {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    align-content: center;
+    min-block-size: 64px;
+    padding: 10px;
+    margin: 0;
+    border: var(--rm-line);
+    text-align: center;
+  }
+
+  .layers strong {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .layer-label {
+    color: var(--rm-gray);
+    letter-spacing: var(--rm-tracking-label);
+    text-transform: uppercase;
+  }
+
+  .wrappers li:last-child {
+    border-style: dashed;
+  }
+
+  .layers .element {
+    border: var(--rm-emphasis);
+    color: var(--rm-accent);
+  }
+
+  .element .layer-label {
+    color: inherit;
+  }
+
+  .tokens {
+    background: var(--rm-ink);
+    color: var(--rm-inverse);
+  }
+
+  .tokens .layer-label {
+    color: inherit;
+  }
+
+  .wrappers li::after,
+  .element::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1px;
+    height: 25px;
+    background: var(--rm-connector);
+  }
+
+  @media (max-width: 760px) {
+    .layers-figure {
+      margin-block-end: 34px;
+    }
+
+    .layers {
+      padding: 16px;
+    }
+
+    .wrappers {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .wrappers li::after {
+      content: none;
+    }
+  }
+</style>

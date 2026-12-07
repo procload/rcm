@@ -4,10 +4,13 @@ import { render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DisciplineMarks from '../../components/work/DisciplineMarks.astro';
+import FabricProject from '../../components/work/FabricProject.astro';
 import LearnProject from '../../components/work/LearnProject.astro';
 import ProfessionalPaper from '../../components/work/ProfessionalPaper.astro';
+import WorkEvidence from '../../components/work/WorkEvidence.astro';
 import FigurePlate from '../../components/editorial/FigurePlate.astro';
 import { getProjects, projectUrl, specimens } from '../../data/work';
+import { waylonEvidence } from '../../data/work-evidence';
 import { site } from '../../data/site';
 
 export const getStaticPaths = (async () => {
@@ -27,6 +30,7 @@ const { Content } = await render(project);
 const { data } = project;
 const isPaper = data.template === 'professional-paper';
 const isEnterprise = project.id === 'enterprise-ai-platform';
+const isFabric = project.id === 'microsoft-fabric-design-systems';
 const isLearn = project.id === 'spellbooks-learn';
 const specimen = specimens[project.id];
 const share = specimen
@@ -141,6 +145,7 @@ const schema = {
 
     {isEnterprise && <ProfessionalPaper />}
     {isLearn && <LearnProject />}
+    {isFabric && <FabricProject />}
     {!isLearn && specimen && (
       <div class="brief-art">
         <FigurePlate title={specimen.label} caption={specimen.alt}>
@@ -152,6 +157,13 @@ const schema = {
           />
         </FigurePlate>
       </div>
+    )}
+    {project.id === 'waylon' && (
+      <WorkEvidence
+        id="quest-screens"
+        title="Preparing and playing a quest"
+        figures={waylonEvidence}
+      />
     )}
     {reference && (
       <p class="public-reference">
