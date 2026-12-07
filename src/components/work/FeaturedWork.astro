@@ -64,10 +64,10 @@ const isEnterprise = project?.id === 'enterprise-ai-platform';
               For reading, a parent describes the activity and AI drafts it.
             </p>
             <ol class="feature-notes">
-              <li>A plain-language prompt begins the activity.</li>
+              <li>The activity starts with a prompt in plain language.</li>
               <li>
-                Level, length, and reading goal can be fine-tuned before
-                generation.
+                A parent can adjust the level, length, and reading goal before
+                generating it.
               </li>
             </ol>
           </>
@@ -75,7 +75,7 @@ const isEnterprise = project?.id === 'enterprise-ai-platform';
           <>
             <p class="preface">
               {isEnterprise
-                ? 'The infrastructure, interfaces, and engineering practices that make artificial intelligence usable at enterprise scale.'
+                ? 'What it takes to make AI usable across a large company, from the infrastructure up to the interfaces developers work with.'
                 : project.data.summary}
             </p>
             <DisciplineMarks disciplines={project.data.disciplines} />

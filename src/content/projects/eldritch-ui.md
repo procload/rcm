@@ -9,4 +9,4 @@ disciplines: [D, A]
 template: brief
 ---
 
-Eldritch UI is the design system for Spellbooks. It collects interface foundations, components, and usage guidance that can be shared by designers, engineers, and coding agents.
+Eldritch UI is the design system for Spellbooks. It holds the foundations, the components, and the guidance for using them, written so a coding agent can follow it as easily as a person can.

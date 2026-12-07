@@ -50,16 +50,16 @@ const findings = [
     'Developers judge it by how easily they can get started, work within constraints, and recover from problems.',
   ],
   [
-    'Abstraction requires thoughtful boundaries.',
-    'Every layer that simplifies a task decides which underlying details remain visible to the person using it.',
+    'Every abstraction hides something.',
+    'Each layer that makes a task simpler also decides which details the person using it still gets to see.',
   ],
   [
     'Governance and usability belong in the same design.',
     'Clear defaults and useful error messages help developers act on policy while they work.',
   ],
   [
-    'Coherence matters more as systems grow.',
-    'Consistent interfaces and language help people move between parts of a system as its capabilities expand.',
+    'Consistency matters more as the system grows.',
+    'When the interfaces and the vocabulary match, people can move from one part of the system to another without relearning it.',
   ],
 ];
 
@@ -98,9 +98,10 @@ const references = [
   <div class="rail-main prose-with-note">
     <div>
       <p>
-        As organizations adopt artificial intelligence across more products and
-        workflows, they face recurring challenges in model access, reliability,
-        developer experience, governance, and operations.
+        Once a company uses AI in more than a few products, the same problems
+        keep coming up: who gets access to which models, what happens when one
+        fails, how developers get started, how the rules are enforced, and who
+        keeps it all running.
         <sup>
           <a href="#ref-1" aria-label="Reference 1">
             [1]
@@ -108,14 +109,14 @@ const references = [
         </sup>
       </p>
       <p>
-        Connecting an application to a model is an early step. A platform also
-        has to give teams a place to build, understand failures, and make
-        responsible choices as usage grows.
+        Connecting an application to a model is the easy part. A platform also
+        has to give teams somewhere to build, a way to understand failures, and
+        enough guidance to make good choices as usage grows.
       </p>
     </div>
     <aside class="margin-note">
-      These challenges are common to large organizations. The figures use
-      general concepts.
+      Most large organizations run into these problems. The figures are general
+      and don’t describe any one company.
     </aside>
   </div>
 </section>
@@ -143,9 +144,9 @@ const references = [
   <div class="rail-main">
     <div class="prose">
       <p>
-        I approach this class of work as an interface problem. Developers need
-        to know which capabilities are available, what a request does, and how
-        to respond when it fails.
+        I treat this kind of work as an interface problem. Developers need to
+        know which capabilities are available, what a request does, and how to
+        respond when it fails.
       </p>
       <p>
         That means designing defaults, errors, naming, and documentation
@@ -173,7 +174,7 @@ const references = [
         </p>
       </div>
     </div>
-    <h3 class="minor-heading">Tradeoffs worth naming</h3>
+    <h3 class="minor-heading">Tradeoffs</h3>
     <dl class="tradeoffs">
       {tradeoffs.map(([term, description]) => (
         <div>
@@ -188,7 +189,7 @@ const references = [
 <section class="rail-row findings" id="s4">
   <div class="finding-label">
     <h2 class="rail-label">Findings &amp; reflections</h2>
-    <p>Lessons for the practice.</p>
+    <p>What I took from it.</p>
   </div>
   <ol class="rail-main findings-list" role="list">
     {findings.map(([title, text]) => (
