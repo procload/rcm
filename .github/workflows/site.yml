@@ -82,6 +82,7 @@ jobs:
             X-Robots-Tag: noindex, nofollow
           HEADERS
       - run: pnpm exec wrangler deploy --env preview --name "$WORKER_NAME"
+      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:migration
 
   production:
@@ -104,4 +105,5 @@ jobs:
           node-version-file: .node-version
       - run: pnpm install --frozen-lockfile
       - run: pnpm run deploy
+      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:migration
