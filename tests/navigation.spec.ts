@@ -164,10 +164,10 @@ test('each collaboration field has a dedicated offer and working evidence links'
     await page.getByRole('link', { name: 'See a typical engagement' }).click();
     await expect(page).toHaveURL(/#engagement$/);
     await expect(
-      page.getByRole('heading', { name: 'What you get' }),
+      page.getByRole('heading', { name: 'You leave with' }),
     ).toBeVisible();
     await expect(
-      page.getByRole('link', { name: 'Email me about this engagement' }),
+      page.getByRole('link', { name: /^Write to / }),
     ).toHaveAttribute('href', /^mailto:[^?]+\?subject=.+/);
     const examples = await page
       .getByRole('region', { name: 'From my work' })
@@ -176,11 +176,13 @@ test('each collaboration field has a dedicated offer and working evidence links'
         links.map((link) => link.getAttribute('href') ?? ''),
       );
     expect(examples).toHaveLength(2);
-    for (const example of examples) {
+    const local = examples.filter((example) => example.startsWith('/'));
+    expect(local.length).toBeGreaterThan(0);
+    for (const example of local) {
       expect(example).toMatch(/^\/work\//);
       expect((await request.get(example)).ok()).toBe(true);
     }
-    await page.getByRole('link', { name: 'All collaborations' }).click();
+    await page.getByRole('link', { name: 'All fields' }).click();
     await expect(page).toHaveURL(/\/collaborate\/#fields$/);
   }
 });

@@ -16,13 +16,19 @@ type Props = ReturnType<typeof getStaticPaths>[number]['props'];
 
 const { capability, offer } = Astro.props;
 const projects = await getProjects();
-const examples = offer.evidence.map(({ project, connection }) => {
-  const item = projects.find(({ id }) => id === project);
-  if (!item) throw new Error(`Missing work example: ${project}`);
-  return { title: item.data.title, href: projectUrl(item), connection };
+const examples = offer.evidence.map((evidence) => {
+  if ('href' in evidence) return { ...evidence, external: true };
+  const item = projects.find(({ id }) => id === evidence.project);
+  if (!item) throw new Error(`Missing work example: ${evidence.project}`);
+  return {
+    title: item.data.title,
+    href: projectUrl(item),
+    connection: evidence.connection,
+    external: false,
+  };
 });
 const related = capabilities.filter(({ id }) => id !== capability.id);
-const contact = `mailto:${site.email}?subject=${encodeURIComponent(offer.engagement)}`;
+const contact = `mailto:${site.email}?subject=${encodeURIComponent(capability.title)}`;
 ---
 
 <BaseLayout
@@ -32,7 +38,7 @@ const contact = `mailto:${site.email}?subject=${encodeURIComponent(offer.engagem
 >
   <section class="rail-row service-head" aria-labelledby="service-title">
     <nav class="rail-label" aria-label="Collaboration">
-      <a href="/collaborate/#fields">← All collaborations</a>
+      <a href="/collaborate/#fields">← All fields</a>
     </nav>
     <div class="rail-main">
       <p class="service-label">Field {capability.number}</p>
@@ -71,7 +77,7 @@ const contact = `mailto:${site.email}?subject=${encodeURIComponent(offer.engagem
     <div class="rail-main">
       <h3>{offer.engagement}</h3>
       <p>{offer.scope}</p>
-      <h4>What you get</h4>
+      <h4>You leave with</h4>
       <ul>
         {offer.deliverables.map((item) => (
           <li>{item}</li>
@@ -80,8 +86,9 @@ const contact = `mailto:${site.email}?subject=${encodeURIComponent(offer.engagem
     </div>
     <aside class="margin-note scope-note">
       <p>
-        One defined outcome and a handoff. We agree on scope and a project fee
-        before work starts.
+        Small on purpose. These fit around my main job, so each one has an
+        agreed outcome and a defined end. We set the fee after a first
+        conversation.
       </p>
     </aside>
   </section>
@@ -92,11 +99,11 @@ const contact = `mailto:${site.email}?subject=${encodeURIComponent(offer.engagem
     </h2>
     <div class="rail-main">
       <ul class="notes" role="list">
-        {examples.map(({ title, href, connection }) => (
+        {examples.map(({ title, href, connection, external }) => (
           <li>
             <h3>
               <a href={href}>
-                {title} <span aria-hidden="true">→</span>
+                {title} <span aria-hidden="true">{external ? '↗' : '→'}</span>
               </a>
             </h3>
             <p>{connection}</p>
@@ -108,16 +115,17 @@ const contact = `mailto:${site.email}?subject=${encodeURIComponent(offer.engagem
 
   <section class="rail-row service-section" aria-labelledby="contact-title">
     <h2 class="rail-label" id="contact-title">
-      Correspondence
+      Contact
     </h2>
     <div class="rail-main">
-      <h3>What are you working on?</h3>
+      <h3>Does this sound like your problem?</h3>
       <p>
-        Tell me what you’re working on, where it stands, and what you’d like to
-        leave with. A few sentences are plenty.
+        Send me a few sentences on what you’re working on, where it stands, and
+        what you’d like to leave with. I’ll tell you if I’m not the right
+        person.
       </p>
       <a class="action" href={contact}>
-        Email me about this engagement <span aria-hidden="true">→</span>
+        Write to {site.email} <span aria-hidden="true">→</span>
       </a>
     </div>
   </section>

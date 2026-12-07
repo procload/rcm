@@ -1,10 +1,10 @@
 import { capabilities } from './capabilities';
+import { site } from './site';
 
 type CapabilityId = (typeof capabilities)[number]['id'];
-type Evidence = {
-  project: string;
-  connection: string;
-};
+type Evidence =
+  | { project: string; connection: string }
+  | { title: string; href: string; connection: string };
 
 interface Offer {
   slug: string;
@@ -20,31 +20,31 @@ interface Offer {
 export const serviceOffers = {
   f01: {
     slug: 'ai-native-design-systems',
-    headline: 'Make your design system usable by coding agents.',
+    headline: 'A design system a coding agent can follow.',
     intro:
-      'When an agent builds a screen, does it use your components or make up its own? I help teams make the right path easier to find, for people and for the tools they work with.',
+      'Ask an agent for a new screen and it will often invent a button you already have. I look at why, and at what your system would need to say for the agent to reach for the real one.',
     fit: [
-      'Your team already has a component library, but generated screens keep inventing buttons, colors, or interaction patterns.',
-      'You want to see what better documentation and examples can fix before rebuilding the system.',
+      'You have a component library, and generated screens still show up with their own buttons, colors, and spacing.',
+      'You’d like to know how far better documentation and examples will get you before anyone proposes a rebuild.',
     ],
     engagement: 'Agent-readiness assessment',
     scope:
-      'We pick one recurring product flow and a handful of components it uses. I look at how an agent finds those components, handles their states, and follows the patterns already in your code.',
+      'We pick one flow your product builds over and over, and the handful of components it uses. I ask an agent to build it the way your team would. Then I look at what it found, what it got wrong about states, and where it ignored patterns already in your code.',
     deliverables: [
-      'A short report on component and token reuse, keyboard behavior, and what to fix first.',
-      'A worked documentation example for one component or pattern.',
-      'A reusable task your team can run again after making changes.',
+      'A short report on what got reused, what got reinvented, how the result works from a keyboard, and what to fix first.',
+      'One component or pattern documented as a worked example for the rest.',
+      'The task itself, so your team can run it again after making changes.',
     ],
     evidence: [
       {
         project: 'eldritch-ui',
         connection:
-          'An independent design system made for people and coding agents, with explicit component states and a shared vocabulary.',
+          'The Spellbooks design system. Its foundations, components, and guidance are written so a coding agent can follow them as easily as a person can.',
       },
       {
         project: 'microsoft-fabric-design-systems',
         connection:
-          'The component-system work that shaped how I think about reuse across products and teams.',
+          'I led the team that built the Fabric UX component system. Most of my opinions about reuse come from there.',
       },
     ],
   },
@@ -52,89 +52,90 @@ export const serviceOffers = {
     slug: 'ai-research-evaluations',
     headline: 'Write down what good looks like.',
     intro:
-      'A demo tells you what a model can do once. An evaluation helps you see whether it can do the job repeatedly, where it falls short, and which failures are worth fixing.',
+      'A demo shows what a model did once. An evaluation shows whether it does the job most of the time, where it falls short, and which failures are worth fixing.',
     fit: [
-      'You’re comparing coding agents, prompts, or models against real work.',
-      'You need to judge qualities that aren’t captured by a passing test alone, such as whether an interface is clear and operable.',
+      'You’re comparing models, prompts, or coding agents on work your team actually does.',
+      'Some of what you care about won’t show up in a passing test, like whether an interface is clear and usable.',
     ],
     engagement: 'Small evaluation pilot',
     scope:
-      'We choose one task family and agree on the decision the evaluation needs to support. I work from representative examples you’re authorized to share or from synthetic examples.',
+      'We choose one kind of task and name the decision the evaluation has to inform. I work from examples you’re cleared to share, or from synthetic ones.',
     deliverables: [
-      'A small set of representative tasks with clear scoring criteria.',
-      'A worked scoring pass that shows disagreements and failure patterns.',
-      'A recommendation on what to test, automate, or keep under human review next.',
+      'A small set of representative tasks, each with scoring criteria someone else could apply.',
+      'One scored pass, showing where the failures cluster and where reviewers disagree.',
+      'A recommendation on what to automate, what to keep in front of a person, and what to test next.',
     ],
     evidence: [
       {
         project: 'enterprise-ai-platform',
         connection:
-          'A conceptual paper on why evaluation and observability belong in a shared AI platform.',
+          'A conceptual paper on enterprise AI platforms. One of its threads is seeing what models do in use and where their behavior changes.',
       },
       {
         project: 'spellbooks-learn',
         connection:
-          'A product example where the quality of generated material depends on reading level, learning goals, and what a child is asked to do.',
+          'It turns a parent’s description into a short reading passage with questions. Whether the passage suits that child is the kind of quality a passing test won’t tell you.',
       },
     ],
   },
   f03: {
     slug: 'ai-engineering-architecture',
-    headline: 'Get a second opinion on your AI architecture.',
+    headline: 'A second opinion on your AI architecture.',
     intro:
-      'I help teams work through one important technical decision before they commit to a build, or see what needs to change in an AI system they already run.',
+      'I help a team think through one technical decision before it commits to a build. Or I look at a system that’s already running and say what I’d change.',
     fit: [
-      'A feature works in a prototype and you’re deciding what it takes to support it in production.',
-      'You need to choose between models, a simple workflow, or an agent, and understand what each choice costs you.',
+      'A feature works as a prototype, and you’re working out what it takes to run it in production.',
+      'You’re choosing between a single model call, a fixed workflow, and an agent, and want to know what each one costs you.',
     ],
     engagement: 'Architecture review',
     scope:
-      'We start with one system or pending decision. I review the design and walk through a representative request with your team, including what happens when a provider is slow, a model gives a bad answer, or a request shouldn’t go through.',
+      'We start with one system or one pending decision. I read the design, then walk a representative request through it with your team. We cover the bad days too: a slow provider, a wrong answer, a request that should have been refused.',
     deliverables: [
       'An annotated system diagram and a short decision memo.',
-      'Tradeoffs and priorities for routing, reliability, cost, or visibility into failures, where relevant.',
-      'The next experiment or implementation slices I’d tackle, in order.',
+      'The tradeoffs as I see them in routing, reliability, cost, and seeing failures, wherever they apply.',
+      'The next experiments or pieces of work I’d take on, in order.',
     ],
     evidence: [
       {
         project: 'enterprise-ai-platform',
         connection:
-          'Public, conceptual work on access, routing, fallback, evaluation, and governance.',
+          'A conceptual paper on model access, reliability, and governance in a large company. I wrote it in a personal capacity, and it doesn’t describe any one company’s systems.',
       },
       {
         project: 'waylon',
         connection:
-          'An independent example of making practical choices about what runs locally and how an AI system fits into everyday use.',
+          'Local models handle language and speech on a Raspberry Pi. Ordinary code keeps track of every quest, so a model never decides whether a card was found.',
       },
     ],
   },
   f04: {
     slug: 'engineering-practice-workshops',
-    headline: 'Use coding agents in the codebase you already have.',
+    headline: 'Coding agents, in the codebase you already have.',
     intro:
-      'I work with a small engineering team on a real task from its backlog. The point isn’t to write a clever prompt. It’s to get a change you can understand, verify, and review.',
+      'I sit down with a small engineering team and a real task from its backlog. We work until there’s a change the team can understand, verify, and review.',
     fit: [
-      'Your team is generating more code but spending too much time reviewing it.',
-      'You have a repository people know well, but agents routinely miss its conventions or tests.',
+      'Your team is generating more code than it can comfortably review.',
+      'People know the repository well, and agents keep missing its conventions and skipping its tests.',
     ],
     engagement: 'Working session with your team',
     scope:
-      'We choose one bounded change in an approved sandbox or branch. Together we decide what context an agent needs, what it can do on its own, and where a human should step in.',
+      'We choose one bounded change, in a sandbox or branch you’ve approved. Together we work out what the agent needs to know, what it can do alone, and where a person should step in.',
     deliverables: [
-      'A practical walkthrough from brief to review, using a task your team recognizes.',
-      'A short set of repository instructions and verification checks the team can keep.',
+      'A walkthrough from brief to review, on a task your team recognizes.',
+      'A short set of repository instructions and checks for the team to keep.',
       'A written recap of what worked, what slowed us down, and what to try next.',
     ],
     evidence: [
       {
         project: 'eldritch-ui',
         connection:
-          'An example of giving coding agents concrete rules and examples rather than asking them to infer the design.',
+          'A design system with guidance written for coding agents as well as people. Writing instructions for a repository is much the same job.',
       },
       {
-        project: 'cinder',
+        title: 'The Grimoire',
+        href: site.links.grimoire,
         connection:
-          'Two browser games and a shared engine, an example of separating reusable behavior from project-specific work.',
+          'The Spellbooks journal, where I keep notes on agentic coding and keeping skills sharp.',
       },
     ],
   },
@@ -142,29 +143,29 @@ export const serviceOffers = {
     slug: 'product-exploration-prototyping',
     headline: 'Build just enough to find out.',
     intro:
-      'Some questions are easier to answer with a working thing than with another meeting. I design and build small prototypes around the part of an idea you most need to understand.',
+      'A rough working version answers questions that a document can’t. I design and build small prototypes around the part of an idea you most need to understand.',
     fit: [
-      'You have a new interaction in mind and need to see whether it actually feels useful.',
-      'You want to test the riskiest technical assumption before funding a full build.',
+      'You have an interaction in mind and can’t tell from mockups whether it’s any good.',
+      'You want to test the riskiest technical assumption before paying for a full build.',
     ],
     engagement: 'One-flow prototype',
     scope:
-      'We agree on one question, one audience, and one path through the experience. I build only what’s needed to put that path in someone’s hands.',
+      'We agree on one question, one audience, and one path through the experience. I build what it takes to put that path in someone’s hands, and nothing else.',
     deliverables: [
       'A working prototype of the agreed flow, with source and a brief handoff.',
-      'Notes on what’s real, what’s simulated, and what still needs testing.',
-      'A recommendation on whether to stop, try a different approach, or build further.',
+      'Notes on what’s real, what’s faked, and what still needs testing.',
+      'My recommendation on whether to stop, change direction, or keep building.',
     ],
     evidence: [
       {
         project: 'spellbooks-learn',
         connection:
-          'A reading and math product that started from a concrete problem: making practice feel worth doing.',
+          'A reading and math app for families, built around what a child already loves. I designed and built it myself.',
       },
       {
         project: 'waylon',
         connection:
-          'A prototype that explores what changes when an AI interface lives in a room instead of a browser tab.',
+          'A household wizard on a small screen in our kitchen, with a handheld the kids carry on quests. I did the design, the code, and the hardware.',
       },
     ],
   },
