@@ -2,6 +2,8 @@ name: Personal site
 
 on:
   pull_request:
+  push:
+    branches: [master]
   workflow_dispatch:
     inputs:
       release:
@@ -86,7 +88,10 @@ jobs:
       - run: pnpm test:migration
 
   production:
-    if: github.event_name == 'workflow_dispatch' && inputs.release && github.ref_name == github.event.repository.default_branch
+    if: >-
+      github.ref_name == github.event.repository.default_branch &&
+      (github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.release))
     needs: [check, visual]
     runs-on: ubuntu-24.04
     concurrency: production

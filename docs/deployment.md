@@ -26,7 +26,7 @@ The November 26, 2026 audit verified the following live configuration. Recheck i
 5. Attach `ryanmerrill.net` as a custom domain for the Worker, replacing the staged Netlify web record as required. Set up the proxied `www` hostname and an HTTPS 301 redirect to the apex that retains its path and query. Keep the Netlify project, DNS zone, and deployment available during verification. Confirm certificate readiness.
 6. Verify HTTPS, canonical URLs, sitemap, feeds, security headers, primary navigation, and the custom 404. Repeat the migration suite with `SITE_TEST_URL=https://ryanmerrill.net pnpm test:migration`. Verify that `https://www.ryanmerrill.net/2012/06/22/%20burn-out?ref=cutover` redirects directly to the same path and query at the HTTPS apex. Verify that mail and verification records still match the export. Record the reviewed commit and deployed Worker version.
 
-For subsequent approved releases, dispatch the `Personal site` workflow on `master` with the release input enabled. It runs the checks, deploys through Wrangler, and validates the live migration manifest.
+Every merge to `master` releases automatically. The `Personal site` workflow runs the checks, deploys through Wrangler, and validates the live migration manifest. A release that fails its checks does not deploy. To redeploy `master` without a new merge, dispatch the workflow on `master` with the release input enabled.
 
 ## Rollback
 
