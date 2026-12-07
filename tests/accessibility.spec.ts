@@ -1,10 +1,17 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { capabilities } from '../src/data/capabilities';
+import { serviceUrl } from '../src/data/service-offers';
 import { visualRoutes } from './routes';
 
 const widths = [320, 375, 390, 768, 1024, 1280, 1440];
 
-for (const [name, path] of visualRoutes) {
+const accessibilityRoutes = [
+  ...visualRoutes,
+  ...capabilities.map(({ title, id }) => [title, serviceUrl(id)] as const),
+];
+
+for (const [name, path] of accessibilityRoutes) {
   test(`${name} meets automated WCAG checks and reflows`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('h1')).toHaveCount(1);

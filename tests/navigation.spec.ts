@@ -134,3 +134,53 @@ test('unknown URLs return the custom 404 and draft routes are excluded', async (
     expect(await sitemap.text()).not.toContain(path);
   }
 });
+
+test('each collaboration field has a dedicated offer and working evidence links', async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/collaborate/');
+  const offers = await page
+    .locator('#fields article h3 a')
+    .evaluateAll((links) =>
+      links.map((link) => ({
+        href: link.getAttribute('href') ?? '',
+        title: link.textContent?.trim() ?? '',
+      })),
+    );
+  expect(offers).toHaveLength(5);
+  expect(new Set(offers.map(({ href }) => href)).size).toBe(5);
+
+  for (const { href, title } of offers) {
+    await page
+      .locator('#fields article h3')
+      .getByRole('link', { name: title, exact: true })
+      .click();
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    await expect(
+      page.getByRole('heading', { name: title, level: 1 }),
+    ).toBeVisible();
+    await page.getByRole('link', { name: 'See a typical engagement' }).click();
+    await expect(page).toHaveURL(/#engagement$/);
+    await expect(
+      page.getByRole('heading', { name: 'What you get' }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: 'Email me about this engagement' }),
+    ).toHaveAttribute('href', /^mailto:[^?]+\?subject=.+/);
+    const examples = await page
+      .getByRole('region', { name: 'From my work' })
+      .getByRole('link')
+      .evaluateAll((links) =>
+        links.map((link) => link.getAttribute('href') ?? ''),
+      );
+    expect(examples).toHaveLength(2);
+    for (const example of examples) {
+      expect(example).toMatch(/^\/work\//);
+      expect((await request.get(example)).ok()).toBe(true);
+    }
+    await page.getByRole('link', { name: 'All collaborations' }).click();
+    await expect(page).toHaveURL(/\/collaborate\/#fields$/);
+  }
+});
