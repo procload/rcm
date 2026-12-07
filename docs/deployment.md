@@ -30,7 +30,7 @@ Every merge to `master` releases automatically. The `Personal site` workflow run
 
 ## Rollback
 
-- If a later Worker release fails, run `pnpm exec wrangler rollback VERSION_ID --name ryanmerrill` with the recorded last good version. If that version is no longer retained, revert the failed release on `master` and dispatch the workflow on the reviewed revert commit.
+- If a later Worker release fails, run `pnpm exec wrangler rollback VERSION_ID --name ryanmerrill` with the recorded last good version. If that version is no longer retained, merge a revert of the failed release into `master`, which deploys it automatically.
 - If the first Worker cutover fails after the Cloudflare zone is active, remove the Worker custom domain, disable the Cloudflare `www` redirect, and restore the staged DNS-only Netlify web records for the apex and `www`. Confirm that Netlify is still serving the saved deployment and the HTTPS redirect. Keep the imported mail and verification records intact.
 - If the delegation change itself fails, restore the original four nameservers at Namecheap using the saved delegation and leave the previous zone in place. Recheck DNS and the site from more than one resolver as delegation propagates.
 
