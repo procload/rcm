@@ -1,7 +1,9 @@
 ---
 import FigurePlate from '../editorial/FigurePlate.astro';
 import LearnPlate from './LearnPlate.astro';
+import WorkEvidence from './WorkEvidence.astro';
 import { site } from '../../data/site';
+import { learnEvidence } from '../../data/work-evidence';
 
 const sections = [
   {
@@ -51,6 +53,12 @@ const steps = [
     </section>
   ))}
 </div>
+
+<WorkEvidence
+  id="reading-quest-captures"
+  title="From parent review to reading practice"
+  figures={learnEvidence}
+/>
 
 <div class="process-figure">
   <FigurePlate

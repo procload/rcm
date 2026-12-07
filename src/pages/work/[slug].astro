@@ -6,8 +6,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import DisciplineMarks from '../../components/work/DisciplineMarks.astro';
 import LearnProject from '../../components/work/LearnProject.astro';
 import ProfessionalPaper from '../../components/work/ProfessionalPaper.astro';
+import WorkEvidence from '../../components/work/WorkEvidence.astro';
 import FigurePlate from '../../components/editorial/FigurePlate.astro';
 import { getProjects, projectUrl, specimens } from '../../data/work';
+import {
+  fabricEvidence,
+  fluentEvidence,
+  waylonEvidence,
+} from '../../data/work-evidence';
 import { site } from '../../data/site';
 
 export const getStaticPaths = (async () => {
@@ -141,6 +147,20 @@ const schema = {
 
     {isEnterprise && <ProfessionalPaper />}
     {isLearn && <LearnProject />}
+    {project.id === 'microsoft-fabric-design-systems' && (
+      <>
+        <WorkEvidence
+          id="fabric-components"
+          title="Fabric UX components"
+          figures={fabricEvidence}
+        />
+        <WorkEvidence
+          id="fluent-components"
+          title="Fluent UI Web Components"
+          figures={fluentEvidence}
+        />
+      </>
+    )}
     {!isLearn && specimen && (
       <div class="brief-art">
         <FigurePlate title={specimen.label} caption={specimen.alt}>
@@ -152,6 +172,13 @@ const schema = {
           />
         </FigurePlate>
       </div>
+    )}
+    {project.id === 'waylon' && (
+      <WorkEvidence
+        id="quest-screens"
+        title="Preparing and playing a quest"
+        figures={waylonEvidence}
+      />
     )}
     {reference && (
       <p class="public-reference">
