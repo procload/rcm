@@ -14,6 +14,7 @@ export const site = {
     grimoire: 'https://blog.spellbooks.ai/',
     learn: 'https://spellbooks.ai/',
     fluent: 'https://fluent2.microsoft.design/',
+    fabricUx: 'https://fabricux-c6c9fchnggh3d5dn.b02.azurefd.net/',
     waylon: 'https://waylon.spellbooks.ai/',
   },
 } as const;

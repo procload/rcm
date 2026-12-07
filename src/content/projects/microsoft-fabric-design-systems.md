@@ -11,4 +11,4 @@ template: brief
 
 Microsoft Fabric brings many data and analytics tools into one product. I was an engineering manager there, leading the team that built the Fabric UX component system.
 
-We also partnered on Fluent's web components, which work in any framework. Alongside managing, I reviewed code, built components, and worked with designers and researchers on usability and accessibility.
+Fabric's teams build in both Angular and React. We built each component once, as a web component, and gave each framework a thin wrapper so it feels native to the people using it.
