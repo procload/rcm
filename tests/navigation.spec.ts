@@ -74,18 +74,18 @@ test('the mobile menu opens, closes on Escape, restores focus and navigates', as
 test('Work filters and restores the unclassified archive', async ({ page }) => {
   await page.goto('/work/');
   const rows = page.locator('[data-project-classes]:visible');
-  await expect(rows).toHaveCount(6);
+  await expect(rows).toHaveCount(7);
   const ai = page.getByRole('button', { name: /Applied AI engineering/i });
   await ai.click();
   await expect(ai).toHaveAttribute('aria-pressed', 'true');
   await expect(rows).toHaveCount(4);
-  await expect(page.getByRole('status')).toContainText('Showing 4 of 6');
+  await expect(page.getByRole('status')).toContainText('Showing 4 of 7');
   await expect(page.locator('[data-project-featured]')).toBeHidden();
   await expect(
     page.getByRole('link', { name: 'Food52', exact: true }),
   ).toBeVisible();
   await page.getByRole('button', { name: /All work/ }).click();
-  await expect(rows).toHaveCount(6);
+  await expect(rows).toHaveCount(7);
   await expect(page.locator('[data-project-featured]')).toBeVisible();
 });
 
@@ -110,7 +110,7 @@ test.describe('without client JavaScript', () => {
     const menu = page.getByRole('dialog', { name: 'Site menu' });
     await page.getByRole('button', { name: 'Menu' }).click();
     await menu.getByRole('link', { name: 'Work', exact: true }).click();
-    await expect(page.locator('[data-project-classes]:visible')).toHaveCount(6);
+    await expect(page.locator('[data-project-classes]:visible')).toHaveCount(7);
     await expect(page.getByRole('button', { name: /All work/ })).toBeHidden();
     expect((await page.goto(article))?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(

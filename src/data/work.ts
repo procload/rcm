@@ -5,6 +5,7 @@ import type { ImageMetadata } from 'astro';
 import composer from '../assets/projects/spellbooks-learn-composer.webp';
 import residence from '../assets/projects/waylon-residence.png';
 import eldritch from '../assets/projects/eldritch-ui-states.jpg';
+import cinder from '../assets/projects/cinder-games.webp';
 
 export type Project = CollectionEntry<'projects'>;
 
@@ -49,6 +50,11 @@ export const specimens: Record<
     image: eldritch,
     label: 'Component specimen',
     alt: 'Eldritch UI Lookbook showing normal, pressed, and selected component states.',
+  },
+  cinder: {
+    image: cinder,
+    label: 'Keep and Dungeon on a phone',
+    alt: 'Two phone screenshots. In Cinder Keep a wizard stands in a stone arena of crates and pillars. In Cinder Dungeon two heroes fight a swarm of moths.',
   },
 };
 
