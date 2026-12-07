@@ -11,4 +11,4 @@ template: professional-paper
 featured: true
 ---
 
-An exploration of the infrastructure, interfaces, and engineering practices required to make artificial intelligence useful and governable at enterprise scale.
+A paper on what it takes to make AI useful inside a large company. I look at the infrastructure, the interfaces developers work with, and how governance fits into both.

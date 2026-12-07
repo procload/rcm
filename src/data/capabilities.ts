@@ -29,7 +29,7 @@ export const capabilities = [
       'Component library assessments',
       'Agent-consumable documentation',
       'Design tokens & interface architecture',
-      'Coherence across AI-generated experiences',
+      'Keeping AI-generated interfaces consistent',
     ],
   },
   {
@@ -89,7 +89,7 @@ export const capabilities = [
       'Product assessments',
       'Technical feasibility studies',
       'Interface explorations',
-      'Tightly scoped proofs of concept',
+      'Small proofs of concept',
     ],
   },
 ] as const satisfies readonly Capability[];

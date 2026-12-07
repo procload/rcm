@@ -9,4 +9,4 @@ disciplines: [P, D]
 template: brief
 ---
 
-Riftbook explores guided guitar practice through short exercises in listening, playing, and recall. A phrase can be introduced, heard, played back, and revisited later.
+Riftbook is my experiment in guided guitar practice. It works in short exercises: you hear a phrase, play it back, and come back to it later.
