@@ -54,7 +54,7 @@ export const specimens: Record<
   'spellbooks-games': {
     image: spellbooksGames,
     label: 'Keep, Dungeon and Hearth on a phone',
-    alt: 'Three phone screenshots. In Spellbooks Keep a wizard stands in a stone arena of crates and pillars. In Spellbooks Dungeon two heroes fight a swarm of moths. In Spellbooks Hearth a player waters a row of seedlings below a thatched cottage.',
+    alt: 'Three phone screenshots. In Spellbooks Keep a wizard stands in a stone arena of crates and pillars. In Spellbooks Dungeon two heroes fight a swarm of moths. In Spellbooks Hearth a player tends a row of seedlings below a thatched cottage.',
   },
 };
 

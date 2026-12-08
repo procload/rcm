@@ -22,7 +22,7 @@ The parts all three need live in Cinder Engine. It holds the touch controls, spr
 
 Most of the work has gone into how it feels under a thumb: a stick that appears wherever you touch, a camera that keeps the next tile in view, and a first round that's kind to someone who has never played.
 
-Two pieces are in progress now, and Hearth is first in line for both. Neither has shipped yet.
+Two pieces are still in progress, and Hearth will get both first. Neither has shipped yet.
 
 The first is a character creator. Instead of choosing one of six heroes, a player builds their own: face, body, headwear, clothing, and something to hold. A character is saved as a short recipe rather than a picture, and the engine draws it into the same sprite sheet the heroes use, so one character can walk through all three games.
 
