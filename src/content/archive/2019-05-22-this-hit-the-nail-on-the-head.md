@@ -6,7 +6,7 @@ order: 17
 subject: "development · design · zeldman"
 ---
 
-Like [Zeldman had read my mind]( [http://www.zeldman.com/2019/05/22/you-got-this/](http://www.zeldman.com/2019/05/22/you-got-this/) ): 
+Like [Zeldman had read my mind](http://www.zeldman.com/2019/05/22/you-got-this/): 
 
 > With every new discovery I made and shared, I felt a sense of mastery and control, and a tingling certainty that I was physically contributing to a better world of the near-future. A world forged in the best tech ever: simple, human-readable HTML.
 

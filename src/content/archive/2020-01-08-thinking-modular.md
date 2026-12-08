@@ -6,7 +6,7 @@ order: 8
 subject: "design system · thinking · communication · collaboration"
 ---
 
-[This is an oldie but a goodie from Alla Kholmatova](https://alistapart.com/article/language-of-modular-design/https://alistapart.com/article/language-of-modular-design/) about how to start thinking in a modular mindset when designing and building applications.
+[This is an oldie but a goodie from Alla Kholmatova](https://alistapart.com/article/language-of-modular-design/) about how to start thinking in a modular mindset when designing and building applications.
 
 > ...if an object in the interface doesn’t have a name—a name that makes sense to your team, and is known and used by people on your team—then it doesn’t exist as a concrete, actionable module to work with.
 

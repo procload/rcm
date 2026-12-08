@@ -6,9 +6,9 @@ order: 14
 subject: "product management · product · priority · prioritization"
 ---
 
-I recently started a new project at [work](https://www.8451.com) of leading a team to build a design system for all of our products. In addition to wearing the front-end designer and developer hats, I'm also tasked as the defacto Product Owner whose responsibilities include building out the roadmap among other things.
+I recently started a new project at [work](https://www.8451.com) of leading a team to build a design system for all of our products. In addition to wearing the front-end designer and developer hats, I'm also tasked as the de facto Product Owner whose responsibilities include building out the roadmap among other things.
 
-As I was looking for help on prioritizing features I stumbled across [this 14-year-old wisdom from Joel Spolsky on a prioritization](https://www.joelonsoftware.com/2005/10/12/set-your-priorities/).
+As I was looking for help on prioritizing features I stumbled across [this 14-year-old wisdom from Joel Spolsky on prioritization](https://www.joelonsoftware.com/2005/10/12/set-your-priorities/).
 
 > I took a stack of 5×8 cards, and wrote a feature on each one. Then I called the team together.
 

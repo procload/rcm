@@ -6,7 +6,7 @@ order: 38
 subject: "Writing · Publishing · Medium · Internet"
 ---
 
-Maybe it's just me, but I've been noticing a lot of buzz lately around how [print magazines and their newspaper cousins](http://www.nytimes.com/2012/08/13/business/media/wondering-how-far-magazines-must-fall.html?_r=1&pagewanted=all) are slipping further into irrelevancy. Of course none of this is news, but I've read some interesting anecdotes the past few days of people trying to think of ideas to fill the gap the print publications will invariable leave behind.
+Maybe it's just me, but I've been noticing a lot of buzz lately around how [print magazines and their newspaper cousins](http://www.nytimes.com/2012/08/13/business/media/wondering-how-far-magazines-must-fall.html?_r=1&pagewanted=all) are slipping further into irrelevancy. Of course none of this is news, but I've read some interesting anecdotes the past few days of people trying to think of ideas to fill the gap the print publications will invariably leave behind.
 
 On introducing Medium, [The Obvious Corporation's](https://medium.com/p/3cb1d19eae8) new publishing platform, [Evan Williams writes](https://medium.com/p/9e53ca408c48):
 > The Obvious Corporation decided to take on the project of building a new publishing platform from scratch, not just because it’s in our wheelhouse, but because we believe publishing—and media, more broadly—is important. It’s easy to forget this given how much pointless and destructive media is in the world. But there’s also more great stuff than ever before—and we haven’t even scratched the surface of what our smart devices and our networks that connect most of the planet might enable.
