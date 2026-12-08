@@ -986,6 +986,22 @@
     "destination": "/work/"
   },
   {
+    "path": "/work/spellbooks-games/",
+    "status": 200,
+    "title": "Spellbooks Games",
+    "contentType": "text/html"
+  },
+  {
+    "path": "/work/cinder/",
+    "status": 301,
+    "destination": "/work/spellbooks-games/"
+  },
+  {
+    "path": "/work/cinder",
+    "status": 301,
+    "destination": "/work/spellbooks-games/"
+  },
+  {
     "path": "/writing/",
     "status": 200,
     "title": "Writing archive",
