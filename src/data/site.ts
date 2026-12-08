@@ -11,7 +11,7 @@ export const site = {
     github: 'https://github.com/procload',
     linkedin: 'https://www.linkedin.com/in/rcmerrill',
     lab: 'https://spellbooks.ai/',
-    grimoire: 'https://blog.spellbooks.ai/',
+    grimoire: 'https://grimoire.spellbooks.ai/',
     learn: 'https://spellbooks.ai/',
     fluent: 'https://fluent2.microsoft.design/',
     fabricUx: 'https://fabricux-c6c9fchnggh3d5dn.b02.azurefd.net/',
