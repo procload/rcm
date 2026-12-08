@@ -16,7 +16,7 @@ Spellbooks Games is a set of three games that run in a phone's browser, with not
 
 [Spellbooks Dungeon](https://dungeon.spellbooks.ai) is a co-op dungeon crawler with the same cast. It's a rescue game: the result card counts the apprentices you brought home before it counts anything else. A friend who opens your shared result plays the same floor and sees the time to beat.
 
-[Spellbooks Hearth](https://house.spellbooks.ai) is the quiet one. It starts with a cold cottage and a wild patch of land, and you make it home a little at a time: clear the ground, plant a row, water it, come back tomorrow.
+[Spellbooks Hearth](https://hearth.spellbooks.ai) is the quiet one. It starts with a cold cottage and a wild patch of land, and you make it home a little at a time: clear the ground, plant a row, water it, come back tomorrow.
 
 The parts all three need live in Cinder Engine. It holds the touch controls, sprite drawing, character art, sound, and the connection to a multiplayer room. Each game pins a release and keeps its own rules. Keep and Dungeon run their rooms on Cloudflare Durable Objects, one per room.
 
