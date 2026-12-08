@@ -12,11 +12,9 @@ This is [a great post about keeping systems simple](https://www.gkogan.co/blog/s
 
 If we keep our design systems simple, anyone on the systems team should be able to troubleshoot and fix errors as they occur within products.
 
-> Ships contain simple systems that are easy to operate and easy to understand, which makes them easy to fix, which means they have less downtime.
-
 Less complex design systems have less moving parts.
 
-His three principles for simple systems is somethign to keep in mind when creating any kind of system, especially design systems:
+His three principles for simple systems are something to keep in mind when creating any kind of system, especially design systems:
 
 > 1. **Features don’t justify complexity**.
 > What good is a complicated flight control system if it grounds an entire fleet of aircraft, or an enterprise marketing platform like Marketo if nobody can run a marketing campaign? Choose tools that are simple to operate over those that promise the most features.

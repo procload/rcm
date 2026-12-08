@@ -6,7 +6,7 @@ order: 10
 subject: "AI · design · command line · machine learning"
 ---
 
-There’s been a lot of activity lately around where a designer’s place is in AI and machine learning and [this post from Amandas Linden is a good jumping off point](https://medium.com/@amandalinden/what-is-the-role-of-an-a-i-designer-6943711046ec) to where things are headed.
+There’s been a lot of activity lately around where a designer’s place is in AI and machine learning and [this post from Amanda Linden is a good jumping off point](https://medium.com/@amandalinden/what-is-the-role-of-an-a-i-designer-6943711046ec) to where things are headed.
 
 I also have been kicking around this idea a lot in my head. There was a slide referenced in a presentation some years ago that I can’t track down, but it basically compared a lot of the Web 2.0 startups to classic Unix commands such as: finger to Twitter/Facebook; Usenet groups to Craigslist, etc.
 

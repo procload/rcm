@@ -6,7 +6,7 @@ order: 25
 subject: "design · videos"
 ---
 
-Event though I’m not doing any iOS design these days, I still try to keep up with what’s happening at Apple’s WWDC. Each year they tend to create more and more design related sessions and this year is no different.
+Even though I’m not doing any iOS design these days, I still try to keep up with what’s happening at Apple’s WWDC. Each year they tend to create more and more design related sessions and this year is no different.
 
 Here are a few that caught my eye:
 

@@ -6,7 +6,7 @@ order: 9
 subject: "design system · contractors · agencies"
 ---
 
-Being on an in-house team creating a design system and wrestling with many of the politics and ups and downs that brings, I can’t fathom how a [design system built in isolation by outside agency could be successful](https://viljamis.com/2019/design-system-wont-fix-your-problems/https://viljamis.com/2019/design-system-wont-fix-your-problems/).
+Being on an in-house team creating a design system and wrestling with many of the politics and ups and downs that brings, I can’t fathom how a [design system built in isolation by an outside agency could be successful](https://viljamis.com/2019/design-system-wont-fix-your-problems/).
 
 > Organization Y hears about design systems and how they solved the challenges of Organization X. They want to get on the bandwagon as well. Agency Z sees this as a money making opportunity and sells them a team of designers and developers who will design and build the system for Organization Y.
 
