@@ -54,7 +54,7 @@ export const specimens: Record<
   cinder: {
     image: cinder,
     label: 'Keep and Dungeon on a phone',
-    alt: 'Two phone screenshots. In Cinder Keep a wizard stands in a stone arena of crates and pillars. In Cinder Dungeon two heroes fight a swarm of moths.',
+    alt: 'Two phone screenshots. In Spellbooks Keep a wizard stands in a stone arena of crates and pillars. In Spellbooks Dungeon two heroes fight a swarm of moths.',
   },
 };
 
