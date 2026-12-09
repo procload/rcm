@@ -5,7 +5,7 @@ import type { ImageMetadata } from 'astro';
 import composer from '../assets/projects/spellbooks-learn-composer.webp';
 import residence from '../assets/projects/waylon-residence.png';
 import eldritch from '../assets/projects/eldritch-ui-states.jpg';
-import cinder from '../assets/projects/cinder-games.webp';
+import spellbooksGames from '../assets/projects/spellbooks-games.webp';
 
 export type Project = CollectionEntry<'projects'>;
 
@@ -51,10 +51,10 @@ export const specimens: Record<
     label: 'Component specimen',
     alt: 'Eldritch UI Lookbook showing normal, pressed, and selected component states.',
   },
-  cinder: {
-    image: cinder,
-    label: 'Keep and Dungeon on a phone',
-    alt: 'Two phone screenshots. In Spellbooks Keep a wizard stands in a stone arena of crates and pillars. In Spellbooks Dungeon two heroes fight a swarm of moths.',
+  'spellbooks-games': {
+    image: spellbooksGames,
+    label: 'Keep, Dungeon and Hearth on a phone',
+    alt: 'Three phone screenshots. In Spellbooks Keep a wizard stands in a stone arena of crates and pillars. In Spellbooks Dungeon two heroes fight a swarm of moths. In Spellbooks Hearth a player tends a row of seedlings below a thatched cottage.',
   },
 };
 
