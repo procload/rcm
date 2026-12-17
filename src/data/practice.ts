@@ -29,7 +29,7 @@ export const chapters = [
     place: 'Microsoft',
     title: 'Engineering leadership',
     summary:
-      'I managed the team that built Fabric Web Components. I still reviewed code and wrote accessible components for both Fabric and Fluent.',
+      'I led the Fabric Web Components team and helped launch Fluent Web Components. I still wrote accessible components for both libraries.',
   },
   {
     numeral: 'V',
@@ -37,7 +37,7 @@ export const chapters = [
     place: '84.51°',
     title: 'AI engineering',
     summary:
-      'Back at 84.51°, I work on enterprise AI. I’m interested in how much of the infrastructure a developer needs to see, especially when a request fails.',
+      'Back at 84.51°, I’m the technical lead for the rebuild of Kroger’s AI Portal. I’m interested in how much of the infrastructure a developer needs to see when a request fails.',
   },
   {
     numeral: 'VI',

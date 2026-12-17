@@ -10,12 +10,12 @@ const docs = `${site.links.fabricUx}?path=/docs/for-developers-`;
 const sections = [
   {
     name: 'Problem',
-    text: 'An Angular wrapper for the text field would have looked familiar to anyone using it. Each property would have a matching input and each event a matching output. We’d have two APIs to keep in sync, for that field and for every other component in the library.',
-    note: 'Audience · Product teams building Fabric in Angular and React.',
+    text: 'We started by prototyping Angular wrappers. The list of inputs and outputs grew quickly. Add a property to the text field and we’d need a matching input on the wrapper. Add an event and we’d need another output. We’d have two APIs to keep in sync for every component in the library.',
+    note: 'Audience · Product teams building Power BI and Fabric.',
   },
   {
     name: 'Angular',
-    text: 'We decided against the wrapper. Angular already knows how to set attributes and listen for events on a custom element. The gap was in forms. A standalone directive implements ControlValueAccessor to keep the field and the form in sync. A developer can use formControlName or ngModel just as they would with a native input.',
+    text: 'We dropped the wrappers. Angular could already set attributes and listen for events on a custom element. Forms needed a little help. A small directive implements ControlValueAccessor to keep the text field and the form in sync. Developers can use formControlName or ngModel just as they would with a native input.',
     href: `${docs}framework-guides-angular--docs`,
     note: 'Read the Angular guide ↗',
   },
