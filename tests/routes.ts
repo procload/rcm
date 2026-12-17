@@ -7,6 +7,8 @@ export const visualRoutes = [
   ['work', '/work/'],
   ['project', '/work/spellbooks-learn/'],
   ['paper', '/work/enterprise-ai-platform/'],
+  ['fabric', '/work/microsoft-fabric-design-systems/'],
+  ['waylon', '/work/waylon/'],
   ['collaborate', '/collaborate/'],
   ['about', '/about/'],
   ['writing', '/writing/'],

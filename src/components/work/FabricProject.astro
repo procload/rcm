@@ -10,44 +10,44 @@ const docs = `${site.links.fabricUx}?path=/docs/for-developers-`;
 const sections = [
   {
     name: 'Problem',
-    text: 'Fabric’s product teams don’t share a framework. Some build in Angular and some in React. A component library written for one would have left the other out, and writing everything twice would have meant two sets of bugs and two dialogs that slowly stopped matching.',
+    text: 'An Angular wrapper for the text field would have looked familiar to anyone using it. Each property would have a matching input and each event a matching output. We’d have two APIs to keep in sync, for that field and for every other component in the library.',
     note: 'Audience · Product teams building Fabric in Angular and React.',
   },
   {
-    name: 'Architecture',
-    text: 'We built each component once, as a web component. It is a custom element with its own Shadow DOM, styled with Fluent 2 design tokens. The keyboard handling, focus, and accessibility live in that one element, so a fix lands for every team at once. Product styles can’t leak in. Teams adjust a component through its slots, its CSS parts, and the tokens.',
-    href: `${docs}framework-guides-web-components--docs`,
-    note: 'Read the web components guide ↗',
-  },
-  {
-    name: 'React',
-    text: 'A React developer shouldn’t have to think about custom elements. The React package wraps each one in a component that takes typed props, turns custom events into callbacks like onToggle, and forwards a ref with methods such as show() and hide(). The wrapper keeps no state of its own, so it can’t drift from the element underneath.',
-    href: `${docs}framework-guides-react--docs`,
-    note: 'Read the React guide ↗',
-  },
-  {
     name: 'Angular',
-    text: 'The Angular package is a set of standalone directives, imported one at a time, with no NgModule. Forms were the hard part. A custom element doesn’t know about Angular forms, so the form controls implement ControlValueAccessor. A Fabric text input or dropdown then works with formControlName and ngModel the way a native input does.',
+    text: 'We decided against the wrapper. Angular already knows how to set attributes and listen for events on a custom element. The gap was in forms. A standalone directive implements ControlValueAccessor to keep the field and the form in sync. A developer can use formControlName or ngModel just as they would with a native input.',
     href: `${docs}framework-guides-angular--docs`,
     note: 'Read the Angular guide ↗',
   },
   {
+    name: 'React',
+    text: 'In React the wrapper earned its keep. It gives the developer typed props, maps custom events to callbacks like onToggle, and forwards a ref for methods like show() and hide(). The web component still owns the state.',
+    href: `${docs}framework-guides-react--docs`,
+    note: 'Read the React guide ↗',
+  },
+  {
+    name: 'Architecture',
+    text: 'Keyboard handling and focus management live in the web component. If we fix where focus goes when a dialog closes, that fix applies in both frameworks. Each element has its own Shadow DOM. Teams can customize it through slots, CSS parts, and Fluent 2 design tokens.',
+    href: `${docs}framework-guides-web-components--docs`,
+    note: 'Read the web components guide ↗',
+  },
+  {
     name: 'Performance',
-    text: 'Fabric is a large app, and a component shouldn’t cost anything until a page uses it. Each one ships as its own definition. The React wrapper registers its element on first render, and the Angular directive registers when it is created. A bundler can drop whatever a product never imports, and something heavy like a dialog can load when someone opens it.',
+    text: 'A team using one text field shouldn’t have to load the entire library. Each element ships with its own definition. The Angular directive registers the element when it’s created. The React wrapper registers it on first render.',
     href: `${docs}best-practices--docs`,
     note: 'Read the best practices ↗',
   },
   {
     name: 'Contribution',
-    text: 'I managed the team and stayed in the code. I reviewed pull requests, built components, and worked with designers and researchers on usability and accessibility. We built Fabric UX in partnership with the Fluent team, and some of my own work went upstream to Fluent UI Web Components. Two of those pieces are shown below.',
+    text: 'I managed the Fabric team, reviewed pull requests, and worked with designers and researchers on usability and accessibility. The first two examples show our team’s work in Fabric. The next two are from my own work on Fluent.',
     href: site.links.fabricUx,
     note: 'Open the Fabric UX Storybook ↗',
   },
 ];
 
-const wrappers = [
-  ['React', 'Wrapper component', 'Props, callbacks, refs'],
+const integrations = [
   ['Angular', 'Standalone directive', 'Attributes, events, forms'],
+  ['React', 'Wrapper component', 'Props, callbacks, refs'],
   ['Plain HTML', 'No wrapper', 'Attributes and DOM events'],
 ];
 ---
@@ -58,11 +58,11 @@ const wrappers = [
   <FigurePlate
     title="One component, three ways in"
     qualifier="Conceptual"
-    caption="React and Angular each get a thin wrapper around the same custom element. A plain HTML page uses the element directly. The element holds the template, styles, behavior, and accessibility, and takes its look from Fluent 2 design tokens."
+    caption="An Angular directive connects the text field to a form. A React wrapper exposes props and callbacks. Plain HTML uses the field directly. All three share the same custom element, keyboard behavior, and Fluent 2 design tokens."
   >
     <div class="layers">
-      <ul class="wrappers" role="list">
-        {wrappers.map(([framework, kind, surface]) => (
+      <ul class="integrations" role="list">
+        {integrations.map(([framework, kind, surface]) => (
           <li>
             <span class="layer-label">{framework}</span>
             <strong>{kind}</strong>
@@ -72,7 +72,7 @@ const wrappers = [
       </ul>
       <p class="element">
         <span class="layer-label">Web component</span>
-        <strong>&lt;fabric-dialog&gt;</strong>
+        <strong>&lt;fabric-text-input&gt;</strong>
         <span>Template, styles, behavior, accessibility</span>
       </p>
       <p class="tokens">
@@ -90,7 +90,7 @@ const wrappers = [
 />
 <WorkEvidence
   id="fluent-components"
-  title="Upstream in Fluent UI Web Components"
+  title="Two of my contributions to Fluent Web Components"
   figures={fluentEvidence}
 />
 
@@ -106,7 +106,7 @@ const wrappers = [
     font: var(--rm-meta);
   }
 
-  .wrappers {
+  .integrations {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
@@ -115,7 +115,7 @@ const wrappers = [
     list-style: none;
   }
 
-  .wrappers li,
+  .integrations li,
   .layers p {
     position: relative;
     display: grid;
@@ -139,7 +139,7 @@ const wrappers = [
     text-transform: uppercase;
   }
 
-  .wrappers li:last-child {
+  .integrations li:last-child {
     border-style: dashed;
   }
 
@@ -161,7 +161,7 @@ const wrappers = [
     color: inherit;
   }
 
-  .wrappers li::after,
+  .integrations li::after,
   .element::after {
     content: '';
     position: absolute;
@@ -181,12 +181,12 @@ const wrappers = [
       padding: 16px;
     }
 
-    .wrappers {
+    .integrations {
       grid-template-columns: 1fr;
       gap: 8px;
     }
 
-    .wrappers li::after {
+    .integrations li::after {
       content: none;
     }
   }

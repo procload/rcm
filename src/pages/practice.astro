@@ -16,7 +16,7 @@ const studioLinks = [
 
 <BaseLayout
   title="Practice"
-  description="Ryan Merrill’s practice across interface design, software engineering, applied AI, and independent product development."
+  description="How I went from designing websites to building developer tools, and what I’ve learned about accessibility, AI, and product engineering along the way."
   section="practice"
 >
   <section class="rail-row introduction" aria-labelledby="practice-title">
@@ -32,14 +32,15 @@ const studioLinks = [
     </figure>
     <div class="intro-copy">
       <p>
-        I’ve never been purely a designer or purely an engineer. I learned both
-        because they let me build things I wanted to exist.
+        I started out designing websites for local businesses. I wanted to know
+        what happened after somebody clicked the button, so I learned to build
+        that part, too.
       </p>
       <p>
-        I started with websites for local businesses, moved into product design
-        at Food52, and then spent years on design systems at 84.51° and
-        Microsoft. Now I work on enterprise AI and build my own products at
-        Spellbooks.
+        At Food52 I designed and built the content management system. At 84.51°
+        and Microsoft I built tools for other engineers. These days the button
+        might start a request to a language model. I’m still interested in what
+        happens next.
       </p>
     </div>
   </section>
@@ -73,11 +74,13 @@ const studioLinks = [
       How I approach the work
     </h2>
     <div class="rail-main">
-      <p class="section-intro">Five things I come back to on most projects.</p>
       <ol class="reference-list principle-list" role="list">
         {principles.map((principle) => (
           <li>
-            <span class="row-title">{principle.title}</span>
+            <h3 class="row-title">
+              <span aria-hidden="true">{principle.numeral}</span>
+              {principle.title}
+            </h3>
             <p>{principle.description}</p>
           </li>
         ))}
@@ -279,12 +282,6 @@ const studioLinks = [
     font: 400 27px/1.35 var(--rm-serif);
   }
 
-  .section-intro {
-    margin: 0 0 40px;
-    color: var(--rm-gray);
-    font: var(--rm-body-small);
-  }
-
   .epigraph {
     grid-area: epigraph;
     align-self: start;
@@ -374,7 +371,6 @@ const studioLinks = [
     text-align: end;
   }
 
-  .chapter-meta span:first-child,
   .reference-list,
   .studio-links {
     margin: 0;
@@ -408,7 +404,19 @@ const studioLinks = [
   }
 
   .principle-list .row-title {
+    display: grid;
+    grid-template-columns: 2em minmax(0, 1fr);
     font-size: 26px;
+    text-wrap: balance;
+  }
+
+  .principle-list .row-title span {
+    color: var(--rm-accent);
+    font-weight: 300;
+  }
+
+  .principle-list p {
+    text-wrap: pretty;
   }
 
   .row-title a {
@@ -551,6 +559,12 @@ const studioLinks = [
 
     .midwest-plates {
       grid-template-columns: 1fr;
+    }
+    .principle-list .row-title {
+      grid-template-columns: 36px minmax(0, 1fr);
+    }
+    .principle-list p {
+      padding-inline-start: 36px;
     }
   }
 

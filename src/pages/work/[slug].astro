@@ -37,8 +37,8 @@ const share = specimen
   ? (await getImage({ src: specimen.image, width: 780, format: 'jpeg' })).src
   : undefined;
 const headline = data.headline ?? data.title;
-const description = isEnterprise
-  ? 'A paper on AI infrastructure, governance, and developer experience inside a large company.'
+const description = data.decision
+  ? `${data.decision.title} ${data.summary}`
   : data.summary;
 const contents = [
   ['s1', 'The problem'],
@@ -382,7 +382,6 @@ const schema = {
     }
 
     .paper-header .project-facts dl {
-      grid-template-columns: 84px minmax(0, 1fr);
       column-gap: 8px;
     }
 

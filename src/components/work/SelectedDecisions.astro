@@ -1,0 +1,91 @@
+---
+import { projectUrl, type Project } from '../../data/work';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<ol class="rail-main decisions" role="list">
+  {projects.map((project) => {
+    const { code, title, decision } = project.data;
+    if (!decision) return null;
+    return (
+      <li>
+        <p class="project">
+          <span>{code}</span> · {decision.label ?? title}
+        </p>
+        <h3>
+          <a href={projectUrl(project)}>{decision.title}</a>
+        </h3>
+        <p>{decision.description}</p>
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .decisions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: var(--rm-line);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 10px var(--rm-rail-gap);
+    padding-block: 24px 28px;
+    border-block-end: var(--rm-divider);
+  }
+
+  h3 {
+    margin: 0;
+    font: 400 clamp(26px, 2.4vw, 34px)/1.15 var(--rm-serif);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  a {
+    text-decoration-color: var(--rm-rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.12em;
+  }
+
+  a:hover,
+  a:focus-visible {
+    text-decoration-color: currentColor;
+  }
+
+  p {
+    margin: 0;
+    color: var(--rm-graphite);
+    font: var(--rm-body-small);
+    text-wrap: pretty;
+  }
+
+  .project {
+    grid-column: 1 / -1;
+    color: var(--rm-gray);
+    font: var(--rm-meta);
+  }
+
+  .project span {
+    color: var(--rm-accent);
+  }
+
+  @media (max-width: 760px) {
+    li {
+      grid-template-columns: 1fr;
+      padding-block: 20px 22px;
+    }
+
+    .project {
+      font-size: 11px;
+    }
+  }
+</style>

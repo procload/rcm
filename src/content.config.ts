@@ -9,6 +9,13 @@ const projects = defineCollection({
     title: z.string(),
     headline: z.string().optional(),
     summary: z.string(),
+    decision: z
+      .object({
+        label: z.string().optional(),
+        title: z.string().min(1),
+        description: z.string().min(1),
+      })
+      .optional(),
     context: z.string(),
     group: z.enum(['professional', 'independent']),
     type: z.string(),

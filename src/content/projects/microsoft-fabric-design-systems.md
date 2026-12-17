@@ -1,14 +1,19 @@
 ---
 code: W–02
 title: Microsoft Fabric design systems
-summary: The component system behind Microsoft Fabric, built by the team I led.
+summary: I led the team behind Fabric Web Components and wrote accessible components for Fabric and Fluent.
+decision:
+  label: Microsoft · Fabric Web Components
+  title: Why we chose directives over Angular wrappers.
+  description: Angular already knew how to listen for events. A small directive could connect our text field to a form without duplicating its API.
 context: Microsoft
+role: Engineering Manager
 group: professional
 type: Design systems
 disciplines: [D]
 template: brief
 ---
 
-Microsoft Fabric brings many data and analytics tools into one product. I was an engineering manager there, leading the team that built the Fabric UX component system.
+I led the team that created Fabric Web Components at Microsoft. I also partnered with the Fluent Web Components team and wrote accessible components for both libraries.
 
-Fabric's teams build in both Angular and React. We built each component once, as a web component, and gave each framework a thin wrapper so it feels native to the people using it.
+Our product teams used Angular and React. We built each component once, then gave Angular developers lightweight directives and React developers thin wrappers. The same text field could feel at home in either framework.
