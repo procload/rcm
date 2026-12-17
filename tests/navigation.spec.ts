@@ -15,7 +15,7 @@ test('desktop navigation connects the primary sections and projects', async ({
   expect((await page.goto('/'))?.status()).toBe(200);
   await expect(page).toHaveTitle(/Ryan Merrill/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'A practice in useful technology.',
+    'I design and build developer tools.',
   );
   const skip = page.getByRole('link', { name: 'Skip to content' });
   await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
@@ -50,6 +50,55 @@ test('desktop navigation connects the primary sections and projects', async ({
     page.getByRole('img', { name: /Spellbooks Learn composer/ }),
   ).toHaveAttribute('fetchpriority', 'high');
   expect(errors).toEqual([]);
+});
+
+test('Selected decisions links to the four project explanations in reading order', async ({
+  page,
+  browserName,
+}) => {
+  const examples = [
+    ['enterprise-ai-platform', 'Kroger’s AI Portal', 'Access denied'],
+    [
+      'microsoft-fabric-design-systems',
+      'prototyping Angular wrappers',
+      'ControlValueAccessor',
+    ],
+    ['spellbooks-learn', 'Typing cancels the idea request', 'Undo refinement'],
+    ['waylon', 'A tap brings up the weather', 'The other asks for a hint'],
+  ];
+  await page.goto('/');
+  const decisions = page.getByRole('region', { name: 'Selected decisions' });
+  const links = decisions.getByRole('link');
+  const background = page.getByRole('complementary', {
+    name: 'Professional background',
+  });
+  await expect(links).toHaveCount(examples.length);
+  await expect(page.locator('main > section').nth(1)).toHaveAccessibleName(
+    'Selected decisions',
+  );
+
+  for (const [index, [slug, ...evidence]] of examples.entries()) {
+    const path = `/work/${slug}/`;
+    const link = links.nth(index);
+    await expect(link).toHaveAttribute('href', path);
+    const previous = index
+      ? links.nth(index - 1)
+      : background.getByRole('link').last();
+    await previous.focus();
+    await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+    await expect(link).toBeFocused();
+    await expect(link).toHaveCSS('outline-style', 'solid');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(path);
+    for (const excerpt of evidence) {
+      await expect(page.locator('main article')).toContainText(excerpt);
+    }
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      new URL(path, site.url).href,
+    );
+    await page.goBack();
+  }
 });
 
 test('the mobile menu opens, closes on Escape, restores focus and navigates', async ({
@@ -107,6 +156,11 @@ test.describe('without client JavaScript', () => {
     await expect(
       page.getByRole('link', { name: 'Read The Grimoire' }),
     ).toHaveAttribute('href', site.links.grimoire);
+    await expect(
+      page
+        .getByRole('region', { name: 'Selected decisions' })
+        .getByRole('link'),
+    ).toHaveCount(4);
     const menu = page.getByRole('dialog', { name: 'Site menu' });
     await page.getByRole('button', { name: 'Menu' }).click();
     await menu.getByRole('link', { name: 'Work', exact: true }).click();

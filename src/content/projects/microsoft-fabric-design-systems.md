@@ -1,14 +1,19 @@
 ---
 code: W–02
 title: Microsoft Fabric design systems
-summary: The component system behind Microsoft Fabric, built by the team I led.
+summary: I led the Fabric Web Components team, helped launch Fluent Web Components, and wrote code for both libraries.
+decision:
+  label: Microsoft · Fabric Web Components
+  title: Why we replaced our Angular wrappers with directives.
+  description: Our prototype had a long list of inputs and outputs. Most of them duplicated work Angular could already do.
 context: Microsoft
+role: Engineering Manager
 group: professional
 type: Design systems
 disciplines: [D]
 template: brief
 ---
 
-Microsoft Fabric brings many data and analytics tools into one product. I was an engineering manager there, leading the team that built the Fabric UX component system.
+At Microsoft, I helped form the Fabric Web Components team and led it as an engineering manager. I partnered with the Fluent team to launch Fluent Web Components and wrote accessible components for both libraries.
 
-Fabric's teams build in both Angular and React. We built each component once, as a web component, and gave each framework a thin wrapper so it feels native to the people using it.
+We needed one component library for Power BI’s Angular apps and Fabric’s React apps. We built each web component once, then added lightweight directives for Angular and thin wrappers for React.

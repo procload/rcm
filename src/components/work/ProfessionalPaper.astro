@@ -8,59 +8,58 @@ import { site } from '../../data/site';
 
 const investigations = [
   [
-    'Model access & abstraction',
-    'What to put behind a common interface and what to keep visible.',
+    'Choose a model',
+    'I’d start with one recommended model for the task and explain when I’d choose another.',
   ],
   [
-    'Developer experience',
-    'Defaults, errors, and documentation as part of the product.',
+    'Check access',
+    'Show me what my project can use, what data I can send, and where to request a change.',
   ],
   [
-    'Reliability & observability',
-    'Seeing what models do in use and where their behavior changes.',
-  ],
-  ['Access management & governance', 'Encoding policy in the tools teams use.'],
-  [
-    'Interface architecture',
-    'Consistent forms for requests, responses, and failures.',
+    'Try a request',
+    'Give me an example I can run with sample data and the credentials I just set up.',
   ],
   [
-    'Design & engineering coherence',
-    'A shared vocabulary across code, documentation, and teams.',
+    'Read the response',
+    'Tell me which model answered, how long it took, and how to find this request again.',
+  ],
+  [
+    'Account for usage',
+    'Which project paid for that call? How much of its allowance is left, and when does it reset?',
+  ],
+  [
+    'Recover from a failure',
+    'A temporary limit needs a retry time. A missing permission needs a way to request it.',
   ],
 ];
 
 const tradeoffs = [
   [
-    'Abstraction ↔ control',
-    'A common interface helps most teams. A few need access to details such as model settings or provider-specific capabilities.',
+    'Defaults ↔ control',
+    'A default model makes it easy to get started. Once a team has tested its product with a particular model, I’d let them pin that version so a change to the default doesn’t change their product.',
   ],
   [
-    'Central policy ↔ team autonomy',
-    'Rules applied in one place are consistent. Teams still need to understand how those rules affect their work.',
+    'Policy ↔ autonomy',
+    'I’d enforce the rules about which models a project can use in one place. Within that set, the team doing the work can judge which model gives a good enough answer at a reasonable cost.',
   ],
   [
-    'Consistency ↔ speed of adoption',
-    'A shared interface takes time to agree on. Teams can adopt it incrementally as standards settle.',
+    'Recovery ↔ cost',
+    'A retry can spare someone a trip back to the start of a form. It can also make them wait through a second timeout and spend more of their allowance. I want a limit on retries and a record of each attempt.',
   ],
 ];
 
 const findings = [
   [
-    'Infrastructure is also a user experience.',
-    'Developers judge it by how easily they can get started, work within constraints, and recover from problems.',
+    'Try the example with a new account.',
+    'My own account is a poor test of the instructions. It already has all the permissions I forgot to mention.',
   ],
   [
-    'Every abstraction hides something.',
-    'Each layer that makes a task simpler also decides which details the person using it still gets to see.',
+    'Follow one request all the way through.',
+    'I want to be able to take the identifier from an error and find that same call in the usage history.',
   ],
   [
-    'Governance and usability belong in the same design.',
-    'Clear defaults and useful error messages help developers act on policy while they work.',
-  ],
-  [
-    'Consistency matters more as the system grows.',
-    'When the interfaces and the vocabulary match, people can move from one part of the system to another without relearning it.',
+    'Read the error from the other side.',
+    'If I’m the developer on call at two in the morning, can I tell whether I need to change my code, ask for access, or wait?',
   ],
 ];
 
@@ -84,7 +83,7 @@ const references = [
   {
     href: '/work/eldritch-ui/',
     title: 'W–06 Eldritch UI',
-    relation: 'AI-native interface conventions.',
+    relation: 'A design system for people and coding agents.',
   },
   {
     href: serviceUrl('f03'),
@@ -99,25 +98,26 @@ const references = [
   <div class="rail-main prose-with-note">
     <div>
       <p>
-        Once a company uses AI in more than a few products, the same problems
-        keep coming up: who gets access to which models, what happens when one
-        fails, how developers get started, how the rules are enforced, and who
-        keeps it all running.
-        <sup>
-          <a href="#ref-1" aria-label="Reference 1">
-            [1]
-          </a>
-        </sup>
+        Say I want to try summarizing a document. I find an example in the docs,
+        copy it into my editor, and get “Access denied.” Is the example out of
+        date? Did I use the wrong credentials? Is my project allowed to use this
+        model?
       </p>
       <p>
-        Connecting an application to a model is the easy part. A platform also
-        has to give teams somewhere to build, a way to understand failures, and
-        enough guidance to make good choices as usage grows.
+        I’d let the platform handle routing the request and enforcing the
+        organization’s rules. Before I send it, I want to see which model I’m
+        using, what data I’m allowed to send, and whose quota the call counts
+        against.
+      </p>
+      <p>
+        A company can put a great deal of thought into{' '}
+        <a href="#ref-1">managing the risks of using AI</a>. The first time a
+        developer encounters that work might be a two-word error message.
       </p>
     </div>
     <aside class="margin-note">
-      Most large organizations run into these problems. The figures are general
-      and don’t describe any one company.
+      The example is hypothetical. The conceptual figures illustrate general
+      design choices and don’t depict Kroger’s systems.
     </aside>
   </div>
 </section>
@@ -145,33 +145,32 @@ const references = [
   <div class="rail-main">
     <div class="prose">
       <p>
-        I treat this kind of work as an interface problem. Developers need to
-        know which capabilities are available, what a request does, and how to
-        respond when it fails.
+        Take that “Access denied” message. I’d like to be able to write “This
+        project needs access to this model” and put the request form one click
+        away. For someone calling the API from a script, I’d want a distinct
+        error code for the same condition.
       </p>
       <p>
-        That means designing defaults, errors, naming, and documentation
-        alongside throughput and uptime.
-        <sup>
-          <a href="#ref-2" aria-label="Reference 2">
-            [2]
-          </a>
-        </sup>
+        To do either, the service that checks permissions has to distinguish a
+        missing grant from an expired credential and pass that distinction back
+        to the caller. By the time I’m writing the error message, somebody may
+        already have made the most important design decision.
       </p>
     </div>
     <div class="contributions">
       <div>
-        <h3>The organization’s work</h3>
+        <h3>What I bring from design systems</h3>
         <p>
-          I work on enterprise AI at 84.51°. This paper covers the general
-          problem and does not describe the company’s systems.
+          A component’s API determines what another engineer can build with it.
+          I learned to look at the code that engineer has to write.
         </p>
       </div>
       <div>
-        <h3>My contribution</h3>
+        <h3>How I apply it here</h3>
         <p>
-          The point of view is mine. It comes from years of building design
-          systems, where the users were also developers.
+          I work backward from the first request, the first failure, and the
+          next line of code. That tells me what information needs to survive the
+          trip through the infrastructure.
         </p>
       </div>
     </div>
@@ -190,7 +189,7 @@ const references = [
 <section class="rail-row findings" id="s4">
   <div class="finding-label">
     <h2 class="rail-label">Findings &amp; reflections</h2>
-    <p>What I took from it.</p>
+    <p>Three checks I’d run.</p>
   </div>
   <ol class="rail-main findings-list" role="list">
     {findings.map(([title, text]) => (
@@ -203,21 +202,16 @@ const references = [
 </section>
 
 <section class="rail-row references" id="refs">
-  <h2 class="rail-label">References</h2>
+  <h2 class="rail-label">Further reading</h2>
   <div class="rail-main">
-    <ol role="list">
+    <ul role="list">
       {references.map(({ href, title, relation }, index) => (
         <li id={`ref-${index + 1}`}>
-          <span class="reference" aria-hidden="true">
-            [{index + 1}]
-          </span>
-          <span>
-            <a href={href}>{title}</a>
-            <span class="relation"> {relation}</span>
-          </span>
+          <a href={href}>{title}</a>
+          <span class="relation"> {relation}</span>
         </li>
       ))}
-    </ol>
+    </ul>
     <p class="disclosure">
       Written in a personal capacity. The figures are conceptual. The views
       expressed here are my own.
@@ -226,8 +220,8 @@ const references = [
 </section>
 
 <style>
-  .reference,
-  sup a {
+  .prose-with-note a,
+  .references a {
     color: var(--rm-accent);
   }
 
@@ -262,15 +256,9 @@ const references = [
     margin: 0 0 12px;
   }
 
-  sup {
-    margin-inline-start: 2px;
-    vertical-align: super;
-    font: var(--rm-meta);
-  }
-
   .investigations {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
     gap: 14px 28px;
     margin: 0;
     padding: 0;
@@ -280,10 +268,6 @@ const references = [
   .investigations li {
     border-block-start: var(--rm-line);
     padding-block-start: 10px;
-  }
-
-  .reference {
-    font: var(--rm-meta);
   }
 
   .investigations h3,
@@ -344,7 +328,7 @@ const references = [
 
   .tradeoffs,
   .findings-list,
-  .references ol {
+  .references ul {
     border-block-start: var(--rm-line);
     margin: 0;
     padding: 0;
@@ -377,7 +361,7 @@ const references = [
   }
 
   .findings-list,
-  .references ol {
+  .references ul {
     list-style: none;
   }
 
@@ -387,22 +371,12 @@ const references = [
     border-block-end: var(--rm-divider);
   }
 
-  .references li {
-    display: grid;
-    grid-template-columns: 37px minmax(0, 1fr);
-    gap: 8px;
-  }
-
   .references {
     padding-block: 56px 72px;
   }
 
   .references li {
     font: var(--rm-body-small);
-  }
-
-  .references a {
-    color: var(--rm-accent);
   }
 
   .relation {

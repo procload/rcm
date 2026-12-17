@@ -2,7 +2,7 @@ export const site = {
   name: 'Ryan Merrill',
   descriptor: 'Design & Engineering Practice',
   description:
-    'Ryan Merrill is a designer and engineer in Cincinnati, Ohio. Enterprise AI at 84.51°, design systems before that, and independent products at Spellbooks.',
+    'I’m Ryan Merrill, a product engineer in Cincinnati. I design and build developer tools, from web components to AI infrastructure, and run Spellbooks.',
   location: 'Cincinnati, Ohio',
   email: 'me@ryan.cm',
   url: 'https://ryanmerrill.net',
@@ -12,7 +12,7 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/rcmerrill',
     lab: 'https://spellbooks.ai/',
     grimoire: 'https://grimoire.spellbooks.ai/',
-    learn: 'https://spellbooks.ai/',
+    learn: 'https://spellbooks.ai/learn',
     fluent: 'https://fluent2.microsoft.design/',
     fabricUx: 'https://fabricux-c6c9fchnggh3d5dn.b02.azurefd.net/',
     waylon: 'https://waylon.spellbooks.ai/',

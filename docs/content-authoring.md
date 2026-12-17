@@ -20,6 +20,8 @@ draft: true
 
 Use the body for the narrative. The existing detailed entries illustrate the independent project and professional paper layouts. Reserve `featured: true` for the single project with a suitable lead figure. A draft stays out of the index, generated routes, and sitemap. Check rendering locally with `draft: false` in a private working copy.
 
+For a homepage entry in Selected decisions, add a `decision` object with a `title` and a short `description`. The optional `label` defaults to the project title. Entries follow project code order. The decision title also introduces the project’s social description, so choose a question or statement that makes sense on its own.
+
 Keep original imagery in `src/assets/`. Use Astro image components for new images, with dimensions and useful alternatives. Identify authentic artifacts and describe conceptual graphics as such. Verify rights and publication approval for employer artifacts, internal details, and screenshots.
 
 ## Practice and links

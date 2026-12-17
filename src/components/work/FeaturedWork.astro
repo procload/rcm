@@ -73,11 +73,7 @@ const isEnterprise = project?.id === 'enterprise-ai-platform';
           </>
         ) : (
           <>
-            <p class="preface">
-              {isEnterprise
-                ? 'What it takes to make AI usable across a large company, from the infrastructure up to the interfaces developers work with.'
-                : project.data.summary}
-            </p>
+            <p class="preface">{project.data.summary}</p>
             <DisciplineMarks disciplines={project.data.disciplines} />
           </>
         )}
