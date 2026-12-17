@@ -16,6 +16,6 @@ template: professional-paper
 featured: true
 ---
 
-At 84.51°, I’m the technical lead for the rebuild of Kroger’s AI Portal. I help shape the product vision and the technical architecture.
+I’m a Senior AI Engineer at 84.51° and the technical lead for the rebuild of Kroger’s AI Portal. I help shape the product vision and the technical architecture.
 
 I like to start with a developer trying to make one API call. How much of the infrastructure can I keep out of the way without hiding a decision that belongs to them?

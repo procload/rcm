@@ -57,10 +57,14 @@ test('Selected decisions links to the four project explanations in reading order
   browserName,
 }) => {
   const examples = [
-    ['enterprise-ai-platform', 'Access denied'],
-    ['microsoft-fabric-design-systems', 'ControlValueAccessor'],
-    ['spellbooks-learn', 'Typing cancels the idea request'],
-    ['waylon', 'They decide when they need a hint'],
+    ['enterprise-ai-platform', 'Kroger’s AI Portal', 'Access denied'],
+    [
+      'microsoft-fabric-design-systems',
+      'prototyping Angular wrappers',
+      'ControlValueAccessor',
+    ],
+    ['spellbooks-learn', 'Typing cancels the idea request', 'Undo refinement'],
+    ['waylon', 'A tap brings up the weather', 'The other asks for a hint'],
   ];
   await page.goto('/');
   const decisions = page.getByRole('region', { name: 'Selected decisions' });
@@ -73,7 +77,7 @@ test('Selected decisions links to the four project explanations in reading order
     'Selected decisions',
   );
 
-  for (const [index, [slug, evidence]] of examples.entries()) {
+  for (const [index, [slug, ...evidence]] of examples.entries()) {
     const path = `/work/${slug}/`;
     const link = links.nth(index);
     await expect(link).toHaveAttribute('href', path);
@@ -86,7 +90,9 @@ test('Selected decisions links to the four project explanations in reading order
     await expect(link).toHaveCSS('outline-style', 'solid');
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(path);
-    await expect(page.locator('main article')).toContainText(evidence);
+    for (const excerpt of evidence) {
+      await expect(page.locator('main article')).toContainText(excerpt);
+    }
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       new URL(path, site.url).href,
