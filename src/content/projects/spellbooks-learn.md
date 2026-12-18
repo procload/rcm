@@ -12,4 +12,6 @@ disciplines: [P, A, D]
 template: project-entry
 ---
 
-I built Spellbooks Learn to make reading and math practice about things my kids already love. A parent can ask for an idea, keep writing while they wait, and review the finished activity before handing it to a child.
+I used to ask ChatGPT for a reading assignment about the NBA, paste it into Microsoft Word, and find a picture to go with it. Then I’d go through the questions to make sure my son could actually answer them by reading the passage.
+
+Spellbooks Learn grew out of that little routine. I use it to make reading quests and math stories about whatever my kids happen to be interested in.

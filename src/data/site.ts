@@ -12,6 +12,8 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/rcmerrill',
     lab: 'https://spellbooks.ai/',
     grimoire: 'https://grimoire.spellbooks.ai/',
+    whySpellbooks:
+      'https://grimoire.spellbooks.ai/posts/why-i-started-spellbooks',
     learn: 'https://spellbooks.ai/learn',
     fluent: 'https://fluent2.microsoft.design/',
     fabricUx: 'https://fabricux-c6c9fchnggh3d5dn.b02.azurefd.net/',

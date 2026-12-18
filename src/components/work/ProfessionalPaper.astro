@@ -51,7 +51,7 @@ const tradeoffs = [
 const findings = [
   [
     'Try the example with a new account.',
-    'My own account is a poor test of the instructions. It already has all the permissions I forgot to mention.',
+    'How far can I get with just the documentation before I have to find somebody who works on the platform?',
   ],
   [
     'Follow one request all the way through.',
@@ -98,16 +98,18 @@ const references = [
   <div class="rail-main prose-with-note">
     <div>
       <p>
-        Say I want to try summarizing a document. I find an example in the docs,
-        copy it into my editor, and get “Access denied.” Is the example out of
-        date? Did I use the wrong credentials? Is my project allowed to use this
-        model?
+        Say I’m new to the company and I’d like to see how well a model can
+        summarize a document. I copy the example from the documentation, run it,
+        and get “Access denied.”
       </p>
       <p>
-        I’d let the platform handle routing the request and enforcing the
-        organization’s rules. Before I send it, I want to see which model I’m
-        using, what data I’m allowed to send, and whose quota the call counts
-        against.
+        Did I copy it wrong? Has the example fallen out of date? Am I even
+        allowed to use this model?
+      </p>
+      <p>
+        I’m perfectly happy to let the platform figure out where to route my
+        request. I’d like to know which models I can use, what I’m allowed to
+        send them, and whose quota the call counts against.
       </p>
       <p>
         A company can put a great deal of thought into{' '}
@@ -145,16 +147,22 @@ const references = [
   <div class="rail-main">
     <div class="prose">
       <p>
-        Take that “Access denied” message. I’d like to be able to write “This
-        project needs access to this model” and put the request form one click
-        away. For someone calling the API from a script, I’d want a distinct
-        error code for the same condition.
+        My first inclination is to rewrite “Access denied” as “This project
+        needs access to this model.”
       </p>
       <p>
-        To do either, the service that checks permissions has to distinguish a
-        missing grant from an expired credential and pass that distinction back
-        to the caller. By the time I’m writing the error message, somebody may
-        already have made the most important design decision.
+        I get as far as “This project” and I’m stuck. Do I actually know it’s
+        the project that needs access? If the service gives me the same answer
+        for a missing permission and an expired credential, I don’t.
+      </p>
+      <p>
+        Once I can tell the two apart, I can link to the request form in one
+        case and tell you to renew your credentials in the other. If you’re
+        writing a script, I can give you a distinct error code for each.
+      </p>
+      <p>
+        By the time I sit down to write the error message, somebody may already
+        have made the most important design decision.
       </p>
     </div>
     <div class="contributions">

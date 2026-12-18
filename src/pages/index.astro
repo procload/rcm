@@ -1,5 +1,4 @@
 ---
-import FigurePlate from '../components/editorial/FigurePlate.astro';
 import FeaturedWork from '../components/work/FeaturedWork.astro';
 import SelectedDecisions from '../components/work/SelectedDecisions.astro';
 import WorkRows from '../components/work/WorkRows.astro';
@@ -10,33 +9,6 @@ import { getProjects } from '../data/work';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = await getProjects();
-
-const areas = [
-  [
-    'AI Engineering',
-    'I work on the APIs, defaults, and feedback developers need to build with AI.',
-  ],
-  [
-    'Design Systems',
-    'Accessible web components, the APIs they expose, and the examples people copy into their apps.',
-  ],
-  [
-    'Product Development',
-    'At Spellbooks I take an idea from a sketch to a working product, then live with it at home.',
-  ],
-  [
-    'Human–Computer Interaction',
-    'I experiment with small screens, handheld objects, and games you can play with a thumb.',
-  ],
-] as const;
-
-const workLayers = [
-  { name: 'People', note: 'Learning, work, curiosity' },
-  { name: 'Interface', note: 'Fluent and Fabric at Microsoft' },
-  { name: 'Product', note: 'Spellbooks spans every layer' },
-  { name: 'Intelligence', note: 'Models, evaluations, agents' },
-  { name: 'Infrastructure', note: 'Enterprise AI at 84.51°' },
-] as const;
 
 const personId = new URL('#ryan', site.url).href;
 const homeMetadata = {
@@ -96,8 +68,9 @@ const homeMetadata = {
             Fluent Web Components.
           </p>
           <p>
-            I also run Spellbooks, a one-person AI workshop where I build things
-            for my family and myself.
+            I also run Spellbooks, a one-person AI workshop. I wanted our house
+            to feel a little more magical, which is how we ended up with a
+            wizard in the kitchen.
           </p>
         </div>
       </div>
@@ -130,93 +103,26 @@ const homeMetadata = {
     <SelectedDecisions projects={projects} />
   </section>
 
-  <section class="rail-row home-section" aria-labelledby="areas">
-    <h2 id="areas" class="rail-label">
-      Areas of practice
-    </h2>
-    <div class="rail-main practice-content">
-      <div class="areas">
-        {areas.map(([area, description]) => (
-          <div>
-            <h3>{area}</h3>
-            <p>{description}</p>
-          </div>
-        ))}
-      </div>
-      <FigurePlate
-        title="Where the work sits"
-        qualifier="Conceptual"
-        caption="On Spellbooks Learn I work on every layer, from choosing a model to deciding what happens when a child asks for a hint."
-      >
-        <ol class="layer-stack" role="list">
-          {workLayers.map((layer) => (
-            <li>
-              <span class="layer-node">{layer.name}</span>
-              <span class="layer-note">{layer.note}</span>
-            </li>
-          ))}
-        </ol>
-      </FigurePlate>
-    </div>
-  </section>
-
-  <section class="rail-row home-section" aria-labelledby="selected-work">
+  <section
+    class="rail-row home-section"
+    id="areas"
+    aria-labelledby="selected-work"
+  >
     <h2 id="selected-work" class="rail-label">
       Selected work
     </h2>
     <div class="rail-main">
       <FeaturedWork home />
       <WorkRows home projects={projects} />
+      <p id="independent" class="journal">
+        <a href={site.links.grimoire}>
+          <em>The Grimoire</em>
+        </a>{' '}
+        is where I write about my experiments at{' '}
+        <a href={site.links.lab}>Spellbooks Lab</a>. My{' '}
+        <a href="/writing/">earlier articles</a> go back to 2012.
+      </p>
     </div>
-  </section>
-
-  <section class="rail-row home-section" aria-labelledby="independent">
-    <h2 id="independent" class="rail-label">
-      Independent work
-    </h2>
-    <figure class="rail-main">
-      <div class="ecosystem">
-        <div class="ecosystem-entry">
-          <span>The practitioner</span>
-          <h3>Ryan Merrill</h3>
-          <p>I design and build things I want to use at home.</p>
-        </div>
-        <div class="connection">
-          builds through <span aria-hidden="true">→</span>
-        </div>
-        <div class="ecosystem-entry studio">
-          <span>The studio</span>
-          <h3>Spellbooks</h3>
-          <p>
-            A workshop for learning software, household computing, and the odd
-            game.
-          </p>
-          <a class="meta-link" href={site.links.lab}>
-            Spellbooks Lab <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div class="connection">
-          documents in <span aria-hidden="true">→</span>
-        </div>
-        <div class="ecosystem-entry">
-          <span>The journal</span>
-          <h3>
-            <em>The Grimoire</em>
-          </h3>
-          <p>
-            My engineering journal. Notes on learning Python, working with
-            coding agents, and building Spellbooks.
-          </p>
-          <a class="meta-link" href={site.links.grimoire}>
-            Read The Grimoire <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-      <figcaption>
-        New writing lives in The Grimoire.{' '}
-        <a href="/writing/">Earlier articles</a> are in the writing archive.
-      </figcaption>
-    </figure>
   </section>
 
   <section class="rail-row home-section" aria-labelledby="collaborate">
@@ -297,7 +203,8 @@ const homeMetadata = {
   .facts dd:last-child {
     margin-block-end: 0;
   }
-  .facts a {
+  .facts a,
+  .journal a {
     color: var(--rm-accent);
     text-decoration-thickness: 1px;
   }
@@ -307,130 +214,11 @@ const homeMetadata = {
   .home-section:last-child {
     padding-block-end: 96px;
   }
-  .practice-content {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 28px 56px;
-  }
-  .practice-content > :global(.figure-plate) {
-    flex: 1 1 400px;
-  }
-  .areas {
-    flex: 1 1 340px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-content: start;
-    gap: 40px 32px;
-  }
-  .areas h3 {
-    margin: 0 0 8px;
-    font: 400 25px/1.2 var(--rm-serif);
-  }
-  .areas p {
-    margin: 0;
+  .journal {
+    margin: 28px 0 0;
     color: var(--rm-graphite);
-    font-size: 15px;
-  }
-  .layer-stack {
-    display: grid;
-    gap: 14px;
-    margin: 0;
-    padding: 28px 24px 24px;
-    list-style: none;
-  }
-  .layer-stack li {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 46%) minmax(0, 1fr) minmax(0, 38%);
-    gap: 12px;
-    align-items: center;
-  }
-  .layer-node {
-    position: relative;
-    grid-column: 1;
-    padding: 9px 12px;
-    border: var(--rm-line);
-    font: 400 18px/1.65 var(--rm-serif);
-  }
-  .layer-stack li:not(:last-child) .layer-node::after {
-    position: absolute;
-    inset: 100% auto auto 50%;
-    inline-size: 1px;
-    block-size: 16px;
-    background: var(--rm-ink);
-    content: '';
-  }
-  .layer-stack li::before {
-    grid-area: 1 / 2;
-    block-size: 1px;
-    background: var(--rm-connector);
-    content: '';
-  }
-  .layer-stack li:nth-child(3) .layer-node {
-    border-color: var(--rm-accent);
-    box-shadow: inset 0 0 0 0.5px var(--rm-accent);
-  }
-  .layer-stack li:last-child .layer-node {
-    background: var(--rm-ink);
-    color: var(--rm-inverse);
-  }
-  .layer-note {
-    grid-column: 3;
-    color: var(--rm-gray);
-    font: 400 11px/1.45 var(--rm-mono);
-  }
-  .contact-links a,
-  .ecosystem a {
-    gap: 4px;
-  }
-  .ecosystem {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr) min(13%, 112px)) minmax(
-        0,
-        1fr
-      );
-  }
-  .ecosystem-entry {
-    display: flex;
-    flex-direction: column;
-    padding: 20px 0 12px;
-    border-block-start: var(--rm-line);
-    border-block-end: var(--rm-divider);
-  }
-  .ecosystem-entry.studio {
-    border-block-start: 2px solid var(--rm-accent);
-  }
-  .ecosystem-entry > span,
-  .connection {
-    color: var(--rm-gray);
-    font: 400 11px/1.5 var(--rm-mono);
-  }
-  .ecosystem-entry h3 {
-    margin: 8px 0;
-    font: 400 32px/1.05 var(--rm-serif);
-  }
-  .ecosystem-entry p {
-    margin: 0;
-    color: var(--rm-graphite);
-    font-size: 14px;
-  }
-  .ecosystem-entry a {
-    margin-block-start: auto;
-  }
-  .connection {
-    align-self: center;
-    padding: 12px 10%;
-    text-align: center;
-  }
-  .connection span {
-    display: block;
-    margin-block-start: 5px;
-    border-block-start: var(--rm-line);
-  }
-  figcaption {
-    margin-block-start: 14px;
-    color: var(--rm-gray);
-    font: var(--rm-caption);
+    font: var(--rm-body-small);
+    text-wrap: pretty;
   }
   .contact {
     display: flex;
@@ -451,6 +239,9 @@ const homeMetadata = {
     flex-wrap: wrap;
     align-items: baseline;
     gap: 4px 20px;
+  }
+  .contact-links a {
+    gap: 4px;
   }
   .fields {
     flex: 1 1 300px;
@@ -482,9 +273,6 @@ const homeMetadata = {
     .intro .facts {
       flex-basis: 100%;
     }
-    .ecosystem-entry h3 {
-      font-size: 26px;
-    }
   }
   @media (min-width: 601px) and (max-width: 1040px) {
     .facts {
@@ -500,24 +288,6 @@ const homeMetadata = {
     }
     .facts dd {
       margin: 0;
-    }
-  }
-  @media (max-width: 650px) {
-    .ecosystem {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .ecosystem-entry {
-      padding-block: 14px 8px;
-    }
-    .connection {
-      justify-self: start;
-      padding: 8px 6px 8px 0;
-    }
-    .connection span {
-      display: inline-block;
-      margin-inline-start: 7px;
-      rotate: 90deg;
-      border: 0;
     }
   }
   @media (max-width: 600px) {
@@ -556,44 +326,6 @@ const homeMetadata = {
     .home-section,
     .home-section:last-child {
       padding-block: var(--rm-section-y);
-    }
-    .practice-content {
-      gap: 24px;
-    }
-    .areas {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-    .areas > div {
-      padding: 14px 0;
-      border-block-start: var(--rm-divider);
-    }
-    .areas h3 {
-      margin: 2px 0 4px;
-      font-size: 22px;
-    }
-    .areas p {
-      font-size: 14px;
-    }
-    .layer-stack {
-      gap: 6px;
-      padding: 14px 12px 4px;
-    }
-    .layer-stack li {
-      grid-template-columns: minmax(0, 124px) minmax(0, 1fr);
-      gap: 10px;
-    }
-    .layer-node {
-      padding: 6px 9px;
-      font-size: 15px;
-    }
-    .layer-stack li::before,
-    .layer-stack li .layer-node::after {
-      display: none;
-    }
-    .layer-note {
-      grid-column: 2;
-      font-size: 10px;
     }
     .invitation {
       font-size: 25px;

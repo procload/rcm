@@ -12,9 +12,11 @@ disciplines: [P, A]
 template: brief
 ---
 
-Waylon is a dry, slightly old-fashioned household wizard. I gave him a small screen in our kitchen, a room the whole family uses for reasons that rarely have anything to do with a wizard.
+I was curious whether I could make a little computer feel like somebody who lived in our house. What I ended up with is Waylon, a dry, slightly old-fashioned wizard who lives on a small screen in the kitchen.
 
-Most of the time he just keeps watch. A tap brings up the weather and the family calendar. I want to be able to check when we need to leave the house without getting into a conversation about it.
+It’s easy to come up with things for a talking wizard to say. It’s considerably harder to come up with things I’d like to hear every time I walk into the kitchen.
+
+At seven each morning he tells us what we have going on that day. A tap brings up the weather and the family calendar. Most of the time he just keeps watch.
 
 When we set up a quest, he has a good reason to ask for the kids’ attention. They carry a handheld called a Stone from room to room, scanning cards to piece a spell back together.
 

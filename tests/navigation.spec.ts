@@ -49,6 +49,9 @@ test('desktop navigation connects the primary sections and projects', async ({
   await expect(
     page.getByRole('img', { name: /Spellbooks Learn composer/ }),
   ).toHaveAttribute('fetchpriority', 'high');
+  await expect(
+    page.getByRole('link', { name: /Why I started Spellbooks/ }),
+  ).toHaveAttribute('href', site.links.whySpellbooks);
   expect(errors).toEqual([]);
 });
 
@@ -150,12 +153,17 @@ test.describe('without client JavaScript', () => {
       'href',
       `mailto:${site.email}`,
     );
+    const work = page.getByRole('region', { name: 'Selected work' });
     await expect(
-      page.getByRole('link', { name: 'Spellbooks Lab' }),
+      work.getByRole('link', { name: 'Spellbooks Lab' }),
     ).toHaveAttribute('href', site.links.lab);
     await expect(
-      page.getByRole('link', { name: 'Read The Grimoire' }),
+      work.getByRole('link', { name: 'The Grimoire' }),
     ).toHaveAttribute('href', site.links.grimoire);
+    await expect(
+      work.getByRole('link', { name: 'earlier articles' }),
+    ).toHaveAttribute('href', '/writing/');
+    await expect(work.getByRole('table').getByRole('link')).toHaveCount(7);
     await expect(
       page
         .getByRole('region', { name: 'Selected decisions' })
