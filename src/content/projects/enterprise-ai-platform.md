@@ -1,7 +1,7 @@
 ---
 code: W–01
 title: Enterprise AI platform
-headline: Making enterprise AI accessible and governable.
+headline: What if my first API call fails?
 summary: I’m the technical lead for the rebuild of Kroger’s AI Portal.
 decision:
   label: 84.51° · Enterprise AI
@@ -18,4 +18,4 @@ featured: true
 
 I’m a Senior AI Engineer at 84.51° and the technical lead for the rebuild of Kroger’s AI Portal. I help shape the product vision and the technical architecture.
 
-I like to start with a developer trying to make one API call. How much of the infrastructure can I keep out of the way without hiding a decision that belongs to them?
+If I’ve written the instructions for getting started with an API, I’m about the worst person to try them out. My account already has all the permissions I forgot to mention.

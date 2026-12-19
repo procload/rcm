@@ -10,18 +10,18 @@ const docs = `${site.links.fabricUx}?path=/docs/for-developers-`;
 const sections = [
   {
     name: 'Problem',
-    text: 'We started by prototyping Angular wrappers. The list of inputs and outputs grew quickly. Add a property to the text field and we’d need a matching input on the wrapper. Add an event and we’d need another output. We’d have two APIs to keep in sync for every component in the library.',
+    text: 'We started by prototyping Angular wrappers. Take a text field. Each property on the field got a corresponding input on the wrapper. Each event got an output. I could make a pretty good case for any one of those in isolation. Looking at the whole list, I had a harder time justifying a second API we’d have to maintain.',
     note: 'Audience · Product teams building Power BI and Fabric.',
   },
   {
     name: 'Angular',
-    text: 'We dropped the wrappers. Angular could already set attributes and listen for events on a custom element. Forms needed a little help. A small directive implements ControlValueAccessor to keep the text field and the form in sync. Developers can use formControlName or ngModel just as they would with a native input.',
+    text: 'What would I lose if I took the wrapper off? Angular could already set attributes and listen for events on a custom element. I did need a little help getting the field to work in a form. We dropped the wrappers in favor of small directives. The one for the text field implements ControlValueAccessor so I can use formControlName or ngModel just as I would with a native input.',
     href: `${docs}framework-guides-angular--docs`,
     note: 'Read the Angular guide ↗',
   },
   {
     name: 'React',
-    text: 'In React the wrapper earned its keep. It gives the developer typed props, maps custom events to callbacks like onToggle, and forwards a ref for methods like show() and hide(). The web component still owns the state.',
+    text: 'In React the thin wrapper earned its keep. It gives me typed props, maps custom events to callbacks like onToggle, and forwards a ref for methods like show() and hide(). The web component still owns the state.',
     href: `${docs}framework-guides-react--docs`,
     note: 'Read the React guide ↗',
   },

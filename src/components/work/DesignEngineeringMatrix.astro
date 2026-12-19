@@ -67,6 +67,7 @@ const matrix = [
 
 <style>
   .matrix {
+    container-type: inline-size;
     padding: 16px;
   }
 
@@ -81,7 +82,7 @@ const matrix = [
     border: var(--rm-divider);
     padding: 8px 5px;
     text-align: left;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
   }
 
   th {
@@ -94,7 +95,7 @@ const matrix = [
     display: none;
   }
 
-  @media (max-width: 680px) {
+  @container (max-width: 410px) {
     table {
       display: none;
     }

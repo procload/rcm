@@ -16,4 +16,4 @@ template: brief
 
 At Microsoft, I helped form the Fabric Web Components team and led it as an engineering manager. I partnered with the Fluent team to launch Fluent Web Components and wrote accessible components for both libraries.
 
-We needed one component library for Power BI’s Angular apps and Fabric’s React apps. We built each web component once, then added lightweight directives for Angular and thin wrappers for React.
+We needed one component library for Power BI’s Angular apps and Fabric’s React apps. For a while the API for our Angular wrapper looked an awful lot like the API for the component it wrapped.
